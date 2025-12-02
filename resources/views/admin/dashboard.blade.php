@@ -43,7 +43,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h6 class="text-secondary mb-2" data-i18n="dashboard.requests">Solicitudes</h6>
+                            <h6 class="text-secondary mb-2" data-i18n="dashboard.requests">Solicitudes de combustibles</h6>
                             <h3 class="mb-0">{{ number_format($stats['solicitudes_count']) }}</h3>
                         </div>
                         <div class="text-warning" style="font-size: 2rem;">
