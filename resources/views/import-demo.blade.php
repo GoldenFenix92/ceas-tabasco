@@ -42,15 +42,17 @@
                         <div class="col-md-4">
                             <!-- Selector de Modo -->
                             <div class="mb-3">
-                                <label class="form-label fw-bold">Acción:</label>
+                                <label class="form-label fw-bold" data-i18n="reports.action">Acción:</label>
                                 <div class="btn-group w-100" role="group">
                                     <input type="radio" class="btn-check" name="import_mode" id="mode_create" value="create"
                                         checked onchange="toggleMode()">
-                                    <label class="btn btn-outline-primary" for="mode_create">Crear Nueva</label>
+                                    <label class="btn btn-outline-primary" for="mode_create"
+                                        data-i18n="reports.createNew">Crear Nueva</label>
 
                                     <input type="radio" class="btn-check" name="import_mode" id="mode_append" value="append"
                                         onchange="toggleMode()">
-                                    <label class="btn btn-outline-secondary" for="mode_append">Anexar Datos</label>
+                                    <label class="btn btn-outline-secondary" for="mode_append"
+                                        data-i18n="reports.appendData">Anexar Datos</label>
                                 </div>
                             </div>
 
@@ -61,7 +63,8 @@
                                         Tabla</label>
                                     <input type="text" name="new_table_name" id="new_table_name" class="form-control"
                                         placeholder="Ej: inventario_2024">
-                                    <small class="text-muted">Se creará esta tabla en la base de datos.</small>
+                                    <small class="text-muted" data-i18n="reports.willBeCreated">Se creará esta tabla en la
+                                        base de datos.</small>
                                 </div>
 
                                 <div class="mb-3">
@@ -79,7 +82,8 @@
                                         Existente</label>
                                     <input type="text" name="target_table" id="target_table" class="form-control"
                                         list="tableList" placeholder="Escribe para buscar...">
-                                    <small class="text-muted">Los datos se agregarán al final de esta tabla.</small>
+                                    <small class="text-muted" data-i18n="reports.dataWillBeAppended">Los datos se agregarán
+                                        al final de esta tabla.</small>
                                 </div>
                                 <div class="form-check mb-3">
                                     <input class="form-check-input" type="checkbox" name="ignore_first_col"
@@ -107,7 +111,8 @@
                         </div>
 
                         <div class="col-md-8">
-                            <label class="form-label fw-bold">Vista Previa Automática</label>
+                            <label class="form-label fw-bold" data-i18n="reports.automaticPreview">Vista Previa
+                                Automática</label>
                             <div class="border rounded p-2 bg-light" style="height: 500px; overflow: auto;">
                                 <div id="previewContainer" class="text-center text-muted pt-5">
                                     <p><em>Pega los encabezados y los datos para ver la previsualización...</em></p>
@@ -121,7 +126,7 @@
 
                 {{-- VISOR DE TABLAS IMPORTADAS --}}
                 <div class="d-flex justify-content-between align-items-center mb-3 d-print-none">
-                    <h5 class="mb-0">Mis Tablas Importadas</h5>
+                    <h5 class="mb-0" data-i18n="reports.myImportedTables">Mis Tablas Importadas</h5>
                     <form action="{{ route('import.index') }}" method="GET" class="d-flex w-50">
                         <div class="input-group">
                             <input type="text" name="table" class="form-control" placeholder="Buscar tabla..."
@@ -140,7 +145,7 @@
 
                 @if(!empty($suggestions))
                     <div class="alert alert-info d-print-none">
-                        <strong>¿Quisiste decir...?</strong>
+                        <strong data-i18n="reports.didYouMean">¿Quisiste decir...?</strong>
                         <ul class="mb-0 mt-2">
                             @foreach($suggestions as $sug)
                                 <li><a href="{{ route('import.index', ['table' => $sug]) }}">{{ $sug }}</a></li>

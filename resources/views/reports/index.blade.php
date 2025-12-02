@@ -5,9 +5,10 @@
 @section('content')
     <div class="container">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="fw-bold text-primary"><i class="bi bi-exclamation-triangle"></i> Reporte de Fallos</h2>
+            <h2 class="fw-bold text-primary"><i class="bi bi-exclamation-triangle"></i> <span
+                    data-i18n="reports.title">Reporte de Fallos</span></h2>
             <a href="{{ route('import.index') }}" class="btn btn-success">
-                <i class="bi bi-plus-lg"></i> Generar Nueva Tabla
+                <i class="bi bi-plus-lg"></i> <span data-i18n="reports.generateNewTable">Generar Nueva Tabla</span>
             </a>
         </div>
 
@@ -20,9 +21,11 @@
 
         @if(empty($tables))
             <div class="alert alert-info text-center py-5">
-                <h4><i class="bi bi-info-circle"></i> No hay reportes generados</h4>
-                <p class="mb-3">Aún no has creado ninguna tabla de reporte.</p>
-                <a href="{{ route('import.index') }}" class="btn btn-primary">Crear mi primer reporte</a>
+                <h4><i class="bi bi-info-circle"></i> <span data-i18n="reports.noReportsGenerated">No hay reportes
+                        generados</span></h4>
+                <p class="mb-3" data-i18n="reports.noTablesCreated">Aún no has creado ninguna tabla de reporte.</p>
+                <a href="{{ route('import.index') }}" class="btn btn-primary" data-i18n="reports.createFirstReport">Crear mi
+                    primer reporte</a>
             </div>
         @else
             <div class="row">
@@ -34,15 +37,16 @@
                                     <i class="bi bi-table text-primary" style="font-size: 3rem;"></i>
                                 </div>
                                 <h5 class="card-title fw-bold text-truncate" title="{{ $table }}">{{ $table }}</h5>
-                                <p class="card-text text-muted small">Tabla generada</p>
+                                <p class="card-text text-muted small" data-i18n="reports.tableGenerated">Tabla generada</p>
 
                                 <div class="d-grid gap-2">
                                     <button class="btn btn-outline-primary" onclick="openTableModal('{{ $table }}')">
-                                        <i class="bi bi-eye"></i> Ver Tabla
+                                        <i class="bi bi-eye"></i> <span data-i18n="reports.viewTable">Ver Tabla</span>
                                     </button>
                                     <button class="btn btn-outline-secondary"
                                         onclick="openPdfModal('{{ route('reports.pdf', ['table' => $table]) }}', '{{ $table }}')">
-                                        <i class="bi bi-file-earmark-pdf"></i> Previsualizar PDF
+                                        <i class="bi bi-file-earmark-pdf"></i> <span data-i18n="reports.previewPDF">Previsualizar
+                                            PDF</span>
                                     </button>
                                     <form action="{{ route('import.destroy') }}" method="POST"
                                         onsubmit="return confirm('¿Eliminar reporte {{ $table }}?');">
@@ -50,7 +54,7 @@
                                         @method('DELETE')
                                         <input type="hidden" name="table_name" value="{{ $table }}">
                                         <button type="submit" class="btn btn-outline-danger w-100">
-                                            <i class="bi bi-trash"></i> Eliminar
+                                            <i class="bi bi-trash"></i> <span data-i18n="actions.delete">Eliminar</span>
                                         </button>
                                     </form>
                                 </div>
@@ -67,7 +71,7 @@
         <div class="modal-dialog modal-xl modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title" id="modalTitle">Detalles del Reporte</h5>
+                    <h5 class="modal-title" id="modalTitle" data-i18n="reports.reportDetails">Detalles del Reporte</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                         aria-label="Close"></button>
                 </div>
@@ -79,7 +83,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="actions.close">Cerrar</button>
                 </div>
             </div>
         </div>
@@ -90,7 +94,7 @@
         <div class="modal-dialog modal-xl" style="height: 90vh;">
             <div class="modal-content h-100">
                 <div class="modal-header bg-secondary text-white">
-                    <h5 class="modal-title" id="pdfModalTitle">Previsualización de PDF</h5>
+                    <h5 class="modal-title" id="pdfModalTitle" data-i18n="reports.pdfPreview">Previsualización de PDF</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                         aria-label="Close"></button>
                 </div>
