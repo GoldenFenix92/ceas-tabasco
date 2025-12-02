@@ -1,0 +1,82 @@
+// Table Styles (Theme Adaptive)
+.table {
+    color: var(--text-primary);
+    background-color: transparent;
+
+    thead {
+        border-bottom: 2px solid var(--border-color);
+
+        th {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.75rem;
+        }
+    }
+
+    tbody {
+        tr {
+            border-bottom: 1px solid var(--border-color);
+
+            &:hover {
+                background-color: var(--bg-secondary);
+            }
+
+            td {
+                padding: 0.75rem;
+                color: var(--text-primary);
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+    }
+
+    &.table-hover tbody tr:hover {
+        background-color: var(--bg-secondary);
+    }
+}
+
+// Badge Styles (Theme Adaptive)
+.badge {
+    &.bg-success {
+        background-color: #198754 !important;
+    }
+
+    &.bg-warning {
+        background-color: #ffc107 !important;
+        color: #000 !important;
+    }
+
+    &.bg-danger {
+        background-color: #dc3545 !important;
+    }
+
+    &.bg-info {
+        background-color: #0dcaf0 !important;
+        color: #000 !important;
+    }
+}
+
+// Button Styles (Theme Adaptive)
+.btn {
+    transition: all 0.2s ease;
+
+    &.btn-outline-primary {
+        color: var(--accent-burgundy);
+        border-color: var(--accent-burgundy);
+
+        &:hover {
+            background-color: var(--accent-burgundy);
+            border-color: var(--accent-burgundy);
+            color: white;
+        }
+    }
+
+    &.btn-outline-success,
+    &.btn-outline-info,
+    &.btn-outline-warning {
+        &:hover {
+            color: white;
+        }
+    }
+}

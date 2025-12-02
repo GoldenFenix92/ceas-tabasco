@@ -1,0 +1,108 @@
+{
+    "es": {
+        "nav": {
+            "dashboard": "Dashboard",
+            "myPanel": "Mi Panel",
+            "users": "Usuarios",
+            "documents": "Documentos",
+            "myDocuments": "Mis Documentos",
+            "trash": "Papelera",
+            "combustible": "Combustible",
+            "requests": "Solicitudes",
+            "staffManagement": "Gestión de Personal",
+            "unitManagement": "Gestión de Unidades",
+            "requestingAreas": "Áreas Solicitantes",
+            "configuration": "Configuración",
+            "databaseManagement": "Gestión de Base de Datos",
+            "failureReport": "Reporte de Fallos"
+        },
+        "auth": {
+            "login": "Iniciar Sesión",
+            "logout": "Cerrar Sesión",
+            "myProfile": "Mi Perfil",
+            "email": "Correo Electrónico",
+            "password": "Contraseña",
+            "rememberMe": "Recuérdame",
+            "forgotPassword": "¿Olvidaste tu contraseña?",
+            "register": "Registrarse"
+        },
+        "common": {
+            "welcome": "Bienvenido",
+            "search": "Buscar",
+            "filter": "Filtrar",
+            "export": "Exportar",
+            "save": "Guardar",
+            "cancel": "Cancelar",
+            "delete": "Eliminar",
+            "edit": "Editar",
+            "view": "Ver",
+            "download": "Descargar",
+            "upload": "Subir",
+            "actions": "Acciones",
+            "yes": "Sí",
+            "no": "No",
+            "loading": "Cargando...",
+            "noData": "No hay datos disponibles"
+        },
+        "alerts": {
+            "success": "Éxito",
+            "warning": "Advertencia",
+            "error": "Error",
+            "info": "Información",
+            "confirmDelete": "¿Está seguro de que desea eliminar este elemento?"
+        }
+    },
+    "en": {
+        "nav": {
+            "dashboard": "Dashboard",
+            "myPanel": "My Panel",
+            "users": "Users",
+            "documents": "Documents",
+            "myDocuments": "My Documents",
+            "trash": "Trash",
+            "combustible": "Fuel",
+            "requests": "Requests",
+            "staffManagement": "Staff Management",
+            "unitManagement": "Unit Management",
+            "requestingAreas": "Requesting Areas",
+            "configuration": "Configuration",
+            "databaseManagement": "Database Management",
+            "failureReport": "Failure Report"
+        },
+        "auth": {
+            "login": "Login",
+            "logout": "Log out",
+            "myProfile": "My Profile",
+            "email": "Email",
+            "password": "Password",
+            "rememberMe": "Remember me",
+            "forgotPassword": "Forgot your password?",
+            "register": "Register"
+        },
+        "common": {
+            "welcome": "Welcome",
+            "search": "Search",
+            "filter": "Filter",
+            "export": "Export",
+            "save": "Save",
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "edit": "Edit",
+            "view": "View",
+            "download": "Download",
+            "upload": "Upload",
+            "actions": "Actions",
+            "yes": "Yes",
+            "no": "No",
+            "loading": "Loading...",
+            "noData": "No data available"
+        },
+        "alerts": {
+            "success": "Success",
+            "warning": "Warning",
+            "error": "Error",
+            "info": "Information",
+            "confirmDelete": "Are you sure you want to delete this item?"
+        }
+    }
+}
