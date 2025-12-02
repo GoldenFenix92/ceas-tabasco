@@ -537,6 +537,10 @@
                         </ul>
                     </div>
                 </li>
+                <li class="menu-item"><a href="{{route('reportes.index')}}"
+                        class="{{request()->routeIs('reportes.*') ? 'active' : ''}}"><i
+                            class="bi bi-file-earmark-excel"></i><span class="sidebar-text"
+                            data-i18n="nav.excelReports">Reportes Excel</span></a></li>
                 <li class="menu-item"><a href="{{route('reports.index')}}"
                         class="{{request()->routeIs('reports.*') || request()->routeIs('import.*') ? 'active' : ''}}"><i
                             class="bi bi-exclamation-triangle"></i><span class="sidebar-text"

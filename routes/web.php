@@ -92,6 +92,15 @@ Route::middleware(['auth', 'user.enabled'])->prefix('combustible')->name('combus
     Route::get('api/unidades/{inventario}/details', [\App\Http\Controllers\Combustible\UnidadController::class, 'getDetails'])->name('api.unidades.details');
 });
 
+// Excel to PDF Reports Routes (Protected)
+Route::middleware(['auth', 'user.enabled'])->prefix('reportes')->name('reportes.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\ReporteController::class, 'index'])->name('index');
+    Route::post('/importar', [\App\Http\Controllers\ReporteController::class, 'importarExcel'])->name('importar');
+    Route::get('/pdf', [\App\Http\Controllers\ReporteController::class, 'generarPdf'])->name('pdf');
+    Route::get('/pdf/{hoja}', [\App\Http\Controllers\ReporteController::class, 'generarPdfHoja'])->name('pdf_hoja');
+    Route::delete('/limpiar', [\App\Http\Controllers\ReporteController::class, 'eliminarDatos'])->name('limpiar');
+});
+
 // Import Demo Routes
 Route::middleware(['auth'])->group(function () {
     Route::get('/import-demo', [\App\Http\Controllers\ImportController::class, 'index'])->name('import.index');

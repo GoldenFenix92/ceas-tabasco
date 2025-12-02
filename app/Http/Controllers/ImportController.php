@@ -120,13 +120,16 @@ class ImportController extends Controller
             // Procesar encabezados
             $headers = explode("\t", trim(str_replace("\r", "", $request->pasted_headers)));
             foreach ($headers as $index => $header) {
-                $slug = $header ? Str::snake(trim($header)) : "columna_" . ($index + 1);
-                $originalSlug = $slug;
+                // Sanitizar el encabezado para crear un nombre de columna válido
+                $sanitized = $header ? $this->sanitizeColumnName(trim($header)) : "columna_" . ($index + 1);
+
+                // Asegurar que el nombre sea único
+                $originalSlug = $sanitized;
                 $counter = 1;
-                while (in_array($slug, $columns)) {
-                    $slug = $originalSlug . '_' . $counter++;
+                while (in_array($sanitized, $columns)) {
+                    $sanitized = $originalSlug . '_' . $counter++;
                 }
-                $columns[$index] = $slug;
+                $columns[$index] = $sanitized;
             }
 
             // Crear tabla
@@ -254,6 +257,38 @@ class ImportController extends Controller
             : "Se han anexado $count registros a la tabla '$tableName'.";
 
         return redirect()->route('import.index', ['table' => $tableName])->with('success', $msg);
+    }
+
+    /**
+     * Sanitize column name for MySQL compatibility
+     */
+    private function sanitizeColumnName($name)
+    {
+        // Remove quotes and special characters
+        $name = str_replace(['"', "'", '`'], '', $name);
+
+        // Convert to lowercase
+        $name = mb_strtolower($name, 'UTF-8');
+
+        // Replace spaces, dots, and special chars with underscores
+        $name = preg_replace('/[^a-z0-9_]/', '_', $name);
+
+        // Remove consecutive underscores
+        $name = preg_replace('/_+/', '_', $name);
+
+        // Remove leading/trailing underscores
+        $name = trim($name, '_');
+
+        // Ensure it doesn't start with a number
+        if (preg_match('/^[0-9]/', $name)) {
+            $name = 'col_' . $name;
+        }
+
+        // Limit length to 64 characters (MySQL limit)
+        $name = substr($name, 0, 64);
+
+        // Fallback if empty
+        return $name ?: 'columna';
     }
 
     private function cleanValue($value)

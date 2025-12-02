@@ -1,0 +1,132 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Dato;
+use App\Imports\DatosImport;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
+
+class ReporteController extends Controller
+{
+    /**
+     * Display the main reports interface
+     */
+    public function index()
+    {
+        // Obtener hojas únicas ordenadas
+        $hojas = Dato::select('nombre_hoja', 'orden_hoja')
+            ->distinct()
+            ->orderBy('orden_hoja')
+            ->pluck('nombre_hoja');
+
+        // Obtener datos agrupados por hoja
+        $datosPorHoja = [];
+        foreach ($hojas as $hoja) {
+            $datosPorHoja[$hoja] = Dato::where('nombre_hoja', $hoja)->get();
+        }
+
+        return view('reportes.index', compact('hojas', 'datosPorHoja'));
+    }
+
+    /**
+     * Import Excel file and store data in database
+     */
+    public function importarExcel(Request $request)
+    {
+        $request->validate([
+            'archivo' => 'required|mimes:xlsx,xls,csv|max:10240', // Max 10MB
+            'filas_encabezado' => 'nullable|integer|min:1|max:5'
+        ]);
+
+        try {
+            $filasEncabezado = $request->input('filas_encabezado', 1);
+            $file = $request->file('archivo');
+            $nombreArchivo = $file->getClientOriginalName();
+            $path = $file->getRealPath();
+
+            // Detectar nombres de hojas antes de importar
+            $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReaderForFile($path);
+            $reader->setReadDataOnly(true);
+            $sheetNames = $reader->listWorksheetNames($path);
+
+            // Importar usando la clase DatosImport pasando los nombres de las hojas
+            Excel::import(
+                new DatosImport($filasEncabezado, $nombreArchivo, $sheetNames),
+                $file
+            );
+
+            // Contar hojas importadas
+            $numHojas = count($sheetNames);
+            $mensaje = $numHojas > 1
+                ? "¡{$numHojas} hojas importadas correctamente!"
+                : "¡Datos importados correctamente!";
+
+            return back()->with('success', $mensaje);
+        } catch (\Exception $e) {
+            return back()->with('error', 'Error al importar el archivo: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Generate PDF from all sheets
+     */
+    public function generarPdf()
+    {
+        $datos = Dato::all();
+
+        if ($datos->isEmpty()) {
+            return back()->with('error', 'No hay datos para generar el PDF. Primero importa un archivo Excel.');
+        }
+
+        // Agrupar por hoja
+        $hojas = Dato::select('nombre_hoja', 'orden_hoja')
+            ->distinct()
+            ->orderBy('orden_hoja')
+            ->pluck('nombre_hoja');
+
+        $datosPorHoja = [];
+        foreach ($hojas as $hoja) {
+            $datosPorHoja[$hoja] = Dato::where('nombre_hoja', $hoja)->get();
+        }
+
+        // Cargar vista y generar PDF
+        $pdf = Pdf::loadView('reportes.pdf_tabla', compact('hojas', 'datosPorHoja'));
+        $pdf->setPaper('letter', 'landscape');
+
+        // Mostrar PDF en el navegador
+        return $pdf->stream('reporte-datos.pdf');
+    }
+
+    /**
+     * Generate PDF from specific sheet
+     */
+    public function generarPdfHoja($nombreHoja)
+    {
+        $datos = Dato::where('nombre_hoja', $nombreHoja)->get();
+
+        if ($datos->isEmpty()) {
+            return back()->with('error', "No hay datos en la hoja '{$nombreHoja}'.");
+        }
+
+        // PDF de una sola hoja
+        $pdf = Pdf::loadView('reportes.pdf_hoja', compact('datos', 'nombreHoja'));
+        $pdf->setPaper('letter', 'landscape');
+
+        return $pdf->stream("reporte-{$nombreHoja}.pdf");
+    }
+
+    /**
+     * Clear all imported data
+     */
+    public function eliminarDatos()
+    {
+        try {
+            Dato::truncate();
+            return back()->with('success', 'Todos los datos han sido eliminados.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Error al eliminar los datos: ' . $e->getMessage());
+        }
+    }
+}
