@@ -39,7 +39,9 @@
             "version": "Versión",
             "lastUpdate": "Última actualización",
             "systemStatus": "Estado del sistema",
-            "operational": "Operativo"
+            "operational": "Operativo",
+            "welcome": "Bienvenido",
+            "welcomeMessage": "Has iniciado sesión correctamente en el sistema del Gobierno de Tabasco."
         },
         "users": {
             "title": "Gestión de Usuarios",
@@ -242,7 +244,8 @@
             "userRegistration": "Registro de usuario",
             "enable": "Habilitar",
             "disable": "Deshabilitar",
-            "viewPDF": "Ver PDF"
+            "viewPDF": "Ver PDF",
+            "managePermissions": "Gestionar Permisos"
         },
         "status": {
             "enabled": "Habilitado",
@@ -400,7 +403,9 @@
             "version": "Version",
             "lastUpdate": "Last update",
             "systemStatus": "System status",
-            "operational": "Operational"
+            "operational": "Operational",
+            "welcome": "Welcome",
+            "welcomeMessage": "You have successfully logged in to the Government of Tabasco system."
         },
         "users": {
             "title": "User Management",
@@ -603,7 +608,8 @@
             "userRegistration": "User registration",
             "enable": "Enable",
             "disable": "Disable",
-            "viewPDF": "View PDF"
+            "viewPDF": "View PDF",
+            "managePermissions": "Manage Permissions"
         },
         "status": {
             "enabled": "Enabled",
@@ -679,7 +685,7 @@
             "title": "Failure Report",
             "generateNewTable": "Generate New Table",
             "noReportsGenerated": "No reports generated",
-            "noTablesCreated": "You haven't created any report tables yet.",
+            "noTablesCreated": "You haven\u0027t created any report tables yet.",
             "createFirstReport": "Create my first report",
             "tableGenerated": "Table generated",
             "viewTable": "View Table",

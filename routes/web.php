@@ -25,6 +25,14 @@ Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->gr
     Route::get('/users', [AdminController::class, 'users'])->name('users');
     Route::post('/users/{user}/toggle', [AdminController::class, 'toggleUser'])->name('users.toggle');
 
+    // Permission management routes
+    Route::get('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'getUserPermissions'])->name('users.permissions.get');
+    Route::post('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'updateUserPermissions'])->name('users.permissions.update');
+    Route::post('/users/{user}/level', [\App\Http\Controllers\PermissionController::class, 'updateUserLevel'])->name('users.level.update');
+    Route::get('/users/{user}/audit-logs', [\App\Http\Controllers\AdminController::class, 'getUserAuditLogs'])->name('users.audit-logs');
+    Route::delete('/users/{user}', [\App\Http\Controllers\AdminController::class, 'destroy'])->name('users.destroy');
+
+
     // Database Management
     Route::get('/database', [DatabaseManagementController::class, 'index'])->name('database.index');
     Route::post('/database/backup', [DatabaseManagementController::class, 'backup'])->name('database.backup');

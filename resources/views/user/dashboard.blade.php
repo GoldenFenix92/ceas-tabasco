@@ -8,8 +8,10 @@
         <div class="col-md-12">
             <div class="card mb-4">
                 <div class="card-body">
-                    <h4 class="card-title">Bienvenido, {{ Auth::user()->name }}</h4>
-                    <p class="card-text">Has iniciado sesión correctamente en el sistema del Gobierno de Tabasco.</p>
+                    <h4 class="card-title"><span data-i18n="dashboard.welcome">Bienvenido</span>, {{ Auth::user()->name }}
+                    </h4>
+                    <p class="card-text" data-i18n="dashboard.welcomeMessage">Has iniciado sesión correctamente en el
+                        sistema del Gobierno de Tabasco.</p>
                 </div>
             </div>
         </div>

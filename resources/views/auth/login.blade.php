@@ -5,12 +5,19 @@
 @section('content')
     <h2>Iniciar Sesión</h2>
 
+    @if (session('status'))
+        <div class="alert alert-success" role="alert">
+            {{ session('status') }}
+        </div>
+    @endif
+
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
         <div class="mb-3">
             <label for="email" class="form-label">Correo Electrónico</label>
-            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" required autofocus>
+            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email"
+                value="{{ old('email') }}" required autofocus>
             @error('email')
                 <span class="invalid-feedback" role="alert">
                     <strong>{{ $message }}</strong>
@@ -21,7 +28,8 @@
         <div class="mb-3">
             <label for="password" class="form-label">Contraseña</label>
             <div class="input-group">
-                <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" required autocomplete="current-password">
+                <input type="password" class="form-control @error('password') is-invalid @enderror" id="password"
+                    name="password" required autocomplete="current-password">
                 <button class="btn btn-outline-secondary toggle-password" type="button">
                     <i class="bi bi-eye"></i>
                 </button>

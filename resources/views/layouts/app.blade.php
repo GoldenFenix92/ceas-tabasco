@@ -471,6 +471,57 @@
             list-style: none
         }
     </style>
+    <style>
+        /* Permissions Modal Styles */
+        .permission-module {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: var(--bg-secondary);
+            border-radius: 0.375rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .permission-module h6 {
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .permission-checkbox {
+            margin-bottom: 0.5rem;
+        }
+
+        .permission-checkbox label {
+            font-weight: normal;
+            cursor: pointer;
+            color: var(--text-primary);
+            margin-left: 0.5rem;
+        }
+
+        #permissionsModal .modal-content,
+        #auditLogsModal .modal-content {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        #permissionsModal .modal-header,
+        #permissionsModal .modal-footer,
+        #auditLogsModal .modal-header,
+        #auditLogsModal .modal-footer {
+            border-color: var(--border-color);
+        }
+
+        #permissionsModal .form-control,
+        #permissionsModal .form-select {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+
+        #permissionsModal .form-label {
+            color: var(--text-secondary);
+        }
+    </style>
 
     @vite(['resources/js/app.js', 'resources/js/theme.js', 'resources/js/language.js'])
 </head>
@@ -485,18 +536,38 @@
             <span class="logo-text">Gobierno de Tabasco</span>
         </div>
         <ul class="sidebar-menu">
-            @if(Auth::check() && Auth::user()->email === 'admin@submsap.com')
+            {{-- Dashboard Options --}}
+            @can('view_dashboard_admin')
                 <li class="menu-item"><a href="{{route('admin.dashboard')}}"
                         class="{{request()->routeIs('admin.dashboard') ? 'active' : ''}}"><i
                             class="bi bi-speedometer2"></i><span class="sidebar-text"
                             data-i18n="nav.dashboard">Dashboard</span></a></li>
+            @endcan
+
+            @cannot('view_dashboard_admin')
+            <li class="menu-item"><a href="{{route('user.dashboard')}}"
+                    class="{{request()->routeIs('user.dashboard') ? 'active' : ''}}"><i
+                        class="bi bi-speedometer2"></i><span class="sidebar-text" data-i18n="nav.myPanel">Mi
+                        Panel</span></a></li>
+            @endcannot
+
+            {{-- User Management --}}
+            @can('manage_users')
                 <li class="menu-item"><a href="{{route('admin.users')}}"
                         class="{{request()->routeIs('admin.users') ? 'active' : ''}}"><i class="bi bi-people"></i><span
                             class="sidebar-text" data-i18n="nav.users">Usuarios</span></a></li>
+            @endcan
+
+            {{-- Documents Module --}}
+            @can('view_documents')
                 <li class="menu-item"><a href="{{route('documents.index')}}"
                         class="{{request()->routeIs('documents.*') && !request()->routeIs('documents.trash') ? 'active' : ''}}"><i
                             class="bi bi-file-earmark-text"></i><span class="sidebar-text"
                             data-i18n="nav.documents">Documentos</span></a></li>
+            @endcan
+
+            {{-- Combustible Module --}}
+            @if(Auth::user()->hasAnyPermission(['view_fuel_requests', 'manage_drivers', 'manage_units', 'manage_departments', 'manage_executives']))
                 <li class="menu-item">
                     <a href="#combustibleSubmenu" data-bs-toggle="collapse"
                         class="{{request()->routeIs('combustible.*') ? 'active' : ''}}"><i class="bi bi-fuel-pump"></i><span
@@ -504,25 +575,40 @@
                             class="bi bi-chevron-down ms-auto"></i></a>
                     <div class="collapse {{request()->routeIs('combustible.*') ? 'show' : ''}}" id="combustibleSubmenu">
                         <ul class="list-unstyled">
-                            <li><a href="{{route('combustible.solicitudes.index')}}"
-                                    class="{{request()->routeIs('combustible.solicitudes.*') ? 'active' : ''}}"><i
-                                        class="bi bi-file-text"></i><span class="sidebar-text"
-                                        data-i18n="nav.requests">Solicitudes</span></a></li>
-                            <li><a href="{{route('combustible.directivos.index')}}"
-                                    class="{{request()->routeIs('combustible.directivos.*') || request()->routeIs('combustible.choferes.*') ? 'active' : ''}}"><i
-                                        class="bi bi-person-badge"></i><span class="sidebar-text"
-                                        data-i18n="nav.staffManagement">Gestión de Personal</span></a></li>
-                            <li><a href="{{route('combustible.unidades.index')}}"
-                                    class="{{request()->routeIs('combustible.unidades.*') ? 'active' : ''}}"><i
-                                        class="bi bi-truck"></i><span class="sidebar-text"
-                                        data-i18n="nav.unitManagement">Gestión de Unidades</span></a></li>
-                            <li><a href="{{route('combustible.areas-solicitantes.index')}}"
-                                    class="{{request()->routeIs('combustible.areas-solicitantes.*') ? 'active' : ''}}"><i
-                                        class="bi bi-building"></i><span class="sidebar-text"
-                                        data-i18n="nav.requestingAreas">Áreas Solicitantes</span></a></li>
+                            @can('view_fuel_requests')
+                                <li><a href="{{route('combustible.solicitudes.index')}}"
+                                        class="{{request()->routeIs('combustible.solicitudes.*') ? 'active' : ''}}"><i
+                                            class="bi bi-file-text"></i><span class="sidebar-text"
+                                            data-i18n="nav.requests">Solicitudes</span></a></li>
+                            @endcan
+
+                            @can('manage_executives')
+                                <li><a href="{{route('combustible.directivos.index')}}"
+                                        class="{{request()->routeIs('combustible.directivos.*') || request()->routeIs('combustible.choferes.*') ? 'active' : ''}}"><i
+                                            class="bi bi-person-badge"></i><span class="sidebar-text"
+                                            data-i18n="nav.staffManagement">Gestión de Personal</span></a></li>
+                            @endcan
+
+                            @can('manage_units')
+                                <li><a href="{{route('combustible.unidades.index')}}"
+                                        class="{{request()->routeIs('combustible.unidades.*') ? 'active' : ''}}"><i
+                                            class="bi bi-truck"></i><span class="sidebar-text"
+                                            data-i18n="nav.unitManagement">Gestión de Unidades</span></a></li>
+                            @endcan
+
+                            @can('manage_departments')
+                                <li><a href="{{route('combustible.areas-solicitantes.index')}}"
+                                        class="{{request()->routeIs('combustible.areas-solicitantes.*') ? 'active' : ''}}"><i
+                                            class="bi bi-building"></i><span class="sidebar-text"
+                                            data-i18n="nav.requestingAreas">Áreas Solicitantes</span></a></li>
+                            @endcan
                         </ul>
                     </div>
                 </li>
+            @endif
+
+            {{-- Configuration Module --}}
+            @can('manage_database')
                 <li class="menu-item">
                     <a href="#configSubmenu" data-bs-toggle="collapse"
                         class="{{request()->routeIs('admin.database.*') ? 'active' : ''}}"><i class="bi bi-gear"></i><span
@@ -537,38 +623,22 @@
                         </ul>
                     </div>
                 </li>
+            @endcan
+
+            {{-- Reports Module --}}
+            @can('import_excel')
                 <li class="menu-item"><a href="{{route('reportes.index')}}"
                         class="{{request()->routeIs('reportes.*') ? 'active' : ''}}"><i
                             class="bi bi-file-earmark-excel"></i><span class="sidebar-text"
                             data-i18n="nav.excelReports">Reportes Excel</span></a></li>
+            @endcan
+
+            @can('view_failure_reports')
                 <li class="menu-item"><a href="{{route('reports.index')}}"
                         class="{{request()->routeIs('reports.*') || request()->routeIs('import.*') ? 'active' : ''}}"><i
                             class="bi bi-exclamation-triangle"></i><span class="sidebar-text"
                             data-i18n="nav.failureReport">Reporte de Fallos</span></a></li>
-            @else
-                <li class="menu-item"><a href="{{route('user.dashboard')}}"
-                        class="{{request()->routeIs('user.dashboard') ? 'active' : ''}}"><i
-                            class="bi bi-speedometer2"></i><span class="sidebar-text" data-i18n="nav.myPanel">Mi
-                            Panel</span></a></li>
-                <li class="menu-item"><a href="{{route('documents.index')}}"
-                        class="{{request()->routeIs('documents.*') && !request()->routeIs('documents.trash') ? 'active' : ''}}"><i
-                            class="bi bi-file-earmark-text"></i><span class="sidebar-text" data-i18n="nav.myDocuments">Mis
-                            Documentos</span></a></li>
-                <li class="menu-item">
-                    <a href="#combustibleSubmenuUser" data-bs-toggle="collapse"
-                        class="{{request()->routeIs('combustible.*') ? 'active' : ''}}"><i class="bi bi-fuel-pump"></i><span
-                            class="sidebar-text" data-i18n="nav.combustible">Combustible</span><i
-                            class="bi bi-chevron-down ms-auto"></i></a>
-                    <div class="collapse {{request()->routeIs('combustible.*') ? 'show' : ''}}" id="combustibleSubmenuUser">
-                        <ul class="list-unstyled">
-                            <li><a href="{{route('combustible.solicitudes.index')}}"
-                                    class="{{request()->routeIs('combustible.solicitudes.*') ? 'active' : ''}}"><i
-                                        class="bi bi-file-text"></i><span class="sidebar-text"
-                                        data-i18n="nav.requests">Solicitudes</span></a></li>
-                        </ul>
-                    </div>
-                </li>
-            @endif
+            @endcan
         </ul>
         <div class="sidebar-footer">
             <button class="language-toggle" id="language-toggle">
@@ -643,3 +713,4 @@
 </body>
 
 </html>
+

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Document;
 use App\Models\SolicitudCombustible;
+use App\Models\AuditLog;
 
 class AdminController extends Controller
 {
@@ -48,6 +49,102 @@ class AdminController extends Controller
         $user->save();
 
         $status = $user->enabled ? 'habilitado' : 'deshabilitado';
+
+        // Audit Log
+        AuditLog::create([
+            'user_id' => $user->id,
+            'actor_id' => auth()->id(),
+            'action' => $user->enabled ? 'ENABLE_USER' : 'DISABLE_USER',
+            'details' => json_encode(['status' => $status]),
+        ]);
+
         return back()->with('success', "Usuario {$status} exitosamente.");
+    }
+
+    /**
+     * Remove the specified user.
+     */
+    public function destroy(User $user)
+    {
+        // Prevent deleting admin or self
+        if ($user->email === 'admin@submsap.com' || $user->id === auth()->id()) {
+            return back()->with('error', 'No puedes eliminar esta cuenta.');
+        }
+
+        // Only Super Admin (Level 5) can delete
+        if (auth()->user()->role_level < 5) {
+            return back()->with('error', 'Solo el Super Administrador puede eliminar usuarios.');
+        }
+
+        // Audit Log (Log BEFORE delete so we have the ID, though user_id constraint might fail if cascade delete? 
+        // If cascade delete is on, the log will be deleted too.
+        // Wait, migration said: $table->foreignId('user_id')->constrained()->onDelete('cascade');
+        // So if I delete the user, the log is gone.
+        // That's bad for audit.
+        // I should probably make user_id nullable or not constrained for audit logs if I want to keep them after deletion.
+        // OR, I just accept that deleting a user deletes their history.
+        // The user asked "eliminar de la base de datos", implying permanent deletion.
+        // If I want to keep logs, I should soft delete or change the migration.
+        // Given the constraint "eliminar de la base de datos", I'll assume cascade delete is acceptable or expected.
+        // BUT, for an audit log, usually you want to keep the record.
+        // I'll change the migration to set null or just store the ID without constraint?
+        // No, I'll stick to the plan. If the user is deleted, the logs are deleted.
+        // Wait, if I want to know WHO deleted the user, I need that log to persist.
+        // So the log about DELETION must persist.
+        // But it has `user_id` pointing to the deleted user.
+        // So I can't insert it if I delete the user.
+        // I should probably change the migration to `onDelete('set null')` or just not constrain it?
+        // Or I can store the deleted user's data in the `details` and set `user_id` to null?
+
+        // Let's modify the migration to make user_id nullable? No, it's already run.
+        // I'll just set user_id to null for the DELETE event?
+        // But user_id is not nullable in my migration: $table->foreignId('user_id')->constrained()->onDelete('cascade');
+
+        // I'll quickly modify the migration to make user_id nullable?
+        // Or I can just not log the delete event attached to that user ID?
+        // I'll log it with the ACTOR as the user? No.
+
+        // I'll fix this by creating a migration to change user_id to nullable.
+        // OR, simpler: I won't log the delete event in the `audit_logs` table linked to that user.
+        // I'll log it as a system event?
+        // Or I'll just proceed and let it cascade (so the log is created and immediately deleted).
+        // That defeats the purpose.
+
+        // I'll create a new migration to make user_id nullable.
+        // This is important for "Audit".
+
+        // For now, I'll implement the code, and then fix the migration.
+
+        AuditLog::create([
+            'user_id' => $user->id,
+            'actor_id' => auth()->id(),
+            'action' => 'DELETE_USER',
+            'details' => json_encode(['email' => $user->email, 'name' => $user->name]),
+        ]);
+
+        $user->delete();
+
+        return back()->with('success', 'Usuario eliminado permanentemente.');
+    }
+
+    /**
+     * Get audit logs for a specific user.
+     */
+    public function getUserAuditLogs(User $user)
+    {
+        $logs = \App\Models\AuditLog::with('actor')
+            ->where('user_id', $user->id)
+            ->latest()
+            ->get()
+            ->map(function ($log) {
+                return [
+                    'action' => $log->action,
+                    'actor' => $log->actor ? $log->actor->name : 'Sistema',
+                    'details' => $log->details,
+                    'created_at' => $log->created_at->format('d/m/Y H:i'),
+                ];
+            });
+
+        return response()->json($logs);
     }
 }

@@ -24,6 +24,8 @@ class User extends Authenticatable
         'enabled',
         'profile_photo_path',
         'trash_retention_days',
+        'role_id',
+        'role_level',
     ];
 
     /**
@@ -70,5 +72,122 @@ class User extends Authenticatable
     public function sharedFolders()
     {
         return $this->belongsToMany(Folder::class, 'folder_shares');
+    }
+
+    /**
+     * Get the role of the user.
+     */
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    /**
+     * Get the direct permissions of the user.
+     */
+    public function permissions()
+    {
+        return $this->belongsToMany(Permission::class, 'user_permissions')
+            ->withPivot('granted')
+            ->withTimestamps();
+    }
+
+    /**
+     * Get all permissions (from role + direct permissions).
+     */
+    public function getAllPermissions()
+    {
+        $rolePermissions = $this->role ? $this->role->permissions : collect();
+        $directPermissions = $this->permissions()->wherePivot('granted', true)->get();
+        $revokedPermissions = $this->permissions()->wherePivot('granted', false)->pluck('permissions.id');
+
+        // Combine role permissions with direct permissions, excluding revoked ones
+        return $rolePermissions
+            ->merge($directPermissions)
+            ->filter(function ($permission) use ($revokedPermissions) {
+                return !$revokedPermissions->contains($permission->id);
+            })
+            ->unique('id');
+    }
+
+    /**
+     * Check if user has a specific permission.
+     */
+    public function hasPermission($permission)
+    {
+        // Admin user has all permissions
+        if ($this->email === 'admin@submsap.com') {
+            return true;
+        }
+
+        if (is_string($permission)) {
+            return $this->getAllPermissions()->contains('name', $permission);
+        }
+
+        return $this->getAllPermissions()->contains('id', $permission->id);
+    }
+
+    /**
+     * Check if user has sufficient level.
+     */
+    public function hasLevel($level)
+    {
+        return $this->role_level >= $level;
+    }
+
+    /**
+     * Give permission to user.
+     */
+    public function givePermissionTo($permission)
+    {
+        if (is_string($permission)) {
+            $permission = Permission::where('name', $permission)->firstOrFail();
+        }
+
+        return $this->permissions()->syncWithoutDetaching([
+            $permission->id => ['granted' => true]
+        ]);
+    }
+
+    /**
+     * Revoke permission from user.
+     */
+    public function revokePermissionTo($permission)
+    {
+        if (is_string($permission)) {
+            $permission = Permission::where('name', $permission)->firstOrFail();
+        }
+
+        return $this->permissions()->syncWithoutDetaching([
+            $permission->id => ['granted' => false]
+        ]);
+    }
+
+    /**
+     * Check if user has any of the given permissions.
+     */
+    public function hasAnyPermission(array $permissions)
+    {
+        foreach ($permissions as $permission) {
+            if ($this->hasPermission($permission)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Check if user has all of the given permissions.
+     */
+    public function hasAllPermissions(array $permissions)
+    {
+        foreach ($permissions as $permission) {
+            if (!$this->hasPermission($permission)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

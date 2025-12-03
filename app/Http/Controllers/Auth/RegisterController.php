@@ -29,15 +29,21 @@ class RegisterController extends Controller
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
+        // Find basic role (Level 1)
+        $basicRole = \App\Models\Role::where('level', 1)->first();
+
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'enabled' => true,
+            'enabled' => false, // Disabled by default
+            'role_level' => 1,
+            'role_id' => $basicRole ? $basicRole->id : null,
         ]);
 
-        Auth::login($user);
+        // Do NOT login the user automatically
+        // Auth::login($user);
 
-        return redirect()->route('admin.dashboard');
+        return redirect()->route('login')->with('status', 'Registro exitoso. Tu cuenta ha sido creada pero está deshabilitada. Por favor, contacta al administrador para activarla.');
     }
 }
