@@ -21,23 +21,23 @@ Route::post('/register', [RegisterController::class, 'register']);
 
 // Admin Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
-    Route::get('/users', [AdminController::class, 'users'])->name('users');
-    Route::post('/users/{user}/toggle', [AdminController::class, 'toggleUser'])->name('users.toggle');
+    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard')->middleware('permission:view_dashboard_admin');
+    Route::get('/users', [AdminController::class, 'users'])->name('users')->middleware('permission:manage_users');
+    Route::post('/users/{user}/toggle', [AdminController::class, 'toggleUser'])->name('users.toggle')->middleware('permission:manage_users');
 
     // Permission management routes
-    Route::get('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'getUserPermissions'])->name('users.permissions.get');
-    Route::post('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'updateUserPermissions'])->name('users.permissions.update');
-    Route::post('/users/{user}/level', [\App\Http\Controllers\PermissionController::class, 'updateUserLevel'])->name('users.level.update');
-    Route::get('/users/{user}/audit-logs', [\App\Http\Controllers\AdminController::class, 'getUserAuditLogs'])->name('users.audit-logs');
-    Route::delete('/users/{user}', [\App\Http\Controllers\AdminController::class, 'destroy'])->name('users.destroy');
+    Route::get('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'getUserPermissions'])->name('users.permissions.get')->middleware('permission:manage_permissions');
+    Route::post('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'updateUserPermissions'])->name('users.permissions.update')->middleware('permission:manage_permissions');
+    Route::post('/users/{user}/level', [\App\Http\Controllers\PermissionController::class, 'updateUserLevel'])->name('users.level.update')->middleware('permission:manage_permissions');
+    Route::get('/users/{user}/audit-logs', [\App\Http\Controllers\AdminController::class, 'getUserAuditLogs'])->name('users.audit-logs')->middleware('permission:manage_users');
+    Route::delete('/users/{user}', [\App\Http\Controllers\AdminController::class, 'destroy'])->name('users.destroy')->middleware('permission:manage_users');
 
 
     // Database Management
-    Route::get('/database', [DatabaseManagementController::class, 'index'])->name('database.index');
-    Route::post('/database/backup', [DatabaseManagementController::class, 'backup'])->name('database.backup');
-    Route::post('/database/restore', [DatabaseManagementController::class, 'restore'])->name('database.restore');
-    Route::delete('/database/reset', [DatabaseManagementController::class, 'reset'])->name('database.reset');
+    Route::get('/database', [DatabaseManagementController::class, 'index'])->name('database.index')->middleware('permission:manage_database');
+    Route::post('/database/backup', [DatabaseManagementController::class, 'backup'])->name('database.backup')->middleware('permission:manage_database');
+    Route::post('/database/restore', [DatabaseManagementController::class, 'restore'])->name('database.restore')->middleware('permission:manage_database');
+    Route::delete('/database/reset', [DatabaseManagementController::class, 'reset'])->name('database.reset')->middleware('permission:manage_database');
 });
 
 // User Routes (Protected)
@@ -82,10 +82,10 @@ Route::middleware(['auth', 'user.enabled'])->group(function () {
 // Combustible Routes
 Route::middleware(['auth', 'user.enabled'])->prefix('combustible')->name('combustible.')->group(function () {
     // Admin only routes (validation will be in controllers)
-    Route::resource('directivos', \App\Http\Controllers\Combustible\DirectivoController::class);
-    Route::resource('choferes', \App\Http\Controllers\Combustible\ChoferController::class);
-    Route::resource('unidades', \App\Http\Controllers\Combustible\UnidadController::class);
-    Route::resource('areas-solicitantes', \App\Http\Controllers\Combustible\AreaSolicitanteController::class);
+    Route::resource('directivos', \App\Http\Controllers\Combustible\DirectivoController::class)->middleware('permission:manage_executives');
+    Route::resource('choferes', \App\Http\Controllers\Combustible\ChoferController::class)->middleware('permission:manage_drivers');
+    Route::resource('unidades', \App\Http\Controllers\Combustible\UnidadController::class)->middleware('permission:manage_units');
+    Route::resource('areas-solicitantes', \App\Http\Controllers\Combustible\AreaSolicitanteController::class)->middleware('permission:manage_departments');
 
     // Solicitudes - All authenticated users
     Route::resource('solicitudes', \App\Http\Controllers\Combustible\SolicitudCombustibleController::class);
@@ -102,11 +102,11 @@ Route::middleware(['auth', 'user.enabled'])->prefix('combustible')->name('combus
 
 // Excel to PDF Reports Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->prefix('reportes')->name('reportes.')->group(function () {
-    Route::get('/', [\App\Http\Controllers\ReporteController::class, 'index'])->name('index');
-    Route::post('/importar', [\App\Http\Controllers\ReporteController::class, 'importarExcel'])->name('importar');
-    Route::get('/pdf', [\App\Http\Controllers\ReporteController::class, 'generarPdf'])->name('pdf');
-    Route::get('/pdf/{hoja}', [\App\Http\Controllers\ReporteController::class, 'generarPdfHoja'])->name('pdf_hoja');
-    Route::delete('/limpiar', [\App\Http\Controllers\ReporteController::class, 'eliminarDatos'])->name('limpiar');
+    Route::get('/', [\App\Http\Controllers\ReporteController::class, 'index'])->name('index')->middleware('permission:view_reports');
+    Route::post('/importar', [\App\Http\Controllers\ReporteController::class, 'importarExcel'])->name('importar')->middleware('permission:import_excel');
+    Route::get('/pdf', [\App\Http\Controllers\ReporteController::class, 'generarPdf'])->name('pdf')->middleware('permission:generate_reports');
+    Route::get('/pdf/{hoja}', [\App\Http\Controllers\ReporteController::class, 'generarPdfHoja'])->name('pdf_hoja')->middleware('permission:generate_reports');
+    Route::delete('/limpiar', [\App\Http\Controllers\ReporteController::class, 'eliminarDatos'])->name('limpiar')->middleware('permission:manage_database');
 });
 
 // Import Demo Routes
