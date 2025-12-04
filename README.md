@@ -236,6 +236,70 @@ Ejemplo: `http://192.168.1.100:8000`
 > [!NOTE]
 > Para una guía completa y detallada, consulta **[INSTRUCCIONES_RED_LOCAL.md](INSTRUCCIONES_RED_LOCAL.md)**
 
+## 🔄 Workflow Git y Entornos
+
+### Estrategia de Branching
+
+Este proyecto usa **GitFlow Simplificado** para separar desarrollo de producción:
+
+- **`main`** - Código en producción (estable, protegida)
+- **`develop`** - Código de desarrollo activo
+- **`feature/*`** - Nuevas funcionalidades
+- **`bugfix/*`** - Corrección de bugs
+- **`hotfix/*`** - Correcciones urgentes en producción
+
+```
+main (producción)
+  └── develop (desarrollo)
+       ├── feature/nueva-funcionalidad
+       ├── bugfix/correccion-bug
+       └── hotfix/urgente (desde main)
+```
+
+**Para desarrollar una nueva funcionalidad:**
+```bash
+git checkout develop
+git pull
+git checkout -b feature/nombre-descriptivo
+# ... hacer cambios ...
+git push -u origin feature/nombre-descriptivo
+# Crear Pull Request: feature/nombre-descriptivo -> develop
+```
+
+> [!IMPORTANT]
+> **Documentación completa**: Ver **[WORKFLOW_GIT.md](WORKFLOW_GIT.md)** para workflows detallados
+
+### Múltiples Entornos
+
+El proyecto soporta múltiples entornos para separar desarrollo de producción:
+
+- **Development** (`local`) - Desarrollo en tu máquina
+- **Production** (`production`) - Sistema en vivo
+- **Testing** (`testing`) - Tests automatizados
+
+**Cambiar entre entornos:**
+```bash
+# Windows
+cd scripts
+cambiar-entorno.bat development
+
+# PowerShell
+.\scripts\cambiar-entorno.ps1 development
+```
+
+**Archivos de configuración:**
+- `.env.development.example` - Plantilla para desarrollo
+- `.env.production.example` - Plantilla para producción
+- `.env.testing.example` - Plantilla para testing
+
+> [!IMPORTANT]
+> **Documentación completa**: Ver **[ENTORNOS.md](ENTORNOS.md)** para configuración detallada
+
+**Bases de datos recomendadas:**
+- Development: `submsap_domcca_dev`
+- Production: `submsap_domcca_prod`
+- Testing: SQLite en memoria
+
 ## 🗂️ Estructura del Proyecto
 
 ```
