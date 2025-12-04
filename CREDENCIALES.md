@@ -1,11 +1,3 @@
-# Credenciales de Administrador
-
-## Usuario Administrador
-
-Para acceder al panel de administración, usa las siguientes credenciales:
-
-- **Nombre**: Administrador
-- **Correo**: admin@submsap.com
 - **Contraseña**: CEAS.DOMCCA
 
 ## Acceso
