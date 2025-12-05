@@ -639,6 +639,29 @@
                             class="bi bi-exclamation-triangle"></i><span class="sidebar-text"
                             data-i18n="nav.failureReport">Reporte de Fallos</span></a></li>
             @endcan
+
+            {{-- Control de Correspondencia Module --}}
+            <li class="menu-item">
+                <a href="#correspondenciaSubmenu" data-bs-toggle="collapse"
+                    class="{{request()->routeIs('correspondencia.*') ? 'active' : ''}}"><i
+                        class="bi bi-envelope"></i><span class="sidebar-text">Control de Correspondencia</span><i
+                        class="bi bi-chevron-down ms-auto"></i></a>
+                <div class="collapse {{request()->routeIs('correspondencia.*') ? 'show' : ''}}"
+                    id="correspondenciaSubmenu">
+                    <ul class="list-unstyled">
+                        <li><a href="{{route('correspondencia.recepcionada.index')}}"
+                                class="{{request()->routeIs('correspondencia.recepcionada.*') ? 'active' : ''}}"><i
+                                    class="bi bi-inbox"></i><span class="sidebar-text">Correspondencia
+                                    Recepcionada</span></a></li>
+                        <li><a href="#"><i class="bi bi-building"></i><span class="sidebar-text">Oficialía de
+                                    Partes</span></a></li>
+                        <li><a href="{{route('correspondencia.gestion-datos')}}"
+                                class="{{request()->routeIs('correspondencia.gestion-datos') ? 'active' : ''}}">
+                                <i class="bi bi-database"></i><span class="sidebar-text">Gestión de Datos</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
         </ul>
         <div class="sidebar-footer">
             <button class="language-toggle" id="language-toggle">
@@ -713,4 +736,3 @@
 </body>
 
 </html>
-

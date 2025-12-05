@@ -1,0 +1,377 @@
+@extends('layouts.app')
+
+@section('title', 'Gestión de Datos')
+@section('page-title', 'Gestión de Datos - Correspondencia')
+
+@section('content')
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Gestión de Datos de Correspondencia</h5>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#nuevoRegistroModal">
+                <i class="bi bi-plus-circle"></i> Nuevo Registro
+            </button>
+        </div>
+        <div class="card-body">
+            <!-- Tabs -->
+            <ul class="nav nav-tabs mb-3" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="remitentes-tab" data-bs-toggle="tab" data-bs-target="#remitentes"
+                        type="button" role="tab">
+                        <i class="bi bi-person"></i> Remitentes
+                        <span class="badge bg-primary">{{ $remitentes->count() }}</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="destinatarios-tab" data-bs-toggle="tab" data-bs-target="#destinatarios"
+                        type="button" role="tab">
+                        <i class="bi bi-people"></i> Destinatarios
+                        <span class="badge bg-primary">{{ $destinatarios->count() }}</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="asuntos-tab" data-bs-toggle="tab" data-bs-target="#asuntos" type="button"
+                        role="tab">
+                        <i class="bi bi-tag"></i> Asuntos
+                        <span class="badge bg-primary">{{ $asuntos->count() }}</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="turnados-tab" data-bs-toggle="tab" data-bs-target="#turnados" type="button"
+                        role="tab">
+                        <i class="bi bi-arrow-right-circle"></i> Turnado
+                        <span class="badge bg-primary">{{ $turnados->count() }}</span>
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Remitentes Tab -->
+                <div class="tab-pane fade show active" id="remitentes" role="tabpanel">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Fecha de Registro</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($remitentes as $remitente)
+                                    <tr>
+                                        <td>{{ $remitente->id }}</td>
+                                        <td>{{ $remitente->nombre }}</td>
+                                        <td>{{ $remitente->created_at->format('d/m/Y H:i') }}</td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-info text-white"
+                                                    onclick="editarRegistro('remitente', {{ $remitente->id }}, '{{ $remitente->nombre }}')">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <form method="POST"
+                                                    action="{{ route('correspondencia.gestion-datos.destroy', ['tipo' => 'remitente', 'id' => $remitente->id]) }}"
+                                                    class="d-inline">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-danger"
+                                                        onclick="return confirm('¿Estás seguro de eliminar este remitente?')">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4" class="text-center">No hay remitentes registrados</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Destinatarios Tab -->
+                <div class="tab-pane fade" id="destinatarios" role="tabpanel">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Fecha de Registro</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($destinatarios as $destinatario)
+                                    <tr>
+                                        <td>{{ $destinatario->id }}</td>
+                                        <td>{{ $destinatario->nombre }}</td>
+                                        <td>{{ $destinatario->created_at->format('d/m/Y H:i') }}</td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-info text-white"
+                                                    onclick="editarRegistro('destinatario', {{ $destinatario->id }}, '{{ $destinatario->nombre }}')">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <form method="POST"
+                                                    action="{{ route('correspondencia.gestion-datos.destroy', ['tipo' => 'destinatario', 'id' => $destinatario->id]) }}"
+                                                    class="d-inline">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-danger"
+                                                        onclick="return confirm('¿Estás seguro de eliminar este destinatario?')">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4" class="text-center">No hay destinatarios registrados</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Asuntos Tab -->
+                <div class="tab-pane fade" id="asuntos" role="tabpanel">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre del Asunto</th>
+                                    <th>Fecha de Registro</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($asuntos as $asunto)
+                                    <tr>
+                                        <td>{{ $asunto->id }}</td>
+                                        <td>{{ $asunto->nombre }}</td>
+                                        <td>{{ $asunto->created_at->format('d/m/Y H:i') }}</td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-info text-white"
+                                                    onclick="editarRegistro('asunto', {{ $asunto->id }}, '{{ $asunto->nombre }}')">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <form method="POST"
+                                                    action="{{ route('correspondencia.gestion-datos.destroy', ['tipo' => 'asunto', 'id' => $asunto->id]) }}"
+                                                    class="d-inline">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-danger"
+                                                        onclick="return confirm('¿Estás seguro de eliminar este asunto?')">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4" class="text-center">No hay asuntos registrados</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Turnados Tab -->
+                <div class="tab-pane fade" id="turnados" role="tabpanel">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Turnado</th>
+                                    <th>Fecha de Registro</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($turnados as $turnado)
+                                    <tr>
+                                        <td>{{ $turnado->id }}</td>
+                                        <td>{{ $turnado->nombre }}</td>
+                                        <td>{{ $turnado->created_at->format('d/m/Y H:i') }}</td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-info text-white"
+                                                    onclick="editarRegistro('turnado', {{ $turnado->id }}, '{{ $turnado->nombre }}')">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <form method="POST"
+                                                    action="{{ route('correspondencia.gestion-datos.destroy', ['tipo' => 'turnado', 'id' => $turnado->id]) }}"
+                                                    class="d-inline">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-danger"
+                                                        onclick="return confirm('¿Estás seguro de eliminar este turnado?')">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4" class="text-center">No hay turnados registrados</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Registro -->
+    <div class="modal fade" id="nuevoRegistroModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="POST" action="{{ route('correspondencia.gestion-datos.store') }}">
+                    @csrf
+                    <div class="modal-header">
+                        <h5 class="modal-title">Nuevo Registro</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="tipoRegistro" class="form-label">Tipo de Registro</label>
+                            <select class="form-control" id="tipoRegistro" name="tipo" required>
+                                <option value="">Seleccione un tipo...</option>
+                                <option value="remitente">Remitente</option>
+                                <option value="destinatario">Destinatario</option>
+                                <option value="asunto">Asunto</option>
+                                <option value="turnado">Turnado</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombreRegistro" class="form-label" id="labelNombre">Nombre</label>
+                            <input type="text" class="form-control text-uppercase" id="nombreRegistro" name="nombre"
+                                required maxlength="255" style="text-transform: uppercase;">
+                            <small class="text-muted">El texto se convertirá automáticamente a mayúsculas</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Registro -->
+    <div class="modal fade" id="editarRegistroModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="POST" id="formEditar">
+                    @csrf
+                    @method('PUT')
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="tituloEditar">Editar Registro</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="nombreEditar" class="form-label" id="labelNombreEditar">Nombre</label>
+                            <input type="text" class="form-control text-uppercase" id="nombreEditar" name="nombre" required
+                                maxlength="255" style="text-transform: uppercase;">
+                            <small class="text-muted">El texto se convertirá automáticamente a mayúsculas</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Actualizar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cambiar label según tipo seleccionado
+        document.getElementById('tipoRegistro').addEventListener('change', function () {
+            const tipo = this.value;
+            const label = document.getElementById('labelNombre');
+
+            if (tipo === 'remitente') {
+                label.textContent = 'Nombre del Remitente';
+            } else if (tipo === 'destinatario') {
+                label.textContent = 'Nombre del Destinatario';
+            } else if (tipo === 'asunto') {
+                label.textContent = 'Nombre del Asunto';
+            } else if (tipo === 'turnado') {
+                label.textContent = 'Turnado';
+            } else {
+                label.textContent = 'Nombre';
+            }
+        });
+
+        // Función para editar registro
+        function editarRegistro(tipo, id, nombre) {
+            const modal = new bootstrap.Modal(document.getElementById('editarRegistroModal'));
+            const form = document.getElementById('formEditar');
+            const titulo = document.getElementById('tituloEditar');
+            const label = document.getElementById('labelNombreEditar');
+            const input = document.getElementById('nombreEditar');
+
+            // Configurar título y label según tipo
+            if (tipo === 'remitente') {
+                titulo.textContent = 'Editar Remitente';
+                label.textContent = 'Nombre del Remitente';
+            } else if (tipo === 'destinatario') {
+                titulo.textContent = 'Editar Destinatario';
+                label.textContent = 'Nombre del Destinatario';
+            } else if (tipo === 'asunto') {
+                titulo.textContent = 'Editar Asunto';
+                label.textContent = 'Nombre del Asunto';
+            } else if (tipo === 'turnado') {
+                titulo.textContent = 'Editar Turnado';
+                label.textContent = 'Turnado';
+            }
+
+            // Configurar acción del formulario
+            form.action = `{{ url('correspondencia/gestion-datos') }}/${tipo}/${id}`;
+
+            // Rellenar input
+            input.value = nombre;
+
+            modal.show();
+        }
+
+        // Forzar mayúsculas en tiempo real
+        document.querySelectorAll('.text-uppercase').forEach(input => {
+            input.addEventListener('input', function () {
+                this.value = this.value.toUpperCase();
+            });
+        });
+    </script>
+@endsection

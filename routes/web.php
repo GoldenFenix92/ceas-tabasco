@@ -100,6 +100,18 @@ Route::middleware(['auth', 'user.enabled'])->prefix('combustible')->name('combus
     Route::get('api/unidades/{inventario}/details', [\App\Http\Controllers\Combustible\UnidadController::class, 'getDetails'])->name('api.unidades.details');
 });
 
+// Correspondencia Routes
+Route::middleware(['auth', 'user.enabled'])->prefix('correspondencia')->name('correspondencia.')->group(function () {
+    Route::get('/gestion-datos', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'index'])
+        ->name('gestion-datos');
+    Route::post('/gestion-datos', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'store'])
+        ->name('gestion-datos.store');
+    Route::put('/gestion-datos/{tipo}/{id}', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'update'])
+        ->name('gestion-datos.update');
+    Route::delete('/gestion-datos/{tipo}/{id}', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'destroy'])
+        ->name('gestion-datos.destroy');
+});
+
 // Excel to PDF Reports Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->prefix('reportes')->name('reportes.')->group(function () {
     Route::get('/', [\App\Http\Controllers\ReporteController::class, 'index'])->name('index')->middleware('permission:view_reports');
@@ -122,3 +134,17 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/reports/fetch/{table}', [\App\Http\Controllers\ImportController::class, 'fetchTable'])->name('reports.fetch');
     Route::get('/reports/pdf/{table}', [\App\Http\Controllers\ImportController::class, 'downloadPdf'])->name('reports.pdf');
 });
+
+// Correspondencia Routes (Protected)
+Route::middleware(['auth', 'user.enabled'])->prefix('correspondencia')->name('correspondencia.')->group(function () {
+    // Gestión de Datos
+    Route::get('/gestion-datos', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'index'])->name('gestion-datos');
+    Route::post('/gestion-datos', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'store'])->name('gestion-datos.store');
+    Route::put('/gestion-datos/{tipo}/{id}', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'update'])->name('gestion-datos.update');
+    Route::delete('/gestion-datos/{tipo}/{id}', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'destroy'])->name('gestion-datos.destroy');
+
+    // Correspondencia Recepcionada
+    Route::resource('recepcionada', \App\Http\Controllers\Correspondencia\CorrespondenciaRecepcionadaController::class);
+    Route::get('/recepcionada/{id}/pdf', [\App\Http\Controllers\Correspondencia\CorrespondenciaRecepcionadaController::class, 'generatePdf'])->name('recepcionada.pdf');
+});
+
