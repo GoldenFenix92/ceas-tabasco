@@ -86,7 +86,7 @@
     <div class="modal fade" id="correspondenciaModal" tabindex="-1" aria-labelledby="correspondenciaModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-xl">
-            <div class="modal-content">
+            <div class="modal-content bg-body text-body-emphasis">
                 <form id="formCorrespondencia" method="POST">
                     @csrf
                     <input type="hidden" id="method" name="_method" value="POST">
@@ -228,103 +228,101 @@
     </div>
     </div>
 
-        <div class="modal fade" id="selectorTipoPdfModal" tabindex="-1">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header bg-primary text-white">
-                        <h5 class="modal-title"><i class="bi bi-file-pdf me-2"></i>Seleccionar Tipo de PDF</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+    <div class="modal fade" id="selectorTipoPdfModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-file-pdf me-2"></i>Seleccionar Tipo de PDF</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-3">Seleccione el formato de PDF que desea generar:</p>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-outline-primary btn-lg" onclick="generarPdfTipo('con-asunto')">
+                            <i class="bi bi-file-text me-2"></i><strong>Con Asunto Completo</strong>
+                            <small class="d-block text-muted mt-1">Incluye DE, PARA y detalles del ASUNTO</small>
+                        </button>
+                        <button type="button" class="btn btn-outline-success btn-lg" onclick="generarPdfTipo('sin-asunto')">
+                            <i class="bi bi-file-earmark me-2"></i><strong>Asunto Simplificado</strong>
+                            <small class="d-block text-muted mt-1">Incluye DE y PARA con ASUNTO resaltado</small>
+                        </button>
+                        <button type="button" class="btn btn-outline-warning btn-lg"
+                            onclick="generarPdfTipo('asunto-sin-remitente')">
+                            <i class="bi bi-file-earmark-text me-2"></i><strong>Solo Asunto</strong>
+                            <small class="d-block text-muted mt-1">ASUNTO resaltado sin DE ni PARA</small>
+                        </button>
                     </div>
-                    <div class="modal-body">
-                        <p class="text-muted mb-3">Seleccione el formato de PDF que desea generar:</p>
-                        <div class="d-grid gap-2">
-                            <button type="button" class="btn btn-outline-primary btn-lg"
-                                onclick="generarPdfTipo('con-asunto')">
-                                <i class="bi bi-file-text me-2"></i><strong>Con Asunto Completo</strong>
-                                <small class="d-block text-muted mt-1">Incluye DE, PARA y detalles del ASUNTO</small>
-                            </button>
-                            <button type="button" class="btn btn-outline-success btn-lg"
-                                onclick="generarPdfTipo('sin-asunto')">
-                                <i class="bi bi-file-earmark me-2"></i><strong>Asunto Simplificado</strong>
-                                <small class="d-block text-muted mt-1">Incluye DE y PARA con ASUNTO resaltado</small>
-                            </button>
-                            <button type="button" class="btn btn-outline-warning btn-lg"
-                                onclick="generarPdfTipo('asunto-sin-remitente')">
-                                <i class="bi bi-file-earmark-text me-2"></i><strong>Solo Asunto</strong>
-                                <small class="d-block text-muted mt-1">ASUNTO resaltado sin DE ni PARA</small>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                 </div>
             </div>
         </div>
+    </div>
 
-        <script>
-            // Forzar mayúsculas en campos de texto
-            document.querySelectorAll('.text-uppercase').forEach(input => {
-                input.addEventListener('input', function () {
-                    this.value = this.value.toUpperCase();
-                });
+    <script>
+        // Forzar mayúsculas en campos de texto
+        document.querySelectorAll('.text-uppercase').forEach(input => {
+            input.addEventListener('input', function () {
+                this.value = this.value.toUpperCase();
             });
+        });
 
-            // Abrir modal para nueva correspondencia
-            function abrirModalNueva() {
-                document.getElementById('correspondenciaModalLabel').textContent = 'Nueva Correspondencia';
-                document.getElementById('formCorrespondencia').action = '{{ route("correspondencia.recepcionada.store") }}';
-                document.getElementById('method').value = 'POST';
-                document.getElementById('formCorrespondencia').reset();
-                // Establecer fecha actual
-                document.getElementById('fecha').valueAsDate = new Date();
+        // Abrir modal para nueva correspondencia
+        function abrirModalNueva() {
+            document.getElementById('correspondenciaModalLabel').textContent = 'Nueva Correspondencia';
+            document.getElementById('formCorrespondencia').action = '{{ route("correspondencia.recepcionada.store") }}';
+            document.getElementById('method').value = 'POST';
+            document.getElementById('formCorrespondencia').reset();
+            // Establecer fecha actual
+            document.getElementById('fecha').valueAsDate = new Date();
+        }
+
+        // Editar correspondencia (cargar datos via AJAX)
+        function editarCorrespondencia(id) {
+            document.getElementById('correspondenciaModalLabel').textContent = 'Editar Correspondencia';
+            document.getElementById('method').value = 'PUT';
+
+            // Cargar datos via fetch
+            fetch(`/correspondencia/recepcionada/${id}/edit`)
+                .then(response => response.json())
+                .then(data => {
+                    // Aquí implementarías la lógica para cargar los datos
+                    // Por ahora, simplemente redirigiremos
+                    window.location.href = `/correspondencia/recepcionada/${id}/edit`;
+                });
+        }
+
+        // Variable global para almacenar ID de correspondencia
+        let correspondenciaIdActual = null;
+
+        // Abrir modal selector de tipo PDF
+        function verPdf(id) {
+            correspondenciaIdActual = id;
+            const modal = new bootstrap.Modal(document.getElementById('selectorTipoPdfModal'));
+            modal.show();
+        }
+
+        // Generar PDF del tipo seleccionado
+        function generarPdfTipo(tipo) {
+            if (!correspondenciaIdActual) {
+                alert('Error: No se ha seleccionado una correspondencia');
+                return;
             }
-
-            // Editar correspondencia (cargar datos via AJAX)
-            function editarCorrespondencia(id) {
-                document.getElementById('correspondenciaModalLabel').textContent = 'Editar Correspondencia';
-                document.getElementById('method').value = 'PUT';
-
-                // Cargar datos via fetch
-                fetch(`/correspondencia/recepcionada/${id}/edit`)
-                    .then(response => response.json())
-                    .then(data => {
-                        // Aquí implementarías la lógica para cargar los datos
-                        // Por ahora, simplemente redirigiremos
-                        window.location.href = `/correspondencia/recepcionada/${id}/edit`;
-                    });
+            const pdfUrl = `/correspondencia/recepcionada/${correspondenciaIdActual}/pdf/${tipo}`;
+            document.getElementById('pdfFrame').src = pdfUrl;
+            const selectorModal = bootstrap.Modal.getInstance(document.getElementById('selectorTipoPdfModal'));
+            if (selectorModal) {
+                selectorModal.hide();
             }
-
-            // Variable global para almacenar ID de correspondencia
-            let correspondenciaIdActual = null;
-
-            // Abrir modal selector de tipo PDF
-            function verPdf(id) {
-                correspondenciaIdActual = id;
-                const modal = new bootstrap.Modal(document.getElementById('selectorTipoPdfModal'));
-                modal.show();
-            }
-
-            // Generar PDF del tipo seleccionado
-            function generarPdfTipo(tipo) {
-                if (!correspondenciaIdActual) {
-                    alert('Error: No se ha seleccionado una correspondencia');
-                    return;
-                }
-                const pdfUrl = `/correspondencia/recepcionada/${correspondenciaIdActual}/pdf/${tipo}`;
-                document.getElementById('pdfFrame').src = pdfUrl;
-                const selectorModal = bootstrap.Modal.getInstance(document.getElementById('selectorTipoPdfModal'));
-                if (selectorModal) {
-                    selectorModal.hide();
-                }
-                const pdfModal = new bootstrap.Modal(document.getElementById('pdfModal'));
-                pdfModal.show();
-            }
+            const pdfModal = new bootstrap.Modal(document.getElementById('pdfModal'));
+            pdfModal.show();
+        }
 
 
-            // Imprimir PDF
-            function imprimirPdf() {
-                document.getElementById('pdfFrame').contentWindow.print();
-            }
-        </script>
+        // Imprimir PDF
+        function imprimirPdf() {
+            document.getElementById('pdfFrame').contentWindow.print();
+        }
+    </script>
 @endsection

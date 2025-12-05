@@ -75,7 +75,7 @@
         }
 
         .field-row {
-            margin: 20px 0;
+            margin: 10px 0;
             font-size: 7pt;
         }
 
@@ -90,7 +90,12 @@
             min-width: 80px;
         }
 
-        .asunto-contenido { text-align: center; font-size: 12pt; font-weight: bold; margin: 10px 0 35px 0; }
+        .asunto-contenido {
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 10px 0 15px 0;
+        }
 
         table.turnados {
             width: 99%;
@@ -247,11 +252,10 @@
                             @endphp
                             <tr>
                                 <td>{{ $turnado }}</td>
-                                <td><span class="checkbox {{ $marcado && $marcado->atender ? 'checked' : '' }}"></span></td>
-                                <td><span class="checkbox {{ $marcado && $marcado->comentar ? 'checked' : '' }}"></span></td>
-                                <td><span class="checkbox {{ $marcado && $marcado->conocimiento ? 'checked' : '' }}"></span>
-                                </td>
-                                <td><span class="checkbox {{ $marcado && $marcado->archivar ? 'checked' : '' }}"></span></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -264,9 +268,10 @@
                     <div class="comentario-line"></div>
                 </div>
 
-                <div class="firma">
-                    <div class="firma-label">FIRMA:</div>
-                    <div class="firma-line"></div>
+                <!-- FIRMA CENTRADA -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <div style="font-weight: bold; font-size: 7pt; margin-bottom: 5px;">FIRMA:</div>
+                    <div style="border-bottom: 1px solid #000; width: 200px; margin: 0 auto; height: 40px;"></div>
                 </div>
             </div>
         @endfor

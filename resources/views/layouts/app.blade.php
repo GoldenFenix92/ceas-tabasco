@@ -470,6 +470,75 @@
             padding-left: 0;
             list-style: none
         }
+    
+        /* TEMA OSCURO GLOBAL PARA MODALES Y FORMS */
+        [data-theme="dark"] .modal-content {
+            background-color: #212529 !important;
+            color: #f8f9fa !important;
+            border-color: #495057 !important;
+        }
+
+        [data-theme="dark"] .modal-header {
+            background-color: #343a40 !important;
+            color: #f8f9fa !important;
+            border-bottom-color: #495057 !important;
+        }
+
+        [data-theme="dark"] .modal-footer {
+            background-color: #343a40 !important;
+            border-top-color: #495057 !important;
+        }
+
+        [data-theme="dark"] .form-control,
+        [data-theme="dark"] .form-select,
+        [data-theme="dark"] textarea.form-control {
+            background-color: #495057 !important;
+            color: #f8f9fa !important;
+            border-color: #6c757d !important;
+        }
+
+        [data-theme="dark"] .form-control:focus,
+        [data-theme="dark"] .form-select:focus {
+            background-color: #495057 !important;
+            color: #f8f9fa !important;
+            border-color: #86b7fe !important;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+        }
+
+        [data-theme="dark"] label,
+        [data-theme="dark"] .form-label {
+            color: #f8f9fa !important;
+        }
+
+        [data-theme="dark"] .table {
+            color: #f8f9fa !important;
+        }
+
+        [data-theme="dark"] .table thead {
+            background-color: #495057 !important;
+            color: #f8f9fa !important;
+        }
+
+        [data-theme="dark"] .table tbody td {
+            background-color: #343a40 !important;
+            border-color: #495057 !important;
+        }
+
+        [data-theme="dark"] .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        [data-theme="dark"] .text-muted,
+        [data-theme="dark"] .small,
+        [data-theme="dark"] small {
+            color: #adb5bd !important;
+        }
+
+        [data-theme="dark"] .modal-body {
+            color: #f8f9fa !important;
+        }
+
+
     </style>
     <style>
         /* Permissions Modal Styles */
@@ -736,3 +805,5 @@
 </body>
 
 </html>
+
+

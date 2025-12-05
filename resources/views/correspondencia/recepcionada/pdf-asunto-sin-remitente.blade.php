@@ -87,10 +87,14 @@
         .field-line {
             border-bottom: 1px solid #000;
             display: inline-block;
-            min-width: 80px;
         }
 
-        .asunto-contenido { text-align: center; font-size: 12pt; font-weight: bold; margin: 10px 0 35px 0; }
+        .asunto-contenido {
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 10px 0 35px 0;
+        }
 
         table.turnados {
             width: 99%;
@@ -178,86 +182,87 @@
 <body>
     <div class="container">
         @for($i = 0; $i < 2; $i++)
-            <div class="half">
-                <div class="header-logos">
-                    <table>
-                        <tr>
-                            <td style="width: 18%; text-align: left;">
-                                <img src="{{ public_path('images/logo-light.png') }}" class="logo">
-                            </td>
-                            <td style="width: 64%; text-align: center;">
-                                <div class="header-text">
-                                    GOBIERNO DEL ESTADO DE TABASCO<br>
-                                    COMISIÓN ESTATAL DE AGUA Y SANEAMIENTO<br>
-                                    DIRECCIÓN DE OPERACIÓN, MANTENIMIENTO<br>
-                                    Y CONTROL DE CALIDAD DEL AGUA
-                                </div>
-                            </td>
-                            <td style="width: 18%; text-align: right;">
-                                <img src="{{ public_path('images/logo-ceas.png') }}" class="logo">
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-
-                <div class="title">CONTROL DE CORRESPONDENCIA RECEPCIONADA {{ now()->year }}</div>
-
-                <div class="field-row">
-                    <span class="field-label">FECHA:</span>
-                    <span
-                        class="field-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-                    <span class="field-label" style="margin-left: 10px;">FOLIO:</span>
-                    <span
-                        class="field-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-                </div>
-
-                <div class="field-row">
-                    <span class="field-label">ASUNTO:</span>
-                </div>
-                <div class="asunto-contenido">{{ $correspondencia->asunto_completo ?? '' }}</div>
-
-                <table class="turnados">
-                    <thead>
-                        <tr>
-                            <th style="width: 52%;">TURNADO A:</th>
-                            <th style="width: 12%;">ATENDER</th>
-                            <th style="width: 12%;">COMENTAR</th>
-                            <th style="width: 12%;">CONOCIMIENTO</th>
-                            <th style="width: 12%;">ARCHIVAR</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($turnadosDisponibles as $turnado)
-                            @php
-                                $marcado = $turnadosMarcados->get($turnado);
-                            @endphp
+                <div class="half">
+                    <div class="header-logos">
+                        <table>
                             <tr>
-                                <td>{{ $turnado }}</td>
-                                <td><span class="checkbox {{ $marcado && $marcado->atender ? 'checked' : '' }}"></span></td>
-                                <td><span class="checkbox {{ $marcado && $marcado->comentar ? 'checked' : '' }}"></span></td>
-                                <td><span class="checkbox {{ $marcado && $marcado->conocimiento ? 'checked' : '' }}"></span>
+                                <td style="width: 18%; text-align: left;">
+                                    <img src="{{ public_path('images/logo-light.png') }}" class="logo">
                                 </td>
-                                <td><span class="checkbox {{ $marcado && $marcado->archivar ? 'checked' : '' }}"></span></td>
+                                <td style="width: 64%; text-align: center;">
+                                    <div class="header-text">
+                                        GOBIERNO DEL ESTADO DE TABASCO<br>
+                                        COMISIÓN ESTATAL DE AGUA Y SANEAMIENTO<br>
+                                        DIRECCIÓN DE OPERACIÓN, MANTENIMIENTO<br>
+                                        Y CONTROL DE CALIDAD DEL AGUA
+                                    </div>
+                                </td>
+                                <td style="width: 18%; text-align: right;">
+                                    <img src="{{ public_path('images/logo-ceas.png') }}" class="logo">
+                                </td>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        </table>
+                    </div>
 
-                <div class="comentario">
-                    <div class="comentario-label">COMENTARIO:</div>
-                    <div class="comentario-line">{{ $correspondencia->comentario }}</div>
-                    <div class="comentario-line"></div>
-                    <div class="comentario-line"></div>
-                </div>
+                    <div class="title">CONTROL DE CORRESPONDENCIA RECEPCIONADA {{ now()->year }}</div>
 
-                <div class="firma">
-                    <div class="firma-label">FIRMA:</div>
-                    <div class="firma-line"></div>
+                    <div class="field-row">
+                        <span class="field-label">FECHA:</span>
+                        <span
+                            class="field-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                        <span class="field-label" style="margin-left: 10px;">FOLIO:</span>
+                        <span
+                            class="field-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                    </div>
+
+                    <div class="field-row">
+                        <span class="field-label">ASUNTO:</span>
+                    </div>
+                    <div class="asunto-contenido">{{ $correspondencia->asunto_completo ?? '' }}</div>
+
+                    <table class="turnados">
+                        <thead>
+                            <tr>
+                                <th style="width: 52%;">TURNADO A:</th>
+                                <th style="width: 12%;">ATENDER</th>
+                                <th style="width: 12%;">COMENTAR</th>
+                                <th style="width: 12%;">CONOCIMIENTO</th>
+                                <th style="width: 12%;">ARCHIVAR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($turnadosDisponibles as $turnado)
+                                @php
+                                    $marcado = $turnadosMarcados->get($turnado);
+                                @endphp
+                                <tr>
+                                    <td>{{ $turnado }}</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+
+                    <div class="comentario">
+                        <div class="comentario-label">COMENTARIO:</div>
+                        <div class="comentario-line">{{ $correspondencia->comentario }}</div>
+                        <div class="comentario-line"></div>
+                        <div class="comentario-line"></div>
+                    </div>
+
+                    <!-- FIRMA CENTRADA -->
+                    <div style="text-align: center; margin-top: 30px;">
+                        <div style="font-weight: bold; font-size: 7pt; margin-bottom: 5px;">FIRMA:</div>
+                        <div style="border-bottom: 1px solid #000; width: 200px; margin: 0 auto; height: 40px;"></div>
+                    </div>
                 </div>
             </div>
         @endfor
 
-        <div class="clear"></div>
+    <div class="clear"></div>
     </div>
 </body>
 
