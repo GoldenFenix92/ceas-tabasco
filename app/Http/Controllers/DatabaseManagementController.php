@@ -189,6 +189,25 @@ class DatabaseManagementController extends Controller
         return back()->with('success', 'Backup CSV creado exitosamente. Se crearon ' . $filesCreated . ' archivos en la carpeta: ' . $filename);
     }
 
+    public function backupEnv()
+    {
+        if (!file_exists(base_path('.env'))) {
+            return back()->with('error', 'El archivo .env no existe.');
+        }
+
+        $filename = '.env.backup_' . date('Y-m-d_H-i-s');
+        $path = 'env_backups/' . $filename;
+
+        // Ensure directory exists
+        if (!Storage::exists('env_backups')) {
+            Storage::makeDirectory('env_backups');
+        }
+
+        Storage::put($path, file_get_contents(base_path('.env')));
+
+        return back()->with('success', 'Backup del archivo .env creado exitosamente en: ' . $path);
+    }
+
     public function restore(Request $request)
     {
         $request->validate([

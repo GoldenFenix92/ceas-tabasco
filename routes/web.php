@@ -36,6 +36,7 @@ Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->gr
     // Database Management
     Route::get('/database', [DatabaseManagementController::class, 'index'])->name('database.index')->middleware('permission:manage_database');
     Route::post('/database/backup', [DatabaseManagementController::class, 'backup'])->name('database.backup')->middleware('permission:manage_database');
+    Route::post('/database/backup-env', [DatabaseManagementController::class, 'backupEnv'])->name('database.backup-env')->middleware('permission:manage_database');
     Route::post('/database/restore', [DatabaseManagementController::class, 'restore'])->name('database.restore')->middleware('permission:manage_database');
     Route::delete('/database/reset', [DatabaseManagementController::class, 'reset'])->name('database.reset')->middleware('permission:manage_database');
 });
@@ -149,8 +150,13 @@ Route::middleware(['auth', 'user.enabled'])->prefix('correspondencia')->name('co
 
     // Oficialía de Partes
     Route::prefix('oficialia-partes')->name('oficialia-partes.')->group(function () {
-        Route::get('/', [\App\Http\Controllers\OficialiaPartes\OficialiaPartesController::class, 'index'])->name('index');
-        Route::post('/generar-pdf', [\App\Http\Controllers\OficialiaPartes\OficialiaPartesController::class, 'generatePdf'])->name('generate-pdf');
+        Route::get('/', [\App\Http\Controllers\OficialiaPartes\OficialiaPartesController::class, 'index'])
+            ->name('index')
+            ->middleware('permission:view_oficialia_partes');
+
+        Route::post('/generar-pdf', [\App\Http\Controllers\OficialiaPartes\OficialiaPartesController::class, 'generatePdf'])
+            ->name('generate-pdf')
+            ->middleware('permission:generate_oficialia_partes_pdf');
     });
 });
 

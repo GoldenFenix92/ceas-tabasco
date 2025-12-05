@@ -16,6 +16,8 @@
 /storage/pail
 /storage/app/*
 !/storage/app/.gitkeep
+/storage/app/env_backups/*
+!/storage/app/env_backups/.gitkeep
 /storage/framework/cache/*
 !/storage/framework/cache/.gitkeep
 /storage/framework/sessions/*
@@ -67,6 +69,16 @@ Homestead.yaml
 *.old
 
 # Optional: Scripts personales (descomenta si no quieres subirlos)
-# iniciar_servidor.bat
-# iniciar_servidor.ps1
-# fix_db_schema.php
+*.bat
+*.ps1
+*.sql
+scripts/
+
+# Documentation & Guides
+CREDENCIALES.md
+ENTORNOS.md
+GUIA_*.md
+INSTRUCCIONES_*.md
+PROBLEMA_RESUELTO.md
+SOLUCION_RAPIDA.md
+WORKFLOW_*.md

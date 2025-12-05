@@ -135,6 +135,34 @@
             </div>
         </div>
 
+        <!-- Config Backup Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="bi bi-gear me-2"></i>Respaldo de Configuración (.env)</h5>
+                    </div>
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title text-info">Respaldo Seguro del Archivo de Entorno</h5>
+                            <p class="card-text mb-0">
+                                Genera una copia segura del archivo <code>.env</code> en la carpeta
+                                <code>storage/app/env_backups</code>.
+                                <br>
+                                <small class="text-muted">Esta carpeta está configurada para ser ignorada por git.</small>
+                            </p>
+                        </div>
+                        <form action="{{ route('admin.database.backup-env') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-info text-white">
+                                <i class="bi bi-shield-lock me-2"></i>Respaldar .env
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Reset Section -->
         <div class="row">
             <div class="col-12">

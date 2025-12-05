@@ -141,6 +141,20 @@ class PermissionSeeder extends Seeder
                 'description' => 'Acceso al módulo de reporte de fallos',
                 'module' => 'reports',
             ],
+
+            // Módulo Oficialía de Partes
+            [
+                'name' => 'view_oficialia_partes',
+                'display_name' => 'Ver Oficialía de Partes',
+                'description' => 'Acceso al módulo de oficialía de partes',
+                'module' => 'oficialia_partes',
+            ],
+            [
+                'name' => 'generate_oficialia_partes_pdf',
+                'display_name' => 'Generar PDF Oficialía',
+                'description' => 'Generar formatos de control de correspondencia',
+                'module' => 'oficialia_partes',
+            ],
         ];
 
         foreach ($permissions as $permissionData) {
