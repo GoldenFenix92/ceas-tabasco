@@ -236,9 +236,7 @@
                 <!-- ASUNTO -->
                 <div class="field-row">
                     <span class="field-label">ASUNTO:</span>
-                    <span class="field-line" style="min-width: 240px;">
-                        {{ $correspondencia->asunto_completo ?? '' }}
-                    </span>
+                    <span class="field-line" style="min-width: 240px;"></span>
                 </div>
                 <div class="field-row" style="margin-top: 20px;">
                     <span class="field-line" style="min-width: 280px;"></span>

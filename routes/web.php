@@ -145,6 +145,7 @@ Route::middleware(['auth', 'user.enabled'])->prefix('correspondencia')->name('co
 
     // Correspondencia Recepcionada
     Route::resource('recepcionada', \App\Http\Controllers\Correspondencia\CorrespondenciaRecepcionadaController::class);
-    Route::get('/recepcionada/{id}/pdf', [\App\Http\Controllers\Correspondencia\CorrespondenciaRecepcionadaController::class, 'generatePdf'])->name('recepcionada.pdf');
+    Route::get('/recepcionada/{id}/pdf/{tipo?}', [\App\Http\Controllers\Correspondencia\CorrespondenciaRecepcionadaController::class, 'generatePdf'])->name('recepcionada.pdf');
 });
+
 

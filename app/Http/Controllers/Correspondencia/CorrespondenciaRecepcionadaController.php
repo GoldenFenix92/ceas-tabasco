@@ -182,7 +182,7 @@ class CorrespondenciaRecepcionadaController extends Controller
     /**
      * Generate PDF for the specified resource.
      */
-    public function generatePdf(string $id)
+    public function generatePdf(string $id, string $tipo = 'con-asunto')
     {
         $correspondencia = CorrespondenciaRecepcionada::with(['remitente', 'destinatario', 'asunto', 'turnados'])->findOrFail($id);
 
@@ -190,7 +190,14 @@ class CorrespondenciaRecepcionadaController extends Controller
         $turnadosDisponibles = \App\Models\Turnado::orderBy('id', 'asc')->pluck('nombre');
         $turnadosMarcados = $correspondencia->turnados->keyBy('turnado_nombre');
 
-        $pdf = Pdf::loadView('correspondencia.recepcionada.pdf', compact('correspondencia', 'turnadosDisponibles', 'turnadosMarcados'));
+        // Determinar qué plantilla PDF usar según el tipo
+        $template = match ($tipo) {
+            'sin-asunto' => 'correspondencia.recepcionada.pdf-sin-asunto',
+            'asunto-sin-remitente' => 'correspondencia.recepcionada.pdf-asunto-sin-remitente',
+            default => 'correspondencia.recepcionada.pdf',
+        };
+
+        $pdf = Pdf::loadView($template, compact('correspondencia', 'turnadosDisponibles', 'turnadosMarcados'));
 
         // Configurar PDF en orientación horizontal (Landscape) tamaño Letter
         $pdf->setPaper('letter', 'landscape');
