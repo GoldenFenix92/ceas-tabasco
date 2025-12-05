@@ -470,7 +470,7 @@
             padding-left: 0;
             list-style: none
         }
-    
+
         /* TEMA OSCURO GLOBAL PARA MODALES Y FORMS */
         [data-theme="dark"] .modal-content {
             background-color: #212529 !important;
@@ -537,8 +537,6 @@
         [data-theme="dark"] .modal-body {
             color: #f8f9fa !important;
         }
-
-
     </style>
     <style>
         /* Permissions Modal Styles */
@@ -722,7 +720,9 @@
                                 class="{{request()->routeIs('correspondencia.recepcionada.*') ? 'active' : ''}}"><i
                                     class="bi bi-inbox"></i><span class="sidebar-text">Correspondencia
                                     Recepcionada</span></a></li>
-                        <li><a href="#"><i class="bi bi-building"></i><span class="sidebar-text">Oficialía de
+                        <li><a href="{{route('correspondencia.oficialia-partes.index')}}"
+                                class="{{request()->routeIs('correspondencia.oficialia-partes.*') ? 'active' : ''}}"><i
+                                    class="bi bi-building"></i><span class="sidebar-text">Oficialía de
                                     Partes</span></a></li>
                         <li><a href="{{route('correspondencia.gestion-datos')}}"
                                 class="{{request()->routeIs('correspondencia.gestion-datos') ? 'active' : ''}}">
@@ -805,5 +805,3 @@
 </body>
 
 </html>
-
-

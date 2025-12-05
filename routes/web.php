@@ -146,6 +146,12 @@ Route::middleware(['auth', 'user.enabled'])->prefix('correspondencia')->name('co
     // Correspondencia Recepcionada
     Route::resource('recepcionada', \App\Http\Controllers\Correspondencia\CorrespondenciaRecepcionadaController::class);
     Route::get('/recepcionada/{id}/pdf/{tipo?}', [\App\Http\Controllers\Correspondencia\CorrespondenciaRecepcionadaController::class, 'generatePdf'])->name('recepcionada.pdf');
+
+    // Oficialía de Partes
+    Route::prefix('oficialia-partes')->name('oficialia-partes.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\OficialiaPartes\OficialiaPartesController::class, 'index'])->name('index');
+        Route::post('/generar-pdf', [\App\Http\Controllers\OficialiaPartes\OficialiaPartesController::class, 'generatePdf'])->name('generate-pdf');
+    });
 });
 
 
