@@ -109,6 +109,22 @@ Route::middleware(['auth', 'user.enabled'])->prefix('reportes')->name('reportes.
     Route::delete('/limpiar', [\App\Http\Controllers\ReporteController::class, 'eliminarDatos'])->name('limpiar')->middleware('permission:manage_database');
 });
 
+// Oficios Routes (Protected)
+Route::middleware(['auth', 'user.enabled'])->prefix('oficios')->name('oficios.')->group(function () {
+    Route::get('/dias-usados', [\App\Http\Controllers\OficioController::class, 'getDiasUsados'])->name('dias-usados');
+    Route::get('/autoridades-pdf', [\App\Http\Controllers\OficioController::class, 'getAutoridadesParaPDF'])->name('autoridades-pdf');
+    Route::get('/{oficio}/generar-pdf', [\App\Http\Controllers\OficioController::class, 'generarPDF'])->name('generar-pdf');
+    Route::resource('oficios', \App\Http\Controllers\OficioController::class);
+});
+
+// Autoridades Routes (Protected)
+Route::middleware(['auth', 'user.enabled'])->prefix('autoridades')->name('autoridades.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\AutoridadController::class, 'index'])->name('index');
+    Route::post('/', [\App\Http\Controllers\AutoridadController::class, 'store'])->name('store');
+    Route::put('/{autoridad}', [\App\Http\Controllers\AutoridadController::class, 'update'])->name('update');
+    Route::delete('/{autoridad}', [\App\Http\Controllers\AutoridadController::class, 'destroy'])->name('destroy');
+});
+
 // Import Demo Routes
 Route::middleware(['auth'])->group(function () {
     Route::get('/import-demo', [\App\Http\Controllers\ImportController::class, 'index'])->name('import.index');

@@ -633,6 +633,7 @@
                             data-i18n="nav.excelReports">Reportes Excel</span></a></li>
             @endcan
 
+
             @can('view_failure_reports')
                 <li class="menu-item"><a href="{{route('reports.index')}}"
                         class="{{request()->routeIs('reports.*') || request()->routeIs('import.*') ? 'active' : ''}}"><i

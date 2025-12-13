@@ -238,7 +238,7 @@
 
             .print-table {
                 width: 100% !important;
-                font-size: 10pt;
+                font-size: 12pt;
             }
 
             .print-table th {

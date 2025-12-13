@@ -15,7 +15,8 @@
             "failureReport": "Reporte de Fallos",
             "myPanel": "Mi Panel",
             "myDocuments": "Mis Documentos",
-            "trash": "Papelera"
+            "trash": "Papelera",
+            "oficios": "Oficios"
         },
         "auth": {
             "myProfile": "Mi Perfil",
@@ -361,6 +362,38 @@
             "deleteTable": "Eliminar Tabla",
             "noTableFound": "No se encontró ninguna tabla con ese nombre.",
             "enterTableName": "Escribe el nombre de una tabla para ver sus datos."
+        },
+        "oficios": {
+            "title": "Gestión de Oficios",
+            "newOficio": "Crear Oficio",
+            "typeOficio": "Tipo de Oficio",
+            "paseSalida": "Pase de salida",
+            "diaExtraordinario": "Día extraordinario",
+            "vacaciones": "Vacaciones",
+            "selectType": "Seleccione un tipo...",
+            "noOficios": "No hay oficios registrados",
+            "pdf": {
+                "title": "Configurar PDF",
+                "dirigidoA": "A quien va dirigido",
+                "ccp": "C.c.p. (Copias)",
+                "autoriza": "Autoriza",
+                "elaboro": "Elaboró",
+                "agregar": "Agregar a lista",
+                "generarPdf": "Generar PDF",
+                "seleccioneAutoridad": "Seleccione una autoridad...",
+                "nombreCompleto": "Nombre Completo",
+                "cargo": "Cargo",
+                "sinCopias": "Sin copias agregadas",
+                "eliminar": "Quitar"
+            }
+        },
+        "autoridades": {
+            "title": "Gestión de Autoridades",
+            "newAutoridad": "Nueva Autoridad",
+            "nombreCompleto": "Nombre Completo",
+            "cargo": "Cargo",
+            "noAutoridades": "No hay autoridades registradas.",
+            "deleteConfirm": "¿Está seguro de eliminar esta autoridad?"
         }
     },
     "en": {
@@ -379,7 +412,8 @@
             "failureReport": "Failure Report",
             "myPanel": "My Panel",
             "myDocuments": "My Documents",
-            "trash": "Trash"
+            "trash": "Trash",
+            "oficios": "Official Documents"
         },
         "auth": {
             "myProfile": "My Profile",
@@ -725,6 +759,38 @@
             "deleteTable": "Delete Table",
             "noTableFound": "No table found with that name.",
             "enterTableName": "Enter a table name to view its data."
+        },
+        "oficios": {
+            "title": "Official Documents Management",
+            "newOficio": "Create Document",
+            "typeOficio": "Document Type",
+            "paseSalida": "Exit pass",
+            "diaExtraordinario": "Extraordinary day",
+            "vacaciones": "Vacation",
+            "selectType": "Select a type...",
+            "noOficios": "No documents registered",
+            "pdf": {
+                "title": "Configure PDF",
+                "dirigidoA": "Addressed to",
+                "ccp": "C.c. (Copies)",
+                "autoriza": "Authorizes",
+                "elaboro": "Prepared by",
+                "agregar": "Add to list",
+                "generarPdf": "Generate PDF",
+                "seleccioneAutoridad": "Select an authority...",
+                "nombreCompleto": "Full Name",
+                "cargo": "Position",
+                "sinCopias": "No copies added",
+                "eliminar": "Remove"
+            }
+        },
+        "autoridades": {
+            "title": "Authorities Management",
+            "newAutoridad": "New Authority",
+            "nombreCompleto": "Full Name",
+            "cargo": "Position",
+            "noAutoridades": "No authorities registered.",
+            "deleteConfirm": "Are you sure you want to delete this authority?"
         }
     }
 }
