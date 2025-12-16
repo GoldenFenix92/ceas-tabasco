@@ -44,8 +44,20 @@ class OficioController extends Controller
         if ($request->tipo_oficio === 'dia_extraordinario') {
             $rules = array_merge($rules, [
                 'numero_oficio' => 'required|integer',
-                'dia_solicitado' => 'required|integer|min:1',
-                'dia_fin' => 'nullable|integer|gte:dia_solicitado',
+                'dia_solicitado' => 'required|date',
+                'dia_fin' => 'nullable|date|after_or_equal:dia_solicitado',
+                'nombres' => 'required|string|max:255',
+                'apellidos' => 'required|string|max:255',
+                'area_adscripcion' => 'required|string|max:255',
+            ]);
+        }
+
+        // Validación condicional para pase de salida
+        if ($request->tipo_oficio === 'pase_salida') {
+            $rules = array_merge($rules, [
+                'numero_oficio' => 'required|integer',
+                'horas_solicitadas' => 'required|integer|min:2|max:8',
+                'fecha_pase' => 'required|date',
                 'nombres' => 'required|string|max:255',
                 'apellidos' => 'required|string|max:255',
                 'area_adscripcion' => 'required|string|max:255',
@@ -60,14 +72,17 @@ class OficioController extends Controller
             $validated['es_rango'] = $request->has('dia_fin') && !empty($request->dia_fin);
             
             // Calcular días totales solicitados
-            $diasSolicitados = $validated['es_rango'] 
-                ? ($validated['dia_fin'] - $validated['dia_solicitado'] + 1)
-                : 1;
+            $diasSolicitados = 1;
+            if ($validated['es_rango']) {
+                $start = \Carbon\Carbon::parse($validated['dia_solicitado']);
+                $end = \Carbon\Carbon::parse($validated['dia_fin']);
+                $diasSolicitados = $start->diffInDays($end) + 1;
+            }
             
             $validated['dias_totales'] = $diasSolicitados;
 
-            // Validar límite de 8 días
-            $diasUsados = Oficio::calcularDiasUsados(Auth::id());
+            // Validar límite de 8 días anuales
+            $diasUsados = Oficio::calcularDiasUsados(Auth::id(), now()->year);
             $diasDisponibles = 8 - $diasUsados;
 
             if ($diasSolicitados > $diasDisponibles) {
@@ -75,6 +90,32 @@ class OficioController extends Controller
                     ->withErrors(['dias' => "No cuenta con suficientes días disponibles. Disponibles: {$diasDisponibles}, solicitados: {$diasSolicitados}"])
                     ->withInput();
             }
+        }
+
+        // Procesar pase de salida
+        if ($request->tipo_oficio === 'pase_salida') {
+            $horasSolicitadas = $validated['horas_solicitadas'];
+            
+            // Validar que las horas sean múltiplo de 2
+            if ($horasSolicitadas % 2 !== 0) {
+                return redirect()->back()
+                    ->withErrors(['horas' => 'Las horas solicitadas deben ser múltiplo de 2.'])
+                    ->withInput();
+            }
+
+            // Validar límite de 8 horas mensuales
+            $mesActual = now()->month;
+            $anioActual = now()->year;
+            $horasUsadas = Oficio::calcularHorasUsadasMes(Auth::id(), $mesActual, $anioActual);
+            $horasDisponibles = 8 - $horasUsadas;
+
+            if ($horasSolicitadas > $horasDisponibles) {
+                return redirect()->back()
+                    ->withErrors(['horas' => "No cuenta con suficientes horas disponibles este mes. Disponibles: {$horasDisponibles}, solicitadas: {$horasSolicitadas}"])
+                    ->withInput();
+            }
+
+            $validated['mes_solicitud'] = $mesActual;
         }
 
         Oficio::create($validated);
@@ -119,8 +160,20 @@ class OficioController extends Controller
         if ($tipoOficio === 'dia_extraordinario') {
             $rules = array_merge($rules, [
                 'numero_oficio' => 'required|integer',
-                'dia_solicitado' => 'required|integer|min:1',
-                'dia_fin' => 'nullable|integer|gte:dia_solicitado',
+                'dia_solicitado' => 'required|date',
+                'dia_fin' => 'nullable|date|after_or_equal:dia_solicitado',
+                'nombres' => 'required|string|max:255',
+                'apellidos' => 'required|string|max:255',
+                'area_adscripcion' => 'required|string|max:255',
+            ]);
+        }
+
+        // Para pase de salida
+        if ($tipoOficio === 'pase_salida') {
+            $rules = array_merge($rules, [
+                'numero_oficio' => 'required|integer',
+                'horas_solicitadas' => 'required|integer|min:2|max:8',
+                'fecha_pase' => 'required|date',
                 'nombres' => 'required|string|max:255',
                 'apellidos' => 'required|string|max:255',
                 'area_adscripcion' => 'required|string|max:255',
@@ -134,16 +187,21 @@ class OficioController extends Controller
             $validated['es_rango'] = $request->has('dia_fin') && !empty($request->dia_fin);
             
             // Calcular días totales solicitados
-            $diasSolicitados = $validated['es_rango'] 
-                ? ($validated['dia_fin'] - $validated['dia_solicitado'] + 1)
-                : 1;
+            $diasSolicitados = 1;
+            if ($validated['es_rango']) {
+                $start = \Carbon\Carbon::parse($validated['dia_solicitado']);
+                $end = \Carbon\Carbon::parse($validated['dia_fin']);
+                $diasSolicitados = $start->diffInDays($end) + 1;
+            }
             
             $validated['dias_totales'] = $diasSolicitados;
 
             // Validar límite de 8 días (excluyendo los días del oficio actual)
+            $anioActual = now()->year;
             $diasUsados = Oficio::where('user_id', $oficio->user_id)
                 ->where('tipo_oficio', 'dia_extraordinario')
                 ->where('id', '!=', $id) // Excluir el oficio actual
+                ->whereYear('dia_solicitado', $anioActual)
                 ->sum('dias_totales') ?? 0;
             
             $diasDisponibles = 8 - $diasUsados;
@@ -153,6 +211,38 @@ class OficioController extends Controller
                     ->withErrors(['dias' => "No cuenta con suficientes días disponibles. Disponibles: {$diasDisponibles}, solicitados: {$diasSolicitados}"])
                     ->withInput();
             }
+        }
+
+        // Procesar pase de salida
+        if ($tipoOficio === 'pase_salida') {
+            $horasSolicitadas = $validated['horas_solicitadas'] ?? $oficio->horas_solicitadas;
+            
+            // Validar que las horas sean múltiplo de 2
+            if ($horasSolicitadas % 2 !== 0) {
+                return redirect()->back()
+                    ->withErrors(['horas' => 'Las horas solicitadas deben ser múltiplo de 2.'])
+                    ->withInput();
+            }
+
+            // Validar límite de 8 horas mensuales (excluyendo el oficio actual)
+            $mesActual = now()->month;
+            $anioActual = now()->year;
+            $horasUsadas = Oficio::where('user_id', $oficio->user_id)
+                ->where('tipo_oficio', 'pase_salida')
+                ->where('id', '!=', $id) // Excluir el oficio actual
+                ->where('mes_solicitud', $mesActual)
+                ->whereYear('created_at', $anioActual)
+                ->sum('horas_solicitadas') ?? 0;
+            
+            $horasDisponibles = 8 - $horasUsadas;
+
+            if ($horasSolicitadas > $horasDisponibles) {
+                return redirect()->back()
+                    ->withErrors(['horas' => "No cuenta con suficientes horas disponibles este mes. Disponibles: {$horasDisponibles}, solicitadas: {$horasSolicitadas}"])
+                    ->withInput();
+            }
+
+            $validated['mes_solicitud'] = $mesActual;
         }
 
         $oficio->update($validated);
@@ -176,15 +266,30 @@ class OficioController extends Controller
     /**
      * Get días usados for current user (API endpoint).
      */
-    public function getDiasUsados()
+    public function getDiasUsadosAnio()
     {
-        $diasUsados = Oficio::calcularDiasUsados(Auth::id());
+        $diasUsados = Oficio::calcularDiasUsados(Auth::id(), now()->year);
         $diasRestantes = 8 - $diasUsados;
 
         return response()->json([
             'dias_usados' => $diasUsados,
             'dias_restantes' => $diasRestantes,
             'contador' => "{$diasUsados}/8"
+        ]);
+    }
+
+    /**
+     * Get horas usadas for current user in current month (API endpoint).
+     */
+    public function getHorasUsadasMes()
+    {
+        $horasUsadas = Oficio::calcularHorasUsadasMes(Auth::id());
+        $horasRestantes = 8 - $horasUsadas;
+
+        return response()->json([
+            'horas_usadas' => $horasUsadas,
+            'horas_restantes' => $horasRestantes,
+            'contador' => "{$horasUsadas}/8"
         ]);
     }
 

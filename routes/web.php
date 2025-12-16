@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DatabaseManagementController;
+use App\Http\Controllers\OficioController;
 
 // Public Routes
 Route::get('/', function () {
@@ -29,8 +30,8 @@ Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->gr
     Route::get('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'getUserPermissions'])->name('users.permissions.get')->middleware('permission:manage_permissions');
     Route::post('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'updateUserPermissions'])->name('users.permissions.update')->middleware('permission:manage_permissions');
     Route::post('/users/{user}/level', [\App\Http\Controllers\PermissionController::class, 'updateUserLevel'])->name('users.level.update')->middleware('permission:manage_permissions');
-    Route::get('/users/{user}/audit-logs', [\App\Http\Controllers\AdminController::class, 'getUserAuditLogs'])->name('users.audit-logs')->middleware('permission:manage_users');
-    Route::delete('/users/{user}', [\App\Http\Controllers\AdminController::class, 'destroy'])->name('users.destroy')->middleware('permission:manage_users');
+    Route::get('/users/{user}/audit-logs', [AdminController::class, 'getUserAuditLogs'])->name('users.audit-logs')->middleware('permission:manage_users');
+    Route::delete('/users/{user}', [AdminController::class, 'destroy'])->name('users.destroy')->middleware('permission:manage_users');
 
 
     // Database Management
@@ -111,10 +112,11 @@ Route::middleware(['auth', 'user.enabled'])->prefix('reportes')->name('reportes.
 
 // Oficios Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->prefix('oficios')->name('oficios.')->group(function () {
-    Route::get('/dias-usados', [\App\Http\Controllers\OficioController::class, 'getDiasUsados'])->name('dias-usados');
-    Route::get('/autoridades-pdf', [\App\Http\Controllers\OficioController::class, 'getAutoridadesParaPDF'])->name('autoridades-pdf');
-    Route::get('/{oficio}/generar-pdf', [\App\Http\Controllers\OficioController::class, 'generarPDF'])->name('generar-pdf');
-    Route::resource('oficios', \App\Http\Controllers\OficioController::class);
+    Route::get('/dias-usados-anio', [OficioController::class, 'getDiasUsadosAnio'])->name('dias-usados-anio');
+    Route::get('/horas-usadas-mes', [OficioController::class, 'getHorasUsadasMes'])->name('horas-usadas-mes');
+    Route::get('/autoridades-pdf', [OficioController::class, 'getAutoridadesParaPDF'])->name('autoridades-pdf');
+    Route::get('/{oficio}/generar-pdf', [OficioController::class, 'generarPDF'])->name('generar-pdf');
+    Route::resource('oficios', OficioController::class);
 });
 
 // Autoridades Routes (Protected)

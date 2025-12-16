@@ -26,26 +26,17 @@ class Oficio extends Model
         'apellidos',
         'area_adscripcion',
         'dias_totales',
+        'horas_solicitadas',
+        'mes_solicitud',
+        'fecha_pase',
+    ];
+    protected $casts = [
+        'dia_solicitado' => 'date',
+        'dia_fin' => 'date',
+        'fecha_pase' => 'date',
+        'es_rango' => 'boolean',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'created_at' => 'datetime',
-            'updated_at' => 'datetime',
-            'deleted_at' => 'datetime',
-            'es_rango' => 'boolean',
-        ];
-    }
-
-    /**
-     * Get the user that owns the oficio.
-     */
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -73,21 +64,24 @@ class Oficio extends Model
     }
 
     /**
-     * Calculate total days used by a user for día extraordinario.
+     * Calculate total days used by a user for día extraordinario in current year.
      */
-    public static function calcularDiasUsados(int $userId): int
+    public static function calcularDiasUsados(int $userId, ?int $anio = null): int
     {
+        $anio = $anio ?? now()->year;
+
         return self::where('user_id', $userId)
             ->where('tipo_oficio', 'dia_extraordinario')
+            ->whereYear('dia_solicitado', $anio)
             ->sum('dias_totales') ?? 0;
     }
 
     /**
      * Get remaining days for a user (8 days limit).
      */
-    public static function getDiasRestantes(int $userId): int
+    public static function getDiasRestantes(int $userId, ?int $anio = null): int
     {
-        $usados = self::calcularDiasUsados($userId);
+        $usados = self::calcularDiasUsados($userId, $anio);
         return max(0, 8 - $usados);
     }
 
@@ -100,10 +94,35 @@ class Oficio extends Model
             return 0;
         }
 
-        if ($this->es_rango && $this->dia_fin) {
-            return $this->dia_fin - $this->dia_solicitado + 1;
+        if ($this->es_rango && $this->dia_fin && $this->dia_solicitado) {
+            // Calculate difference in days inclusive
+            return $this->dia_solicitado->diffInDays($this->dia_fin) + 1;
         }
 
         return 1;
+    }
+
+    /**
+     * Calculate total hours used by a user for pase_salida in current month.
+     */
+    public static function calcularHorasUsadasMes(int $userId, ?int $mes = null, ?int $anio = null): int
+    {
+        $mes = $mes ?? now()->month;
+        $anio = $anio ?? now()->year;
+
+        return self::where('user_id', $userId)
+            ->where('tipo_oficio', 'pase_salida')
+            ->where('mes_solicitud', $mes)
+            ->whereYear('created_at', $anio)
+            ->sum('horas_solicitadas') ?? 0;
+    }
+
+    /**
+     * Get remaining hours for a user in current month (8 hours limit).
+     */
+    public static function getHorasRestantesMes(int $userId, ?int $mes = null, ?int $anio = null): int
+    {
+        $usadas = self::calcularHorasUsadasMes($userId, $mes, $anio);
+        return max(0, 8 - $usadas);
     }
 }

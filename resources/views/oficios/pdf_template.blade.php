@@ -60,6 +60,7 @@
         
         .destinatario-cargo {
             margin-top: 2px;
+            font-weight: normal;
         }
         
         .presente {
@@ -199,41 +200,45 @@
     {{-- Destinatario --}}
     <div class="destinatario">
         <div class="destinatario-nombre">
-            @php
-                $palabras = explode(' ', $dirigido->nombre_completo);
-                $inicialesMayusculas = array_map(function($palabra) {
-                    return mb_strtoupper(mb_substr($palabra, 0, 1)) . mb_strtolower(mb_substr($palabra, 1));
-                }, $palabras);
-                echo implode(' ', $inicialesMayusculas);
-            @endphp
+        <div class="destinatario-nombre">
+            {{ strtoupper($dirigido->nombre_completo) }}
         </div>
-        <div class="destinatario-cargo">{{ strtoupper($dirigido->cargo) }}</div>
+        <div class="destinatario-cargo">{!! nl2br(wordwrap(strtoupper($dirigido->cargo), 40, "\n")) !!}</div>
         <div class="presente">P R E S E N T E.</div>
     </div>
     
     {{-- Cuerpo del oficio --}}
     <div class="cuerpo">
-        Por este medio comunico a usted, que se le autoriza 
-        @if($oficio->es_rango)
-            los días del {{ $oficio->dia_solicitado }} al {{ $oficio->dia_fin }}
-        @else
-            el día {{ $oficio->dia_solicitado }}
-        @endif
-        de {{ strtolower(\Carbon\Carbon::parse($oficio->created_at)->locale('es')->isoFormat('MMMM')) }} del presente año, 
-        a cuenta de vacaciones extraordinarias 2025 ({{ $oficio->dias_totales }}/8) 
-        @if($oficio->tipo_oficio === 'dia_extraordinario')
-            al C. <strong>
-            @php
-                $palabrasSolicitante = explode(' ', $oficio->nombre_completo);
-                $inicialesMayusculasSolicitante = array_map(function($palabra) {
-                    return mb_strtoupper(mb_substr($palabra, 0, 1)) . mb_strtolower(mb_substr($palabra, 1));
-                }, $palabrasSolicitante);
-                echo implode(' ', $inicialesMayusculasSolicitante);
-            @endphp
-            </strong>, personal adscrito al 
+        @if($oficio->tipo_oficio === 'pase_salida')
+            Anexo al presente, pase de salida del C. <strong>
+            {{ strtoupper($oficio->nombre_completo) }}
+            </strong>, del día {{ \Carbon\Carbon::parse($oficio->fecha_pase)->locale('es')->isoFormat('D [de] MMMM') }} del presente año, 
+            por {{ $oficio->horas_solicitadas }} horas ({{ $oficio->horas_solicitadas }}/8), personal adscrito a la 
             <strong>{{ strtoupper($oficio->area_adscripcion) }}</strong> de esta Dirección a mi cargo; 
+            Lo anterior para los trámites correspondientes.
+        @else
+            Por este medio comunico a usted, que se le autoriza 
+            @if($oficio->es_rango)
+                los días del {{ $oficio->dia_solicitado }} al {{ $oficio->dia_fin }}
+            @else
+                el día {{ $oficio->dia_solicitado }}
+            @endif
+            de {{ strtolower(\Carbon\Carbon::parse($oficio->created_at)->locale('es')->isoFormat('MMMM')) }} del presente año, 
+            a cuenta de vacaciones extraordinarias 2025 ({{ $oficio->dias_totales }}/8) 
+            @if($oficio->tipo_oficio === 'dia_extraordinario')
+                al C. <strong>
+                @php
+                    $palabrasSolicitante = explode(' ', $oficio->nombre_completo);
+                    $inicialesMayusculasSolicitante = array_map(function($palabra) {
+                        return mb_strtoupper(mb_substr($palabra, 0, 1)) . mb_strtolower(mb_substr($palabra, 1));
+                    }, $palabrasSolicitante);
+                    echo implode(' ', $inicialesMayusculasSolicitante);
+                @endphp
+                </strong>, personal adscrito al 
+                <strong>{{ strtoupper($oficio->area_adscripcion) }}</strong> de esta Dirección a mi cargo; 
+            @endif
+            Lo anterior para los trámites correspondientes.
         @endif
-        Lo anterior para los trámites correspondientes.
     </div>
     
     <div class="despedida">

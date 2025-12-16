@@ -214,7 +214,9 @@
             "loading": "Cargando...",
             "autoLoad": "Se cargará automáticamente",
             "director": "Directivo",
-            "driver": "Chofer"
+            "driver": "Chofer",
+            "enterDay": "Ingrese día",
+            "enterEndDay": "Ingrese día fin del rango"
         },
         "actions": {
             "create": "Crear",
@@ -228,6 +230,7 @@
             "filter": "Filtrar",
             "export": "Exportar",
             "import": "Importar",
+            "update": "Actualizar",
             "refresh": "Actualizar",
             "close": "Cerrar",
             "back": "Volver",
@@ -370,6 +373,17 @@
             "paseSalida": "Pase de salida",
             "diaExtraordinario": "Día extraordinario",
             "vacaciones": "Vacaciones",
+            "numeroOficio": "No. de Oficio",
+            "contadorDias": "Contador de Días",
+            "diaSolicitado": "Día que se autoriza",
+            "rangoDias": "Rango de días",
+            "diaFin": "Día fin del rango",
+            "nombres": "Nombres",
+            "apellidos": "Apellidos",
+            "areaAdscripcion": "Área de Adscripción",
+            "contadorHoras": "Contador de Horas",
+            "horasSolicitadas": "Horas solicitadas",
+            "fechaPase": "Fecha del Pase",
             "selectType": "Seleccione un tipo...",
             "noOficios": "No hay oficios registrados",
             "pdf": {
@@ -611,7 +625,9 @@
             "loading": "Loading...",
             "autoLoad": "Will load automatically",
             "director": "Director",
-            "driver": "Driver"
+            "driver": "Driver",
+            "enterDay": "Enter day",
+            "enterEndDay": "Enter end day"
         },
         "actions": {
             "create": "Create",
@@ -625,6 +641,7 @@
             "filter": "Filter",
             "export": "Export",
             "import": "Import",
+            "update": "Update",
             "refresh": "Refresh",
             "close": "Close",
             "back": "Back",
@@ -767,6 +784,17 @@
             "paseSalida": "Exit pass",
             "diaExtraordinario": "Extraordinary day",
             "vacaciones": "Vacation",
+            "numeroOficio": "Document No.",
+            "contadorDias": "Day Counter",
+            "diaSolicitado": "Authorized Day",
+            "rangoDias": "Date Range",
+            "diaFin": "End Date",
+            "nombres": "First Names",
+            "apellidos": "Last Names",
+            "areaAdscripcion": "Department",
+            "contadorHoras": "Hour Counter",
+            "horasSolicitadas": "Requested Hours",
+            "fechaPase": "Pass Date",
             "selectType": "Select a type...",
             "noOficios": "No documents registered",
             "pdf": {
