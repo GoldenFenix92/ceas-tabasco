@@ -5,6 +5,21 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DatabaseManagementController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\FolderController;
+use App\Http\Controllers\TrashController;
+use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\OficioController;
+use App\Http\Controllers\AutoridadController;
+use App\Http\Controllers\ImportController;
+use App\Http\Controllers\Combustible\DirectivoController;
+use App\Http\Controllers\Combustible\ChoferController;
+use App\Http\Controllers\Combustible\UnidadController;
+use App\Http\Controllers\Combustible\AreaSolicitanteController;
+use App\Http\Controllers\Combustible\SolicitudCombustibleController;
 
 // Public Routes
 Route::get('/', function () {
@@ -27,9 +42,9 @@ Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->gr
     Route::patch('/users/{user}/update', [AdminController::class, 'updateUser'])->name('users.update')->middleware('permission:manage_users');
 
     // Permission management routes
-    Route::get('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'getUserPermissions'])->name('users.permissions.get')->middleware('permission:manage_permissions');
-    Route::post('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'updateUserPermissions'])->name('users.permissions.update')->middleware('permission:manage_permissions');
-    Route::post('/users/{user}/level', [\App\Http\Controllers\PermissionController::class, 'updateUserLevel'])->name('users.level.update')->middleware('permission:manage_permissions');
+    Route::get('/users/{user}/permissions', [PermissionController::class, 'getUserPermissions'])->name('users.permissions.get')->middleware('permission:manage_permissions');
+    Route::post('/users/{user}/permissions', [PermissionController::class, 'updateUserPermissions'])->name('users.permissions.update')->middleware('permission:manage_permissions');
+    Route::post('/users/{user}/level', [PermissionController::class, 'updateUserLevel'])->name('users.level.update')->middleware('permission:manage_permissions');
     Route::get('/users/{user}/audit-logs', [AdminController::class, 'getUserAuditLogs'])->name('users.audit-logs')->middleware('permission:manage_users');
     Route::delete('/users/{user}', [AdminController::class, 'destroy'])->name('users.destroy')->middleware('permission:manage_users');
 
@@ -43,100 +58,100 @@ Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->gr
 
 // User Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->prefix('user')->name('user.')->group(function () {
-    Route::get('/dashboard', [\App\Http\Controllers\UserController::class, 'dashboard'])->name('dashboard');
+    Route::get('/dashboard', [UserController::class, 'dashboard'])->name('dashboard');
 });
 
 // Profile Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->group(function () {
-    Route::get('/profile', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
-    Route::put('/profile/password', [\App\Http\Controllers\ProfileController::class, 'updatePassword'])->name('profile.password');
-    Route::delete('/profile/photo', [\App\Http\Controllers\ProfileController::class, 'deletePhoto'])->name('profile.photo.delete');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::delete('/profile/photo', [ProfileController::class, 'deletePhoto'])->name('profile.photo.delete');
 });
 
 // Document Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->group(function () {
-    Route::get('/documents', [\App\Http\Controllers\DocumentController::class, 'index'])->name('documents.index');
-    Route::get('/documents/create', [\App\Http\Controllers\DocumentController::class, 'create'])->name('documents.create');
-    Route::post('/documents', [\App\Http\Controllers\DocumentController::class, 'store'])->name('documents.store');
-    Route::get('/documents/{document}/download', [\App\Http\Controllers\DocumentController::class, 'download'])->name('documents.download');
-    Route::get('/documents/{document}/view', [\App\Http\Controllers\DocumentController::class, 'view'])->name('documents.view');
-    Route::get('/documents/{document}/public-view', [\App\Http\Controllers\DocumentController::class, 'publicView'])->name('documents.publicView')->middleware('signed');
-    Route::post('/documents/{document}/share', [\App\Http\Controllers\DocumentController::class, 'share'])->name('documents.share');
-    Route::put('/documents/{document}/move', [\App\Http\Controllers\DocumentController::class, 'move'])->name('documents.move');
-    Route::delete('/documents/{document}', [\App\Http\Controllers\DocumentController::class, 'destroy'])->name('documents.destroy');
+    Route::get('/documents', [DocumentController::class, 'index'])->name('documents.index');
+    Route::get('/documents/create', [DocumentController::class, 'create'])->name('documents.create');
+    Route::post('/documents', [DocumentController::class, 'store'])->name('documents.store');
+    Route::get('/documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
+    Route::get('/documents/{document}/view', [DocumentController::class, 'view'])->name('documents.view');
+    Route::get('/documents/{document}/public-view', [DocumentController::class, 'publicView'])->name('documents.publicView')->middleware('signed');
+    Route::post('/documents/{document}/share', [DocumentController::class, 'share'])->name('documents.share');
+    Route::put('/documents/{document}/move', [DocumentController::class, 'move'])->name('documents.move');
+    Route::delete('/documents/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
 
     // Folder Routes
-    Route::resource('folders', \App\Http\Controllers\FolderController::class)->except(['index', 'create', 'edit']);
-    Route::post('/folders/{folder}/share', [\App\Http\Controllers\FolderController::class, 'share'])->name('folders.share');
+    Route::resource('folders', FolderController::class)->except(['index', 'create', 'edit']);
+    Route::post('/folders/{folder}/share', [FolderController::class, 'share'])->name('folders.share');
 
     // Trash Routes
-    Route::get('/trash', [\App\Http\Controllers\TrashController::class, 'index'])->name('trash.index');
-    Route::put('/trash/document/{id}/restore', [\App\Http\Controllers\TrashController::class, 'restoreDocument'])->name('trash.restore.document');
-    Route::put('/trash/folder/{id}/restore', [\App\Http\Controllers\TrashController::class, 'restoreFolder'])->name('trash.restore.folder');
-    Route::delete('/trash/document/{id}/force', [\App\Http\Controllers\TrashController::class, 'forceDeleteDocument'])->name('trash.force.document');
-    Route::delete('/trash/folder/{id}/force', [\App\Http\Controllers\TrashController::class, 'forceDeleteFolder'])->name('trash.force.folder');
-    Route::delete('/trash/empty', [\App\Http\Controllers\TrashController::class, 'emptyTrash'])->name('trash.empty');
+    Route::get('/trash', [TrashController::class, 'index'])->name('trash.index');
+    Route::put('/trash/document/{id}/restore', [TrashController::class, 'restoreDocument'])->name('trash.restore.document');
+    Route::put('/trash/folder/{id}/restore', [TrashController::class, 'restoreFolder'])->name('trash.restore.folder');
+    Route::delete('/trash/document/{id}/force', [TrashController::class, 'forceDeleteDocument'])->name('trash.force.document');
+    Route::delete('/trash/folder/{id}/force', [TrashController::class, 'forceDeleteFolder'])->name('trash.force.folder');
+    Route::delete('/trash/empty', [TrashController::class, 'emptyTrash'])->name('trash.empty');
 });
 
 
 // Combustible Routes
 Route::middleware(['auth', 'user.enabled'])->prefix('combustible')->name('combustible.')->group(function () {
     // Admin only routes (validation will be in controllers)
-    Route::resource('directivos', \App\Http\Controllers\Combustible\DirectivoController::class)->middleware('permission:manage_executives');
-    Route::resource('choferes', \App\Http\Controllers\Combustible\ChoferController::class)->middleware('permission:manage_drivers');
-    Route::resource('unidades', \App\Http\Controllers\Combustible\UnidadController::class)->middleware('permission:manage_units');
-    Route::resource('areas-solicitantes', \App\Http\Controllers\Combustible\AreaSolicitanteController::class)->middleware('permission:manage_departments');
+    Route::resource('directivos', DirectivoController::class)->middleware('permission:manage_executives');
+    Route::resource('choferes', ChoferController::class)->middleware('permission:manage_drivers');
+    Route::resource('unidades', UnidadController::class)->middleware('permission:manage_units');
+    Route::resource('areas-solicitantes', AreaSolicitanteController::class)->middleware('permission:manage_departments');
 
     // Solicitudes - All authenticated users
-    Route::resource('solicitudes', \App\Http\Controllers\Combustible\SolicitudCombustibleController::class);
-    Route::get('solicitudes/{id}/pdf', [\App\Http\Controllers\Combustible\SolicitudCombustibleController::class, 'generatePdf'])->name('solicitudes.pdf');
+    Route::resource('solicitudes', SolicitudCombustibleController::class);
+    Route::get('solicitudes/{id}/pdf', [SolicitudCombustibleController::class, 'generatePdf'])->name('solicitudes.pdf');
     // API Endpoints for dynamic dropdowns
-    Route::get('api/directivos', [\App\Http\Controllers\Combustible\DirectivoController::class, 'getAll'])->name('api.directivos');
-    Route::get('api/choferes', [\App\Http\Controllers\Combustible\ChoferController::class, 'getAll'])->name('api.choferes');
-    Route::get('api/unidades', [\App\Http\Controllers\Combustible\UnidadController::class, 'getAll'])->name('api.unidades');
-    Route::get('api/areas', [\App\Http\Controllers\Combustible\AreaSolicitanteController::class, 'getAll'])->name('api.areas');
-    Route::get('api/directivos/{id}/cargo', [\App\Http\Controllers\Combustible\DirectivoController::class, 'getCargo'])->name('api.directivos.cargo');
-    Route::get('api/choferes/{id}/cargo', [\App\Http\Controllers\Combustible\ChoferController::class, 'getCargo'])->name('api.choferes.cargo');
-    Route::get('api/unidades/{inventario}/details', [\App\Http\Controllers\Combustible\UnidadController::class, 'getDetails'])->name('api.unidades.details');
+    Route::get('api/directivos', [DirectivoController::class, 'getAll'])->name('api.directivos');
+    Route::get('api/choferes', [ChoferController::class, 'getAll'])->name('api.choferes');
+    Route::get('api/unidades', [UnidadController::class, 'getAll'])->name('api.unidades');
+    Route::get('api/areas', [AreaSolicitanteController::class, 'getAll'])->name('api.areas');
+    Route::get('api/directivos/{id}/cargo', [DirectivoController::class, 'getCargo'])->name('api.directivos.cargo');
+    Route::get('api/choferes/{id}/cargo', [ChoferController::class, 'getCargo'])->name('api.choferes.cargo');
+    Route::get('api/unidades/{inventario}/details', [UnidadController::class, 'getDetails'])->name('api.unidades.details');
 });
 
 // Excel to PDF Reports Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->prefix('reportes')->name('reportes.')->group(function () {
-    Route::get('/', [\App\Http\Controllers\ReporteController::class, 'index'])->name('index')->middleware('permission:view_reports');
-    Route::post('/importar', [\App\Http\Controllers\ReporteController::class, 'importarExcel'])->name('importar')->middleware('permission:import_excel');
-    Route::get('/pdf', [\App\Http\Controllers\ReporteController::class, 'generarPdf'])->name('pdf')->middleware('permission:generate_reports');
-    Route::get('/pdf/{hoja}', [\App\Http\Controllers\ReporteController::class, 'generarPdfHoja'])->name('pdf_hoja')->middleware('permission:generate_reports');
-    Route::delete('/limpiar', [\App\Http\Controllers\ReporteController::class, 'eliminarDatos'])->name('limpiar')->middleware('permission:manage_database');
+    Route::get('/', [ReporteController::class, 'index'])->name('index')->middleware('permission:view_reports');
+    Route::post('/importar', [ReporteController::class, 'importarExcel'])->name('importar')->middleware('permission:import_excel');
+    Route::get('/pdf', [ReporteController::class, 'generarPdf'])->name('pdf')->middleware('permission:generate_reports');
+    Route::get('/pdf/{hoja}', [ReporteController::class, 'generarPdfHoja'])->name('pdf_hoja')->middleware('permission:generate_reports');
+    Route::delete('/limpiar', [ReporteController::class, 'eliminarDatos'])->name('limpiar')->middleware('permission:manage_database');
 });
 
 // Oficios Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->prefix('oficios')->name('oficios.')->group(function () {
-    Route::get('/dias-usados-anio', [\App\Http\Controllers\OficioController::class, 'getDiasUsadosAnio'])->name('dias-usados-anio');
-    Route::get('/horas-usadas-mes', [\App\Http\Controllers\OficioController::class, 'getHorasUsadasMes'])->name('horas-usadas-mes');
-    Route::get('/autoridades-pdf', [\App\Http\Controllers\OficioController::class, 'getAutoridadesParaPDF'])->name('autoridades-pdf');
-    Route::get('/{oficio}/generar-pdf', [\App\Http\Controllers\OficioController::class, 'generarPDF'])->name('generar-pdf');
-    Route::resource('oficios', \App\Http\Controllers\OficioController::class);
+    Route::get('/dias-usados-anio', [OficioController::class, 'getDiasUsadosAnio'])->name('dias-usados-anio');
+    Route::get('/horas-usadas-mes', [OficioController::class, 'getHorasUsadasMes'])->name('horas-usadas-mes');
+    Route::get('/autoridades-pdf', [OficioController::class, 'getAutoridadesParaPDF'])->name('autoridades-pdf');
+    Route::get('/{oficio}/generar-pdf', [OficioController::class, 'generarPDF'])->name('generar-pdf');
+    Route::resource('oficios', OficioController::class);
 });
 
 // Autoridades Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->prefix('autoridades')->name('autoridades.')->group(function () {
-    Route::get('/', [\App\Http\Controllers\AutoridadController::class, 'index'])->name('index');
-    Route::post('/', [\App\Http\Controllers\AutoridadController::class, 'store'])->name('store');
-    Route::put('/{autoridad}', [\App\Http\Controllers\AutoridadController::class, 'update'])->name('update');
-    Route::delete('/{autoridad}', [\App\Http\Controllers\AutoridadController::class, 'destroy'])->name('destroy');
+    Route::get('/', [AutoridadController::class, 'index'])->name('index');
+    Route::post('/', [AutoridadController::class, 'store'])->name('store');
+    Route::put('/{autoridad}', [AutoridadController::class, 'update'])->name('update');
+    Route::delete('/{autoridad}', [AutoridadController::class, 'destroy'])->name('destroy');
 });
 
 // Import Demo Routes
 Route::middleware(['auth'])->group(function () {
-    Route::get('/import-demo', [\App\Http\Controllers\ImportController::class, 'index'])->name('import.index');
-    Route::post('/import-demo/analyze', [\App\Http\Controllers\ImportController::class, 'analyze'])->name('import.analyze');
-    Route::post('/import-demo/process', [\App\Http\Controllers\ImportController::class, 'process'])->name('import.process');
-    Route::post('/import-demo/paste', [\App\Http\Controllers\ImportController::class, 'processPaste'])->name('import.paste');
-    Route::delete('/import-demo/delete', [\App\Http\Controllers\ImportController::class, 'destroy'])->name('import.destroy');
+    Route::get('/import-demo', [ImportController::class, 'index'])->name('import.index');
+    Route::post('/import-demo/analyze', [ImportController::class, 'analyze'])->name('import.analyze');
+    Route::post('/import-demo/process', [ImportController::class, 'process'])->name('import.process');
+    Route::post('/import-demo/paste', [ImportController::class, 'processPaste'])->name('import.paste');
+    Route::delete('/import-demo/delete', [ImportController::class, 'destroy'])->name('import.destroy');
 
     // Failure Reports Routes
-    Route::get('/reports', [\App\Http\Controllers\ImportController::class, 'dashboard'])->name('reports.index');
-    Route::get('/reports/fetch/{table}', [\App\Http\Controllers\ImportController::class, 'fetchTable'])->name('reports.fetch');
-    Route::get('/reports/pdf/{table}', [\App\Http\Controllers\ImportController::class, 'downloadPdf'])->name('reports.pdf');
+    Route::get('/reports', [ImportController::class, 'dashboard'])->name('reports.index');
+    Route::get('/reports/fetch/{table}', [ImportController::class, 'fetchTable'])->name('reports.fetch');
+    Route::get('/reports/pdf/{table}', [ImportController::class, 'downloadPdf'])->name('reports.pdf');
 });
