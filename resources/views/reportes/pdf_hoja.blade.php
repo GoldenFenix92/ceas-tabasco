@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reporte: {{ $nombreHoja }}</title>
     <style>
+        /* IMPORTAR FUENTE MONTSERRAT DESDE GOOGLE FONTS */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
         * {
             margin: 0;
             padding: 0;
@@ -13,7 +16,7 @@
         }
 
         body {
-            font-family: 'Arial', sans-serif;
+            font-family: 'Montserrat', sans-serif;
             font-size: 11px;
             color: #333;
             padding: 20px;

@@ -26,6 +26,8 @@ class User extends Authenticatable
         'trash_retention_days',
         'role_id',
         'role_level',
+        'categoria',
+        'funciones',
     ];
 
     /**

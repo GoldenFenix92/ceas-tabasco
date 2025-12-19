@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
     <!-- Scripts -->
-    @vite(['resources/js/app.js', 'resources/js/theme.js'])
+    @vite(['resources/js/app.js', 'resources/js/theme.js', 'resources/js/language.js'])
 </head>
 
 <body>

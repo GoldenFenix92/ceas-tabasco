@@ -18,10 +18,28 @@
         </div>
 
         <div class="mb-3">
-            <label for="email" class="form-label">Correo Electrónico</label>
+            <label for="email" class="form-label" data-i18n="common.email">Correo Electrónico</label>
             <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email"
                 value="{{ old('email') }}" required>
             @error('email')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="categoria" class="form-label" data-i18n="auth.category">Categoría</label>
+            <input type="text" class="form-control @error('categoria') is-invalid @enderror" id="categoria" name="categoria"
+                value="{{ old('categoria') }}" style="text-transform: uppercase;">
+            @error('categoria')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="funciones" class="form-label" data-i18n="auth.jobFunctions">Funciones Laborales</label>
+            <textarea class="form-control @error('funciones') is-invalid @enderror" id="funciones" name="funciones"
+                rows="3" style="text-transform: uppercase;">{{ old('funciones') }}</textarea>
+            @error('funciones')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
         </div>

@@ -61,6 +61,11 @@
                                                 onclick="openPermissionsModal({{ $user->id }})" title="Permisos">
                                                 <i class="bi bi-shield-lock"></i>
                                             </button>
+
+                                            <button type="button" class="btn btn-sm btn-secondary"
+                                                onclick="openEditUserModal({{ json_encode($user) }})" title="Editar Usuario">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
                                             
                                             <button type="button" class="btn btn-sm btn-info text-white"
                                                 onclick="openAuditLogs({{ $user->id }})" title="Historial">
@@ -533,4 +538,56 @@
         </div>
     </div>
 
+    <!-- Edit User Modal -->
+    <div class="modal fade" id="editUserModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="editUserForm" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <div class="modal-header">
+                        <h5 class="modal-title">Editar Usuario</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="edit_name" class="form-label" data-i18n="common.name">Nombre</label>
+                            <input type="text" class="form-control" id="edit_name" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit_email" class="form-label" data-i18n="common.email">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="edit_email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit_categoria" class="form-label" data-i18n="auth.category">Categoría</label>
+                            <input type="text" class="form-control" id="edit_categoria" name="categoria" style="text-transform: uppercase;">
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit_funciones" class="form-label" data-i18n="auth.jobFunctions">Funciones Laborales</label>
+                            <textarea class="form-control" id="edit_funciones" name="funciones" rows="3" style="text-transform: uppercase;"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openEditUserModal(user) {
+            const modal = new bootstrap.Modal(document.getElementById('editUserModal'));
+            const form = document.getElementById('editUserForm');
+            
+            form.action = `/admin/users/${user.id}/update`;
+            document.getElementById('edit_name').value = user.name;
+            document.getElementById('edit_email').value = user.email;
+            document.getElementById('edit_categoria').value = user.categoria || '';
+            document.getElementById('edit_funciones').value = user.funciones || '';
+            
+            modal.show();
+        }
+    </script>
 @endsection

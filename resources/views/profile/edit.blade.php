@@ -85,6 +85,18 @@
                             </div>
 
                             <div class="mb-3">
+                                <label for="categoria" class="form-label" data-i18n="auth.category">Categoría</label>
+                                <input type="text" class="form-control" id="categoria" name="categoria"
+                                    value="{{ old('categoria', $user->categoria) }}" style="text-transform: uppercase;">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="funciones" class="form-label" data-i18n="auth.jobFunctions">Funciones Laborales</label>
+                                <textarea class="form-control" id="funciones" name="funciones"
+                                    rows="3" style="text-transform: uppercase;">{{ old('funciones', $user->funciones) }}</textarea>
+                            </div>
+
+                            <div class="mb-3">
                                 <label for="trash_retention_days" class="form-label"
                                     data-i18n="profile.trashRetention">Días de Retención de Papelera</label>
                                 <input type="number" class="form-control" id="trash_retention_days"

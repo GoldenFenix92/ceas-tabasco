@@ -25,7 +25,9 @@
             "register": "Registrarse",
             "forgotPassword": "¿Olvidaste tu contraseña?",
             "resetPassword": "Restablecer Contraseña",
-            "rememberMe": "Recuérdame"
+            "rememberMe": "Recuérdame",
+            "category": "Categoría",
+            "jobFunctions": "Funciones Laborales"
         },
         "dashboard": {
             "title": "Dashboard del Administrador",
@@ -398,7 +400,8 @@
                 "nombreCompleto": "Nombre Completo",
                 "cargo": "Cargo",
                 "sinCopias": "Sin copias agregadas",
-                "eliminar": "Quitar"
+                "eliminar": "Quitar",
+                "horaSalida": "Hora de Salida (Solo Pases de Salida)"
             }
         },
         "autoridades": {
@@ -436,7 +439,9 @@
             "register": "Register",
             "forgotPassword": "Forgot Password?",
             "resetPassword": "Reset Password",
-            "rememberMe": "Remember Me"
+            "rememberMe": "Remember Me",
+            "category": "Category",
+            "jobFunctions": "Job Functions"
         },
         "dashboard": {
             "title": "Administrator Dashboard",
@@ -809,7 +814,8 @@
                 "nombreCompleto": "Full Name",
                 "cargo": "Position",
                 "sinCopias": "No copies added",
-                "eliminar": "Remove"
+                "eliminar": "Remove",
+                "horaSalida": "Departure Time (Only Exit Passes)"
             }
         },
         "autoridades": {

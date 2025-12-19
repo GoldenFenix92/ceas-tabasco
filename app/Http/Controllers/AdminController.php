@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Document;
 use App\Models\SolicitudCombustible;
 use App\Models\AuditLog;
+use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
@@ -53,7 +54,7 @@ class AdminController extends Controller
         // Audit Log
         AuditLog::create([
             'user_id' => $user->id,
-            'actor_id' => auth()->id(),
+            'actor_id' => Auth::id(),
             'action' => $user->enabled ? 'ENABLE_USER' : 'DISABLE_USER',
             'details' => json_encode(['status' => $status]),
         ]);
@@ -62,17 +63,51 @@ class AdminController extends Controller
     }
 
     /**
+     * Update user information.
+     */
+    public function updateUser(Request $request, User $user)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $user->id],
+            'categoria' => ['nullable', 'string', 'max:255'],
+            'funciones' => ['nullable', 'string'],
+        ]);
+
+        $user->update([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'categoria' => $validated['categoria'] ? strtoupper($validated['categoria']) : null,
+            'funciones' => $validated['funciones'] ? strtoupper($validated['funciones']) : null,
+        ]);
+
+        // Audit Log
+        AuditLog::create([
+            'user_id' => $user->id,
+            'actor_id' => Auth::id(),
+            'action' => 'UPDATE_USER_INFO',
+            'details' => json_encode([
+                'name' => $user->name,
+                'email' => $user->email,
+                'categoria' => $user->categoria,
+            ]),
+        ]);
+
+        return back()->with('success', 'Información del usuario actualizada correctamente.');
+    }
+
+    /**
      * Remove the specified user.
      */
     public function destroy(User $user)
     {
         // Prevent deleting admin or self
-        if ($user->email === 'admin@submsap.com' || $user->id === auth()->id()) {
+        if ($user->email === 'admin@submsap.com' || $user->id === Auth::id()) {
             return back()->with('error', 'No puedes eliminar esta cuenta.');
         }
 
         // Only Super Admin (Level 5) can delete
-        if (auth()->user()->role_level < 5) {
+        if (Auth::user()->role_level < 5) {
             return back()->with('error', 'Solo el Super Administrador puede eliminar usuarios.');
         }
 
@@ -117,7 +152,7 @@ class AdminController extends Controller
 
         AuditLog::create([
             'user_id' => $user->id,
-            'actor_id' => auth()->id(),
+            'actor_id' => Auth::id(),
             'action' => 'DELETE_USER',
             'details' => json_encode(['email' => $user->email, 'name' => $user->name]),
         ]);
@@ -132,7 +167,7 @@ class AdminController extends Controller
      */
     public function getUserAuditLogs(User $user)
     {
-        $logs = \App\Models\AuditLog::with('actor')
+        $logs = AuditLog::with('actor')
             ->where('user_id', $user->id)
             ->latest()
             ->get()

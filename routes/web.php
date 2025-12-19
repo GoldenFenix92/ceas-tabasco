@@ -5,7 +5,6 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DatabaseManagementController;
-use App\Http\Controllers\OficioController;
 
 // Public Routes
 Route::get('/', function () {
@@ -25,6 +24,7 @@ Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->gr
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard')->middleware('permission:view_dashboard_admin');
     Route::get('/users', [AdminController::class, 'users'])->name('users')->middleware('permission:manage_users');
     Route::post('/users/{user}/toggle', [AdminController::class, 'toggleUser'])->name('users.toggle')->middleware('permission:manage_users');
+    Route::patch('/users/{user}/update', [AdminController::class, 'updateUser'])->name('users.update')->middleware('permission:manage_users');
 
     // Permission management routes
     Route::get('/users/{user}/permissions', [\App\Http\Controllers\PermissionController::class, 'getUserPermissions'])->name('users.permissions.get')->middleware('permission:manage_permissions');
@@ -112,11 +112,11 @@ Route::middleware(['auth', 'user.enabled'])->prefix('reportes')->name('reportes.
 
 // Oficios Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->prefix('oficios')->name('oficios.')->group(function () {
-    Route::get('/dias-usados-anio', [OficioController::class, 'getDiasUsadosAnio'])->name('dias-usados-anio');
-    Route::get('/horas-usadas-mes', [OficioController::class, 'getHorasUsadasMes'])->name('horas-usadas-mes');
-    Route::get('/autoridades-pdf', [OficioController::class, 'getAutoridadesParaPDF'])->name('autoridades-pdf');
-    Route::get('/{oficio}/generar-pdf', [OficioController::class, 'generarPDF'])->name('generar-pdf');
-    Route::resource('oficios', OficioController::class);
+    Route::get('/dias-usados-anio', [\App\Http\Controllers\OficioController::class, 'getDiasUsadosAnio'])->name('dias-usados-anio');
+    Route::get('/horas-usadas-mes', [\App\Http\Controllers\OficioController::class, 'getHorasUsadasMes'])->name('horas-usadas-mes');
+    Route::get('/autoridades-pdf', [\App\Http\Controllers\OficioController::class, 'getAutoridadesParaPDF'])->name('autoridades-pdf');
+    Route::get('/{oficio}/generar-pdf', [\App\Http\Controllers\OficioController::class, 'generarPDF'])->name('generar-pdf');
+    Route::resource('oficios', \App\Http\Controllers\OficioController::class);
 });
 
 // Autoridades Routes (Protected)

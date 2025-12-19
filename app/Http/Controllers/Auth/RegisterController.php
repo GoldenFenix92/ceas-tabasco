@@ -27,6 +27,8 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'categoria' => ['nullable', 'string', 'max:255'],
+            'funciones' => ['nullable', 'string'],
         ]);
 
         // Find basic role (Level 1)
@@ -39,6 +41,8 @@ class RegisterController extends Controller
             'enabled' => false, // Disabled by default
             'role_level' => 1,
             'role_id' => $basicRole ? $basicRole->id : null,
+            'categoria' => $validated['categoria'] ? strtoupper($validated['categoria']) : null,
+            'funciones' => $validated['funciones'] ? strtoupper($validated['funciones']) : null,
         ]);
 
         // Do NOT login the user automatically

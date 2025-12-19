@@ -307,12 +307,13 @@ class OficioController extends Controller
      */
     public function generarPDF(Request $request, string $id)
     {
-        $oficio = Oficio::findOrFail($id);
+        $oficio = Oficio::with('user')->findOrFail($id);
         
         // Obtener autoridades desde query params
         $dirigidoId = $request->query('dirigido');
         $autorizaId = $request->query('autoriza');
         $elaboroId = $request->query('elaboro');
+        $horaSalida = $request->query('hora_salida');
         $ccpIdsStr = $request->query('ccp', '');
         
         // Validar que existan los parámetros requeridos
@@ -332,7 +333,7 @@ class OficioController extends Controller
         }
         
         $pdf = PDF::loadView('oficios.pdf_template', compact(
-            'oficio', 'dirigido', 'autoriza', 'elaboro', 'ccps'
+            'oficio', 'dirigido', 'autoriza', 'elaboro', 'ccps', 'horaSalida'
         ));
         
         $pdf->setPaper('letter', 'portrait');

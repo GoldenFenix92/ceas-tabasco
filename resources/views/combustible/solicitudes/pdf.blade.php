@@ -17,16 +17,20 @@ padding: 2px;
             {{ $solicitud->folio }}
         </title>
         <style>
+            /* IMPORTAR FUENTE MONTSERRAT DESDE GOOGLE FONTS */
+            @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
             /* CONFIGURACIÓN DE PÁGINA Y MÁRGENES (CRUCIAL) */
             @page {
                 margin: 0.5cm;
                 /* Márgenes reducidos a 0.5cm */
-                font-family: Arial, sans-serif;
+                font-family: 'Montserrat', sans-serif;
             }
 
             body {
                 margin: 0;
                 padding: 0;
+                font-family: 'Montserrat', sans-serif;
                 font-size: 10px;
                 line-height: 1.1;
                 /* Interlineado más ajustado */

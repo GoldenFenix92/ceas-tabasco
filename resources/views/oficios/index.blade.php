@@ -317,7 +317,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for=" area_adscripcion" class="form-label">
+                                <label for="area_adscripcion" class="form-label">
                                     <span data-i18n="oficios.areaAdscripcion">Área de Adscripción</span> <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" name="area_adscripcion" id="area_adscripcion"
@@ -398,7 +398,7 @@
                                        style="text-transform: uppercase;">
                             </div>
 
-                            <!-- Alert para errores de límite horas -->
+                            <!-- Alert para errores de límite -->
                             <div id="alert-limite-horas" class="alert alert-danger" style="display:none;" role="alert">
                                 <i class="bi bi-exclamation-triangle"></i>
                                 <span id="mensaje-limite-horas"></span>
@@ -576,239 +576,39 @@
                             <input type="text" id="pdf_elaboro_cargo" class="form-control" data-i18n-placeholder="oficios.pdf.cargo" placeholder="Cargo" readonly>
                         </div>
                     </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="pdf_hora_salida" class="form-label" data-i18n="oficios.pdf.horaSalida">Hora de Salida:</label>
+                            <input type="time" id="pdf_hora_salida" class="form-control">
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="actions.cancel">Cancelar</button>
-                    <button type="button" class="btn btn-success" onclick="generarPDF()" id="btnGenerarPDF" disabled>
-                        <i class="bi bi-file-earmark-pdf"></i> <span data-i18n="oficios.pdf.generarPdf">Generar PDF</span>
-                    </button>
+                    <button type="button" id="btnGenerarPDF" class="btn btn-primary" onclick="generarPDF()" disabled data-i18n="oficios.pdf.generarPdf">Generar PDF</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Inicializar tooltips
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-                return new bootstrap.Tooltip(tooltipTriggerEl)
-            });
-
-            // Búsqueda en tabla
-            document.getElementById('searchOficios').addEventListener('keyup', function () {
-                var value = this.value.toLowerCase();
-                var rows = document.querySelectorAll('#tablaOficios tbody tr');
-
-                rows.forEach(function (row) {
-                    var text = row.textContent.toLowerCase();
-                    row.style.display = text.indexOf(value) > -1 ? '' : 'none';
-                });
-            });
-
-            // Listener para actualizar contador al cambiar horas solicitadas
-            const horasSelect = document.getElementById('horas_solicitadas');
-            if (horasSelect) {
-                horasSelect.addEventListener('change', function() {
-                    if (typeof actualizarContadorHoras === 'function') {
-                        actualizarContadorHoras();
-                    }
-                });
-            }
-            
-            // Listeners para contador de días
-            const diaSolicitado = document.getElementById('dia_solicitado');
-            const diaFin = document.getElementById('dia_fin');
-            if (diaSolicitado) diaSolicitado.addEventListener('change', actualizarContadorDias);
-            if (diaFin) diaFin.addEventListener('change', actualizarContadorDias);
-
-            // Manejo de tipo de oficio en creación
-            document.getElementById('tipo_oficio').addEventListener('change', function () {
-                // Ocultar y deshabilitar todos los campos específicos primero
-                document.querySelectorAll('.campos-especificos').forEach(el => {
-                    el.style.display = 'none';
-                    el.querySelectorAll('input, select').forEach(i => {
-                        i.disabled = true;
-                        i.required = false;
-                    });
-                });
-
-                if (this.value === 'dia_extraordinario') {
-                    const container = document.getElementById('campos-dia-extraordinario');
-                    container.style.display = 'block';
-                    // Habilitar campos
-                    container.querySelectorAll('input, select').forEach(i => i.disabled = false);
-                    // Hacer requeridos los campos necesarios (excepto dia_fin que es condicional)
-                    container.querySelectorAll('input:not(#dia_fin)').forEach(el => el.required = true);
-                    
-                    // Cargar días disponibles
-                    if (typeof cargarDiasDisponibles === 'function') {
-                        cargarDiasDisponibles();
-                    }
-                } else if (this.value === 'pase_salida') {
-                    const container = document.getElementById('campos-pase-salida');
-                    container.style.display = 'block';
-                    // Habilitar campos
-                    container.querySelectorAll('input, select').forEach(i => i.disabled = false);
-                    // Hacer requeridos todos los inputs
-                    container.querySelectorAll('input, select').forEach(el => el.required = true);
-                    
-                    // Cargar horas disponibles
-                    if (typeof cargarHorasDisponibles === 'function') {
-                        cargarHorasDisponibles();
-                    }
-                }
-            });
-        });
-
-        // Toggle rango de días
-        function toggleRango() {
-            // Detectar si estamos en edición o creación
-            const isEdit = document.getElementById('editOficioModal').classList.contains('show');
-            
-            let container;
-            if (isEdit) {
-                container = document.getElementById('edit-campos-dinamicos');
-            } else {
-                container = document.getElementById('campos-dia-extraordinario');
-            }
-
-            const campoRango = container.querySelector('#campo-rango');
-            const btn = container.querySelector('#btnRangoDias');
-            const diaFin = container.querySelector('#dia_fin');
-            const diaSolicitado = container.querySelector('#dia_solicitado');
-
-            if (campoRango.style.display === 'none') {
-                campoRango.style.display = 'block';
-                diaFin.required = true;
-                btn.classList.remove('btn-outline-secondary');
-                btn.classList.add('btn-secondary');
-                
-                // Agregar listeners para calcular días
-                diaFin.addEventListener('change', actualizarContadorDias);
-                diaSolicitado.addEventListener('change', actualizarContadorDias);
-            } else {
-                campoRango.style.display = 'none';
-                diaFin.required = false;
-                diaFin.value = '';
-                btn.classList.add('btn-outline-secondary');
-                btn.classList.remove('btn-secondary');
-                
-                // Remover listeners
-                diaFin.removeEventListener('change', actualizarContadorDias);
-                diaSolicitado.removeEventListener('change', actualizarContadorDias);
-            }
-            actualizarContadorDias();
-        }
-
-        // Función para editar oficio (simplificada para rellenar modal)
-        window.editarOficio = function(id, tipo, data) {
-            const form = document.getElementById('formEditOficio');
-            form.action = `/oficios/oficios/${id}`;
-            
-            document.getElementById('edit_tipo_oficio').value = tipo;
-            document.getElementById('edit_tipo_oficio_display').value = 
-                tipo === 'dia_extraordinario' ? 'Día Extraordinario' : 
-                (tipo === 'pase_salida' ? 'Pase de Salida' : tipo);
-
-            const container = document.getElementById('edit-campos-dinamicos');
-            container.innerHTML = ''; // Limpiar campos anteriores
-
-            // Clonar campos del modal de creación según el tipo
-            let camposClone;
-            if (tipo === 'dia_extraordinario') {
-                camposClone = document.getElementById('campos-dia-extraordinario').cloneNode(true);
-            } else if (tipo === 'pase_salida') {
-                camposClone = document.getElementById('campos-pase-salida').cloneNode(true);
-            }
-
-            if (camposClone) {
-                camposClone.style.display = 'block';
-                camposClone.id = ''; // Quitar ID para evitar duplicados
-                
-                // Rellenar valores
-                const inputs = camposClone.querySelectorAll('input, select');
-                inputs.forEach(input => {
-                    const name = input.name;
-                    // Ajustar nombres de campos para coincidir con datos (ej. ps_numero_oficio -> numero_oficio)
-                    let dataKey = name;
-                    if (name.startsWith('ps_')) dataKey = name.substring(3);
-                    
-                    if (data[dataKey] !== undefined) {
-                        // Manejo especial para fechas
-                        if (input.type === 'date' && data[dataKey]) {
-                            // Asumimos que data[dataKey] viene como string YYYY-MM-DD o timestamp
-                            // Si viene de Laravel como string, suele ser YYYY-MM-DD. Si es objeto Date, formatear.
-                            let dateVal = data[dataKey];
-                            if (dateVal.includes('T')) dateVal = dateVal.split('T')[0];
-                            input.value = dateVal;
-                        } else {
-                            input.value = data[dataKey];
-                        }
-                    }
-                    
-                    // Asegurar que los campos clonados estén habilitados
-                    input.disabled = false;
-                });
-
-                container.appendChild(camposClone);
-                
-                // Configurar estado inicial del rango si es edición
-                if (tipo === 'dia_extraordinario') {
-                    const campoRango = container.querySelector('#campo-rango');
-                    const btn = container.querySelector('#btnRangoDias');
-                    const diaFin = container.querySelector('#dia_fin');
-                    
-                    if (data.es_rango) {
-                        campoRango.style.display = 'block';
-                        diaFin.required = true;
-                        btn.classList.remove('btn-outline-secondary');
-                        btn.classList.add('btn-secondary');
-                    } else {
-                        campoRango.style.display = 'none';
-                        diaFin.required = false;
-                        btn.classList.add('btn-outline-secondary');
-                        btn.classList.remove('btn-secondary');
-                    }
-                    
-                    // Cargar días disponibles para el usuario en edición
-                    if (typeof cargarDiasDisponibles === 'function') {
-                        cargarDiasDisponibles();
-                    }
-                    
-                    // Agregar listeners
-                    const diaSolicitado = container.querySelector('#dia_solicitado');
-                    if (diaSolicitado) diaSolicitado.addEventListener('change', actualizarContadorDias);
-                    if (diaFin) diaFin.addEventListener('change', actualizarContadorDias);
-                }
-            }
-
-            // Re-apply translations for the new content
-            if (window.i18n && typeof window.i18n.applyTranslations === 'function') {
-                window.i18n.applyTranslations();
-            }
-
-            const editModal = new bootstrap.Modal(document.getElementById('editOficioModal'));
-            editModal.show();
-        }
-
-        // ===== FUNCIONALIDAD DE PDF =====
         let autoridadesData = [];
         let ccpList = [];
 
-        // Cargar autoridades al abrir modal
         async function cargarAutoridades() {
             try {
                 const response = await fetch('/oficios/autoridades-pdf');
                 autoridadesData = await response.json();
 
-                // Llenar selects
                 ['pdf_dirigido', 'pdf_ccp_select', 'pdf_autoriza', 'pdf_elaboro'].forEach(selectId => {
                     const select = document.getElementById(selectId);
-                    select.innerHTML = '<option value="">Seleccione una autoridad...</option>';
-                    autoridadesData.forEach(autoridad => {
-                        select.innerHTML += `<option value="${autoridad.id}">${autoridad.nombre_completo}</option>`;
-                    });
+                    if (select) {
+                        select.innerHTML = '<option value="" data-i18n="oficios.pdf.seleccioneAutoridad">Seleccione una autoridad...</option>';
+                        autoridadesData.forEach(autoridad => {
+                            select.innerHTML += `<option value="${autoridad.id}">${autoridad.nombre_completo}</option>`;
+                        });
+                    }
                 });
             } catch (error) {
                 console.error('Error al cargar autoridades:', error);
@@ -824,12 +624,18 @@
 
             // Limpiar selecciones
             ['pdf_dirigido', 'pdf_autoriza', 'pdf_elaboro'].forEach(id => {
-                document.getElementById(id).value = '';
+                const el = document.getElementById(id);
+                if (el) el.value = '';
             });
             ['pdf_dirigido_nombre', 'pdf_dirigido_cargo', 'pdf_autoriza_nombre',
                 'pdf_autoriza_cargo', 'pdf_elaboro_nombre', 'pdf_elaboro_cargo'].forEach(id => {
-                    document.getElementById(id).value = '';
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
                 });
+            
+            // Limpiar hora de salida
+            const horaSalidaInput = document.getElementById('pdf_hora_salida');
+            if (horaSalidaInput) horaSalidaInput.value = '';
 
             const modal = new bootstrap.Modal(document.getElementById('pdfConfigModal'));
             modal.show();
@@ -838,6 +644,7 @@
         // Actualizar campos readonly al seleccionar autoridad
         function actualizarCamposReadonly(selectId, nombreId, cargoId) {
             const select = document.getElementById(selectId);
+            if (!select) return;
             const selectedValue = select.value;
 
             if (selectedValue) {
@@ -855,21 +662,33 @@
         }
 
         // Event listeners para selectores
-        document.getElementById('pdf_dirigido').addEventListener('change', () => {
-            actualizarCamposReadonly('pdf_dirigido', 'pdf_dirigido_nombre', 'pdf_dirigido_cargo');
-        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectDirigido = document.getElementById('pdf_dirigido');
+            if (selectDirigido) {
+                selectDirigido.addEventListener('change', () => {
+                    actualizarCamposReadonly('pdf_dirigido', 'pdf_dirigido_nombre', 'pdf_dirigido_cargo');
+                });
+            }
 
-        document.getElementById('pdf_autoriza').addEventListener('change', () => {
-            actualizarCamposReadonly('pdf_autoriza', 'pdf_autoriza_nombre', 'pdf_autoriza_cargo');
-        });
+            const selectAutoriza = document.getElementById('pdf_autoriza');
+            if (selectAutoriza) {
+                selectAutoriza.addEventListener('change', () => {
+                    actualizarCamposReadonly('pdf_autoriza', 'pdf_autoriza_nombre', 'pdf_autoriza_cargo');
+                });
+            }
 
-        document.getElementById('pdf_elaboro').addEventListener('change', () => {
-            actualizarCamposReadonly('pdf_elaboro', 'pdf_elaboro_nombre', 'pdf_elaboro_cargo');
+            const selectElaboro = document.getElementById('pdf_elaboro');
+            if (selectElaboro) {
+                selectElaboro.addEventListener('change', () => {
+                    actualizarCamposReadonly('pdf_elaboro', 'pdf_elaboro_nombre', 'pdf_elaboro_cargo');
+                });
+            }
         });
 
         // Agregar CCP
         window.agregarCCP = function () {
             const select = document.getElementById('pdf_ccp_select');
+            if (!select) return;
             const selectedValue = select.value;
 
             if (!selectedValue) return;
@@ -884,6 +703,9 @@
             if (autoridad) {
                 ccpList.push(autoridad);
                 actualizarListaCCP();
+                
+                // Remover del select
+                select.remove(select.selectedIndex);
                 select.value = '';
             }
         }
@@ -891,6 +713,7 @@
         // Actualizar lista CCP
         function actualizarListaCCP() {
             const listContainer = document.getElementById('pdf_ccp_list');
+            if (!listContainer) return;
 
             if (ccpList.length === 0) {
                 listContainer.innerHTML = '<small class="text-muted" data-i18n="oficios.pdf.sinCopias">Sin copias agregadas</small>';
@@ -911,8 +734,18 @@
 
         // Eliminar de lista CCP
         window.eliminarCCP = function (index) {
+            const autoridad = ccpList[index];
             ccpList.splice(index, 1);
             actualizarListaCCP();
+
+            // Agregar de nuevo al select
+            const select = document.getElementById('pdf_ccp_select');
+            if (select) {
+                const option = document.createElement('option');
+                option.value = autoridad.id;
+                option.text = autoridad.nombre_completo;
+                select.add(option);
+            }
         }
 
         // Validar formulario PDF
@@ -922,7 +755,9 @@
             const elaboro = document.getElementById('pdf_elaboro').value;
 
             const btnGenerar = document.getElementById('btnGenerarPDF');
-            btnGenerar.disabled = !(dirigido && autoriza && elaboro);
+            if (btnGenerar) {
+                btnGenerar.disabled = !(dirigido && autoriza && elaboro);
+            }
         }
 
         // Generar PDF
@@ -931,19 +766,22 @@
             const dirigidoId = document.getElementById('pdf_dirigido').value;
             const autorizaId = document.getElementById('pdf_autoriza').value;
             const elaboroId = document.getElementById('pdf_elaboro').value;
+            const horaSalida = document.getElementById('pdf_hora_salida').value;
             const ccpIds = ccpList.map(a => a.id);
 
             let url = `/oficios/${oficioId}/generar-pdf?dirigido=${dirigidoId}&autoriza=${autorizaId}&elaboro=${elaboroId}`;
+            if (horaSalida) {
+                url += `&hora_salida=${horaSalida}`;
+            }
             if (ccpIds.length > 0) {
                 url += `&ccp=${ccpIds.join(',')}`;
             }
             window.open(url, '_blank');
         }
 
-        // ===== CONTROL DE HORAS PASE DE SALIDA =====
+        // ===== CONTROL DE HORAS (PASE DE SALIDA) =====
         let horasUsadasMes = 0;
 
-        // Cargar horas usadas en el mes actual
         window.cargarHorasDisponibles = async function() {
             try {
                 const response = await fetch('/oficios/horas-usadas-mes');
@@ -955,9 +793,9 @@
             }
         }
 
-        // Actualizar el input del contador visualmente
         window.actualizarContadorHoras = function() {
             const select = document.getElementById('horas_solicitadas');
+            if (!select) return;
             const horasSeleccionadas = parseInt(select.value) || 0;
             const total = horasUsadasMes + horasSeleccionadas;
             
@@ -965,7 +803,6 @@
             if (contadorInput) {
                 contadorInput.value = `${total}/8`;
                 
-                // Feedback visual y validación
                 const alert = document.getElementById('alert-limite-horas');
                 const btnGuardar = document.querySelector('#formCreateOficio button[type="submit"]');
                 
@@ -993,7 +830,6 @@
         // ===== CONTROL DE DÍAS EXTRAORDINARIOS =====
         let diasUsadosAnio = 0;
 
-        // Cargar días usados en el año actual
         window.cargarDiasDisponibles = async function() {
             try {
                 const response = await fetch('/oficios/dias-usados-anio');
@@ -1005,9 +841,7 @@
             }
         }
 
-        // Actualizar el contador de días
         window.actualizarContadorDias = function() {
-            // Determinar contenedor (modal creación o edición)
             const isEdit = document.getElementById('editOficioModal').classList.contains('show');
             let container;
             let btnGuardar;
@@ -1031,19 +865,15 @@
 
             if (diaSolicitado && diaSolicitado.value) {
                 if (campoRango && campoRango.style.display !== 'none' && diaFin && diaFin.value) {
-                    // Calcular diferencia
                     const start = new Date(diaSolicitado.value);
                     const end = new Date(diaFin.value);
-                    
-                    // Diferencia en milisegundos
                     const diffTime = Math.abs(end - start);
-                    // Convertir a días (sumar 1 para incluir el día inicial)
                     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; 
                     
                     if (end >= start) {
                         diasSeleccionados = diffDays;
                     } else {
-                        diasSeleccionados = 0; // Fecha fin menor a inicio
+                        diasSeleccionados = 0;
                     }
                 } else {
                     diasSeleccionados = 1;
@@ -1053,10 +883,6 @@
             if (totalDiasSpan) totalDiasSpan.textContent = diasSeleccionados;
 
             const total = diasUsadosAnio + diasSeleccionados;
-            
-            // Buscar elementos dentro del contenedor (clonados tienen mismos IDs, así que querySelector encuentra el primero si no scoped, 
-            // pero aquí scoped busca en children)
-            // Nota: Al clonar, los IDs se duplican. querySelector en container encuentra el del container.
             const contadorInput = container.querySelector('#contador_dias');
             const alert = container.querySelector('#alert-limite-dias');
             const mensaje = container.querySelector('#mensaje-limite');
@@ -1084,20 +910,18 @@
                 }
             }
         }
-        // Función para ver oficio
+
+        // ===== VISTA DE OFICIO =====
         window.verOficio = function(data) {
-            // Llenar campos comunes
             document.getElementById('view_tipo_oficio').textContent = 
                 data.tipo_oficio === 'dia_extraordinario' ? 'Día Extraordinario' : 
                 (data.tipo_oficio === 'pase_salida' ? 'Pase de Salida' : data.tipo_oficio);
             
-            // Manejar numero de oficio
             document.getElementById('view_numero_oficio').textContent = data.numero_oficio || '-';
             document.getElementById('view_nombres').textContent = data.nombres || '-';
             document.getElementById('view_apellidos').textContent = data.apellidos || '-';
             document.getElementById('view_area_adscripcion').textContent = data.area_adscripcion || '-';
 
-            // Mostrar/Ocultar secciones específicas
             const divDia = document.getElementById('view-dia-extraordinario');
             const divPase = document.getElementById('view-pase-salida');
             
@@ -1106,7 +930,6 @@
 
             if (data.tipo_oficio === 'dia_extraordinario') {
                 divDia.style.display = 'block';
-                // Formatear fecha si es posible, o mostrar como viene
                 document.getElementById('view_dia_solicitado').textContent = data.dia_solicitado ? data.dia_solicitado.split('T')[0] : '-';
                 
                 const groupFin = document.getElementById('view_group_dia_fin');
@@ -1125,5 +948,179 @@
             const modal = new bootstrap.Modal(document.getElementById('viewOficioModal'));
             modal.show();
         }
+
+        // ===== EDICIÓN DE OFICIO =====
+        window.editarOficio = function(id, tipo, data) {
+            const form = document.getElementById('formEditOficio');
+            form.action = `/oficios/oficios/${id}`;
+            
+            document.getElementById('edit_tipo_oficio').value = tipo;
+            document.getElementById('edit_tipo_oficio_display').value = 
+                tipo === 'dia_extraordinario' ? 'Día Extraordinario' : 
+                (tipo === 'pase_salida' ? 'Pase de Salida' : tipo);
+
+            const container = document.getElementById('edit-campos-dinamicos');
+            container.innerHTML = '';
+
+            if (tipo === 'dia_extraordinario') {
+                container.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">No. de Oficio <span class="text-danger">*</span></label>
+                            <input type="number" name="numero_oficio" class="form-control" value="${data.numero_oficio}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Contador de Días</label>
+                            <input type="text" id="contador_dias" class="form-control" readonly value="0/8" style="font-weight: bold; background-color: var(--bg-secondary);">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Día que se autoriza <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="date" name="dia_solicitado" id="dia_solicitado" class="form-control" value="${data.dia_solicitado ? data.dia_solicitado.split('T')[0] : ''}" required onchange="actualizarContadorDias()">
+                            <button type="button" class="btn btn-outline-secondary" id="btnRangoDias" onclick="toggleRango()">Rango de días</button>
+                        </div>
+                    </div>
+                    <div id="campo-rango" style="${data.es_rango ? 'display:block' : 'display:none'}" class="mb-3">
+                        <label class="form-label">Día fin del rango <span class="text-danger">*</span></label>
+                        <input type="date" name="dia_fin" id="dia_fin" class="form-control" value="${data.dia_fin ? data.dia_fin.split('T')[0] : ''}" onchange="actualizarContadorDias()">
+                        <small class="form-text text-muted">Total de días del rango: <span id="total-dias">0</span></small>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombres <span class="text-danger">*</span></label>
+                            <input type="text" name="nombres" class="form-control" value="${data.nombres}" style="text-transform: uppercase;" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellidos <span class="text-danger">*</span></label>
+                            <input type="text" name="apellidos" class="form-control" value="${data.apellidos}" style="text-transform: uppercase;" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Área de Adscripción <span class="text-danger">*</span></label>
+                        <input type="text" name="area_adscripcion" class="form-control" value="${data.area_adscripcion}" style="text-transform: uppercase;" required>
+                    </div>
+                    <div id="alert-limite-dias" class="alert alert-danger" style="display:none;" role="alert">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <span id="mensaje-limite"></span>
+                    </div>
+                `;
+            } else if (tipo === 'pase_salida') {
+                container.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">No. de Oficio <span class="text-danger">*</span></label>
+                            <input type="number" name="numero_oficio" class="form-control" value="${data.numero_oficio}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Contador de Horas</label>
+                            <input type="text" id="contador_horas" class="form-control" readonly value="0/8" style="font-weight: bold; background-color: var(--bg-secondary);">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Horas solicitadas<span class="text-danger">*</span></label>
+                        <select class="form-control" name="horas_solicitadas" id="horas_solicitadas" onchange="actualizarContadorHoras()">
+                            <option value="2" ${data.horas_solicitadas == 2 ? 'selected' : ''}>2 horas</option>
+                            <option value="4" ${data.horas_solicitadas == 4 ? 'selected' : ''}>4 horas</option>
+                            <option value="6" ${data.horas_solicitadas == 6 ? 'selected' : ''}>6 horas</option>
+                            <option value="8" ${data.horas_solicitadas == 8 ? 'selected' : ''}>8 horas</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fecha del Pase <span class="text-danger">*</span></label>
+                        <input type="date" name="fecha_pase" class="form-control" value="${data.fecha_pase ? data.fecha_pase.split('T')[0] : ''}" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombres <span class="text-danger">*</span></label>
+                            <input type="text" name="nombres" class="form-control" value="${data.nombres}" style="text-transform: uppercase;" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellidos <span class="text-danger">*</span></label>
+                            <input type="text" name="apellidos" class="form-control" value="${data.apellidos}" style="text-transform: uppercase;" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Área de Adscripción <span class="text-danger">*</span></label>
+                        <input type="text" name="area_adscripcion" class="form-control" value="${data.area_adscripcion}" style="text-transform: uppercase;" required>
+                    </div>
+                    <div id="alert-limite-horas" class="alert alert-danger" style="display:none;" role="alert">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <span id="mensaje-limite-horas"></span>
+                    </div>
+                `;
+            }
+
+            const modal = new bootstrap.Modal(document.getElementById('editOficioModal'));
+            modal.show();
+
+            if (tipo === 'dia_extraordinario') {
+                cargarDiasDisponibles();
+            } else if (tipo === 'pase_salida') {
+                cargarHorasDisponibles();
+            }
+        }
+
+        // ===== UTILIDADES =====
+        window.toggleRango = function() {
+            const isEdit = document.getElementById('editOficioModal').classList.contains('show');
+            let container;
+            if (isEdit) {
+                container = document.getElementById('edit-campos-dinamicos');
+            } else {
+                container = document.getElementById('campos-dia-extraordinario');
+            }
+
+            if (!container) return;
+
+            const campoRango = container.querySelector('#campo-rango');
+            const btnRango = container.querySelector('#btnRangoDias');
+            const diaFin = container.querySelector('#dia_fin');
+
+            if (campoRango.style.display === 'none') {
+                campoRango.style.display = 'block';
+                btnRango.classList.replace('btn-outline-secondary', 'btn-secondary');
+                if (diaFin) diaFin.required = true;
+            } else {
+                campoRango.style.display = 'none';
+                btnRango.classList.replace('btn-secondary', 'btn-outline-secondary');
+                if (diaFin) {
+                    diaFin.required = false;
+                    diaFin.value = '';
+                }
+            }
+            actualizarContadorDias();
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            const tipoOficioSelect = document.getElementById('tipo_oficio');
+            if (tipoOficioSelect) {
+                tipoOficioSelect.addEventListener('change', function() {
+                    const val = this.value;
+                    document.querySelectorAll('.campos-especificos').forEach(el => el.style.display = 'none');
+                    
+                    if (val === 'dia_extraordinario') {
+                        document.getElementById('campos-dia-extraordinario').style.display = 'block';
+                        cargarDiasDisponibles();
+                    } else if (val === 'pase_salida') {
+                        document.getElementById('campos-pase-salida').style.display = 'block';
+                        cargarHorasDisponibles();
+                    }
+                });
+            }
+
+            // Buscador
+            const searchInput = document.getElementById('searchOficios');
+            if (searchInput) {
+                searchInput.addEventListener('keyup', function() {
+                    const value = this.value.toLowerCase();
+                    const rows = document.querySelectorAll('#tablaOficios tbody tr');
+                    rows.forEach(row => {
+                        row.style.display = row.textContent.toLowerCase().includes(value) ? '' : 'none';
+                    });
+                });
+            }
+        });
     </script>
 @endsection

@@ -300,5 +300,114 @@
             <img src="{{ $footerPath }}" alt="Footer">
         </div>
     @endif
+</html>
+    {{-- Segunda página para Pase de Salida --}}
+    @if($oficio->tipo_oficio === 'pase_salida')
+        <div style="page-break-before: always;"></div>
+        
+        {{-- Contenedor con márgenes ajustados para simular 1cm (Global es 2cm, así que -1cm expande) --}}
+        <div style="margin-left: -1cm; margin-right: -1cm;">
+            
+            {{-- Header Segunda Página --}}
+            <div style="text-align: center; margin-bottom: 10px;">
+                <table style="width: 100%;">
+                    <tr>
+                        <td style="width: 20%; vertical-align: middle; text-align: left;">
+                            <img src="{{ public_path('images/logo-light.png') }}" style="width: 110px; height: auto;">
+                        </td>
+                        <td style="width: 60%; text-align: center; vertical-align: middle;">
+                            <div style="font-weight: bold; font-size: 12pt; color: #800000;">GOBIERNO DEL ESTADO DE TABASCO</div>
+                            <div style="font-weight: bold; font-size: 9pt;">DIRECCIÓN DE OPERACIÓN, MANTENIMIENTO Y CONTROL DE CALIDAD DEL AGUA</div>
+                            <div style="font-weight: bold; font-size: 9pt;">UNIDAD DE ENLACE ADMINISTRATIVO</div>
+                            <br>
+                            <div style="font-weight: bold; font-size: 13pt;">FORMATO DE PASE DE SALIDA</div>
+                        </td>
+                        <td style="width: 20%; vertical-align: middle; text-align: right;">
+                             <img src="{{ public_path('images/logo-ceas.png') }}" style="width: 130px; height: auto;" onerror="this.style.display='none'">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            {{-- Formulario --}}
+            <table style="width: 100%; border-collapse: separate; border-spacing: 0 5px; font-size: 9pt;">
+                <tr>
+                    <td style="width: 25%; font-weight: bold;">NOMBRE DEL TRABAJADOR:</td>
+                    <td colspan="3" style="border: 1px solid #000; padding: 2px 5px; text-align: center; font-weight: bold;">
+                        {{ strtoupper($oficio->nombre_completo) }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">ÁREA DE ADSCRIPCIÓN:</td>
+                    <td colspan="3" style="border: 1px solid #000; padding: 2px 5px; text-align: center; font-weight: bold;">
+                        {{ strtoupper($oficio->area_adscripcion) }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">CATEGORÍA:</td>
+                    <td colspan="3" style="border: 1px solid #000; padding: 2px 5px; text-align: center; font-weight: bold;">
+                        {{ strtoupper($oficio->user->categoria ?? '') }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">FUNCIÓN:</td>
+                    <td colspan="3" style="border: 1px solid #000; padding: 2px 5px; text-align: center; font-weight: bold;">
+                        {{ strtoupper($oficio->user->funciones ?? '') }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 25%; font-weight: bold;">FECHA:</td>
+                    <td style="width: 25%; border: 1px solid #000; padding: 2px 5px; text-align: center; font-weight: bold;">
+                        {{ \Carbon\Carbon::parse($oficio->fecha_pase)->format('d/m/Y') }}
+                    </td>
+                    <td style="width: 20%; font-weight: bold; text-align: right; padding-right: 10px;">TOTAL DE HORAS:</td>
+                    <td style="width: 30%; border: 1px solid #000; padding: 2px 5px; text-align: center; font-weight: bold;">
+                        {{ $oficio->horas_solicitadas }} Hrs. ({{ $oficio->horas_solicitadas }}/8)
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">HORA DE SALIDA:</td>
+                    <td style="border: 1px solid #000; padding: 2px 5px; text-align: center; font-weight: bold;">
+                        {{ $horaSalida ?? '' }}
+                    </td>
+                    <td style="font-weight: bold; text-align: right; padding-right: 10px;">HORA DE REGRESO:</td>
+                    <td style="border: 1px solid #000; padding: 2px 5px; text-align: center; font-weight: bold;">
+                        
+                    </td>
+                </tr>
+            </table>
+
+            {{-- Firmas --}}
+            <div style="margin-top: 50px;">
+                <table style="width: 100%; text-align: center; font-size: 8pt;">
+                    <tr>
+                        <td style="width: 33%; vertical-align: top; padding: 0 10px;">
+                            <div style="font-weight: bold; margin-bottom: 40px;">FIRMA DEL TRABAJADOR</div>
+                            <div style="border-top: 1px solid #000; margin-bottom: 5px;"></div>
+                            <strong>C. {{ $oficio->nombre_completo }}</strong><br>
+                            <span class="firma-cargo">{{ strtolower($elaboro->cargo) }}</span>
+                        </td>
+                        <td style="width: 33%; vertical-align: top; padding: 0 10px;">
+                            <div style="font-weight: bold; margin-bottom: 40px;">JEFE INMEDIATO</div>
+                            <div style="border-top: 1px solid #000; margin-bottom: 5px;"></div>
+                            <strong>{{ $autoriza->nombre_completo }}</strong><br>
+                            {{ $autoriza->cargo }}
+                        </td>
+                        <td style="width: 33%; vertical-align: top; padding: 0 10px;">
+                            <div style="font-weight: bold; margin-bottom: 40px;">Vo. Bo.</div>
+                            <div style="border-top: 1px solid #000; margin-bottom: 5px;"></div>
+                            <strong>ING. EFRAÍN CAMPOS RIVERO</strong><br>
+                            Director de Operación, Mantenimiento y Control de Calidad del Agua
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            {{-- Footer Legal --}}
+            <div style="margin-top: 30px; font-size: 7pt; text-align: justify;">
+                FUNDAMENTO LEGAL: DE CONFORMIDAD CON LOS ARTÍCULOS 51 Y 52 DE LAS CONDICIONES GENERALES DEL TRABAJO.
+            </div>
+        </div>
+    @endif
 </body>
 </html>

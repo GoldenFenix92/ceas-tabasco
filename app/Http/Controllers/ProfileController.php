@@ -32,11 +32,15 @@ class ProfileController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'photo' => ['nullable', 'string'], // Changed to string to accept base64
             'trash_retention_days' => ['required', 'integer', 'min:1', 'max:30'],
+            'categoria' => ['nullable', 'string', 'max:255'],
+            'funciones' => ['nullable', 'string'],
         ]);
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
         $user->trash_retention_days = $validated['trash_retention_days'];
+        $user->categoria = $validated['categoria'] ? strtoupper($validated['categoria']) : null;
+        $user->funciones = $validated['funciones'] ? strtoupper($validated['funciones']) : null;
 
         // Handle cropped photo (base64)
         if ($request->filled('photo')) {
