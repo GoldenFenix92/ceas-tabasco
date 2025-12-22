@@ -434,7 +434,11 @@
             "myPanel": "My Panel",
             "myDocuments": "My Documents",
             "trash": "Trash",
-            "oficios": "Official Documents"
+            "oficios": "Official Documents",
+            "correspondence": "Correspondence Control",
+            "dataManagement": "Data Management",
+            "receivedCorrespondence": "Received Correspondence",
+            "oficialiaPartes": "Document Reception"
         },
         "auth": {
             "myProfile": "My Profile",

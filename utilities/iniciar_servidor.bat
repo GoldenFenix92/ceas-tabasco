@@ -1,8 +1,5 @@
 @echo off
-cd /d "%~dp0"
-echo Iniciando servidor Laravel...
-@echo off
-cd /d "%~dp0"
+cd /d "%~dp0\.."
 echo Iniciando servidor Laravel...
 
 set /p build="Deseas ejecutar npm run build? (S/N): "
