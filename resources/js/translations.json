@@ -14,7 +14,11 @@
             "requestingAreas": "Áreas Solicitantes",
             "configuration": "Configuración",
             "databaseManagement": "Gestión de Base de Datos",
-            "failureReport": "Reporte de Fallos"
+            "failureReport": "Reporte de Fallos",
+            "correspondence": "Control de Correspondencia",
+            "dataManagement": "Gestión de Datos",
+            "receivedCorrespondence": "Correspondencia Recepcionada",
+            "oficialiaPartes": "Oficialía de Partes"
         },
         "auth": {
             "login": "Iniciar Sesión",

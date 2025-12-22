@@ -16,7 +16,11 @@
             "myPanel": "Mi Panel",
             "myDocuments": "Mis Documentos",
             "trash": "Papelera",
-            "oficios": "Oficios"
+            "oficios": "Oficios",
+            "correspondence": "Control de Correspondencia",
+            "dataManagement": "Gestión de Datos",
+            "receivedCorrespondence": "Correspondencia Recepcionada",
+            "oficialiaPartes": "Oficialía de Partes"
         },
         "auth": {
             "myProfile": "Mi Perfil",

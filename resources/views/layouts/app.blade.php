@@ -567,7 +567,7 @@
             @endcan
 
             {{-- Combustible Module --}}
-            @if(Auth::user()->hasAnyPermission(['view_fuel_requests', 'manage_drivers', 'manage_units', 'manage_departments', 'manage_executives']))
+            @if(\Illuminate\Support\Facades\Auth::user()->hasAnyPermission(['view_fuel_requests', 'manage_drivers', 'manage_units', 'manage_departments', 'manage_executives']))
                 <li class="menu-item">
                     <a href="#combustibleSubmenu" data-bs-toggle="collapse"
                         class="{{request()->routeIs('combustible.*') ? 'active' : ''}}"><i class="bi bi-fuel-pump"></i><span
@@ -633,6 +633,34 @@
                             data-i18n="nav.excelReports">Reportes Excel</span></a></li>
             @endcan
 
+            {{-- Correspondencia Module --}}
+            <li class="menu-item">
+                <a href="#correspondenciaSubmenu" data-bs-toggle="collapse"
+                    class="{{request()->routeIs('correspondencia.*') ? 'active' : ''}}"><i
+                        class="bi bi-envelope-paper"></i><span class="sidebar-text"
+                        data-i18n="nav.correspondence">Control de Correspondencia</span><i
+                        class="bi bi-chevron-down ms-auto"></i></a>
+                <div class="collapse {{request()->routeIs('correspondencia.*') ? 'show' : ''}}"
+                    id="correspondenciaSubmenu">
+                    <ul class="list-unstyled">
+                        <li><a href="{{route('correspondencia.gestion-datos')}}"
+                                class="{{request()->routeIs('correspondencia.gestion-datos*') ? 'active' : ''}}"><i
+                                    class="bi bi-database-gear"></i><span class="sidebar-text"
+                                    data-i18n="nav.dataManagement">Gestión de Datos</span></a></li>
+                        <li><a href="{{route('correspondencia.recepcionada.index')}}"
+                                class="{{request()->routeIs('correspondencia.recepcionada.*') ? 'active' : ''}}"><i
+                                    class="bi bi-inbox"></i><span class="sidebar-text"
+                                    data-i18n="nav.receivedCorrespondence">Correspondencia Recepcionada</span></a></li>
+                        @can('view_oficialia_partes')
+                            <li><a href="{{route('correspondencia.oficialia-partes.index')}}"
+                                    class="{{request()->routeIs('correspondencia.oficialia-partes.*') ? 'active' : ''}}"><i
+                                        class="bi bi-archive"></i><span class="sidebar-text"
+                                        data-i18n="nav.oficialiaPartes">Oficialía de Partes</span></a></li>
+                        @endcan
+                    </ul>
+                </div>
+            </li>
+
 
             @can('view_failure_reports')
                 <li class="menu-item"><a href="{{route('reports.index')}}"
@@ -663,13 +691,13 @@
                 <div class="dropdown">
                     <button class="btn btn-link text-decoration-none dropdown-toggle d-flex align-items-center gap-2"
                         type="button" id="userDropdown" data-bs-toggle="dropdown">
-                        @if(Auth::user()->profile_photo_path)
-                            <img src="{{asset('storage/' . Auth::user()->profile_photo_path)}}" alt="Foto"
-                                class="rounded-circle" style="width:32px;height:32px;object-fit:cover">
+                        @if(\Illuminate\Support\Facades\Auth::user()->profile_photo_path)
+                            <img src="{{asset('storage/' . \Illuminate\Support\Facades\Auth::user()->profile_photo_path)}}"
+                                alt="Foto" class="rounded-circle" style="width:32px;height:32px;object-fit:cover">
                         @else
                             <i class="bi bi-person-circle" style="font-size:1.5rem"></i>
                         @endif
-                        <span class="d-none d-md-inline">{{Auth::user()->name}}</span>
+                        <span class="d-none d-md-inline">{{\Illuminate\Support\Facades\Auth::user()->name}}</span>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="{{route('profile.edit')}}" data-i18n="auth.myProfile">Mi
@@ -714,4 +742,3 @@
 </body>
 
 </html>
-

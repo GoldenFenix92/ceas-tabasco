@@ -155,3 +155,27 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/reports/fetch/{table}', [ImportController::class, 'fetchTable'])->name('reports.fetch');
     Route::get('/reports/pdf/{table}', [ImportController::class, 'downloadPdf'])->name('reports.pdf');
 });
+
+// Correspondencia Routes
+Route::middleware(['auth', 'user.enabled'])->prefix('correspondencia')->name('correspondencia.')->group(function () {
+    // Gestión de Datos
+    Route::get('/gestion-datos', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'index'])->name('gestion-datos');
+    Route::post('/gestion-datos', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'store'])->name('gestion-datos.store');
+    Route::put('/gestion-datos/{tipo}/{id}', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'update'])->name('gestion-datos.update');
+    Route::delete('/gestion-datos/{tipo}/{id}', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'destroy'])->name('gestion-datos.destroy');
+
+    // Correspondencia Recepcionada
+    Route::resource('recepcionada', \App\Http\Controllers\Correspondencia\CorrespondenciaRecepcionadaController::class);
+    Route::get('/recepcionada/{id}/pdf/{tipo?}', [\App\Http\Controllers\Correspondencia\CorrespondenciaRecepcionadaController::class, 'generatePdf'])->name('recepcionada.pdf');
+
+    // Oficialía de Partes
+    Route::prefix('oficialia-partes')->name('oficialia-partes.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\OficialiaPartes\OficialiaPartesController::class, 'index'])
+            ->name('index')
+            ->middleware('permission:view_oficialia_partes');
+
+        Route::post('/generar-pdf', [\App\Http\Controllers\OficialiaPartes\OficialiaPartesController::class, 'generatePdf'])
+            ->name('generate-pdf')
+            ->middleware('permission:generate_oficialia_partes_pdf');
+    });
+});
