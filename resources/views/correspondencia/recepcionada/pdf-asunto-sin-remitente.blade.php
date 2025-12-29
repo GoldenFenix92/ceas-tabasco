@@ -206,14 +206,22 @@
 
                     <div class="title">CONTROL DE CORRESPONDENCIA RECEPCIONADA {{ now()->year }}</div>
 
-                    <div class="field-row">
-                        <span class="field-label">FECHA:</span>
-                        <span
-                            class="field-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-                        <span class="field-label" style="margin-left: 10px;">FOLIO:</span>
-                        <span
-                            class="field-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-                    </div>
+                    <table style="width: 99%; border: none; margin: 15px 0;">
+                        <tr>
+                            <td style="border: none; width: 33%; padding: 0; text-align: left;">
+                                <span class="field-label">FECHA:</span>
+                                <span class="field-line" style="width: calc(100% - 50px); display: inline-block;"></span>
+                            </td>
+                            <td style="border: none; width: 33%; padding: 0; text-align: left;">
+                                <span class="field-label">TIPO:</span>
+                                <span class="field-line" style="width: calc(100% - 40px); display: inline-block;"></span>
+                            </td>
+                            <td style="border: none; width: 34%; padding: 0; text-align: left;">
+                                <span class="field-label">FOLIO:</span>
+                                <span class="field-line" style="width: calc(100% - 50px); display: inline-block;"></span>
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="field-row">
                         <span class="field-label">ASUNTO:</span>
