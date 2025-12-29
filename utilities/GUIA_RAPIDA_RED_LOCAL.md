@@ -5,14 +5,14 @@
 Tu proyecto ya está configurado para acceso en red local:
 
 ### Tu Configuración
-- **IP Local**: `20.20.23.50`
+- **IP Local**: `20.20.23.68`
 - **Puerto**: `8000`
 - **Firewall**: ✅ Configurado (puerto 8000 abierto)
 
 ### URL de Acceso
 Desde cualquier dispositivo en tu red, accede a:
 ```
-http://20.20.23.50:8000
+http://20.20.23.68:8000
 ```
 
 ---
@@ -53,7 +53,7 @@ php artisan serve --host=0.0.0.0 --port=8000
 
 3. **Navega a:**
    ```
-   http://20.20.23.50:8000
+   http://20.20.23.68:8000
    ```
 
 4. **¡Listo!** Deberías ver la página de login del sistema
@@ -80,7 +80,7 @@ php artisan serve --host=0.0.0.0 --port=8000
 
 3. **Prueba hacer ping desde el otro dispositivo**
    ```bash
-   ping 20.20.23.50
+   ping 20.20.23.68
    ```
 
 4. **Revisa el firewall**
@@ -99,7 +99,7 @@ php artisan serve --host=0.0.0.0 --port=8000
 
 - El archivo `.env` debe tener:
   ```env
-  APP_URL=http://20.20.23.50:8000
+  APP_URL=http://20.20.23.68:8000
   ```
 - Limpia la caché:
   ```bash
@@ -137,7 +137,7 @@ Get-NetFirewallRule -DisplayName "Laravel Dev Server*"
 ### Desde otro dispositivo:
 
 1. Conéctate a la misma red
-2. Abre http://20.20.23.50:8000 en el navegador
+2. Abre http://20.20.23.68:8000 en el navegador
 3. Deberías ver la página de login
 
 ---

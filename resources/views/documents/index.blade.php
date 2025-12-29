@@ -95,7 +95,7 @@
                                                 <div class="rounded p-2 bg-warning-subtle text-warning me-3">
                                                     <i class="bi bi-folder-fill fs-4"></i>
                                                 </div>
-                                                <h6 class="mb-0 fw-bold text-body">{{ $folder->name }}</h6>
+                                                <h6 class="mb-0 fw-bold">{{ $folder->name }}</h6>
                                             </div>
                                         </a>
                                     </td>
@@ -251,6 +251,7 @@
                                         </div>
                                         <form action="{{ route('documents.move', $document) }}" method="POST">
                                             @csrf
+                                            @method('PUT')
                                             <div class="modal-body">
                                                 <p><span data-i18n="documents.moveTo">Mover</span> "<strong>{{ $document->title }}</strong>" a:</p>
                                                 <div class="mb-3">

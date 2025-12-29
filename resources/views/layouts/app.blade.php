@@ -558,6 +558,13 @@
                             class="sidebar-text" data-i18n="nav.users">Usuarios</span></a></li>
             @endcan
 
+            {{-- Storage Management (Admin Only) --}}
+            @if(Auth::user()->email === 'admin@submsap.com')
+                <li class="menu-item"><a href="{{route('admin.storage.index')}}"
+                        class="{{request()->routeIs('admin.storage.*') ? 'active' : ''}}"><i class="bi bi-hdd"></i><span
+                            class="sidebar-text">Almacenamiento</span></a></li>
+            @endif
+
             {{-- Documents Module --}}
             @can('view_documents')
                 <li class="menu-item"><a href="{{route('documents.index')}}"

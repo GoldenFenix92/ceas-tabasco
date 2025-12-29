@@ -15,8 +15,13 @@ class DocumentController extends Controller
      */
     public function index()
     {
+        $user = Auth::user();
+
         // Get root folders (no parent)
-        $folders = Auth::user()->folders()->whereNull('parent_id')->latest()->get();
+        $folders = $user->folders()->whereNull('parent_id')->latest()->get();
+
+        // Get ALL folders for move modal (including nested ones)
+        $allFolders = Auth::user()->folders()->latest()->get();
 
         // Get root documents (no folder)
         $myDocuments = Auth::user()->documents()->whereNull('folder_id')->latest()->get();
@@ -33,11 +38,11 @@ class DocumentController extends Controller
             ->get();
 
         // Calculate storage usage
-        $totalStorage = 50 * 1024 * 1024; // 50GB in KB
-        $usedStorage = Auth::user()->documents()->sum('size'); // KB
-        $storagePercentage = ($usedStorage / $totalStorage) * 100;
+        $totalStorage = $user->getStorageLimitInKB();
+        $usedStorage = $user->documents()->sum('size'); // KB
+        $storagePercentage = $user->getStoragePercentage();
 
-        return view('documents.index', compact('folders', 'myDocuments', 'sharedDocuments', 'sharedFolders', 'users', 'usedStorage', 'totalStorage', 'storagePercentage'));
+        return view('documents.index', compact('folders', 'allFolders', 'myDocuments', 'sharedDocuments', 'sharedFolders', 'users', 'usedStorage', 'totalStorage', 'storagePercentage'));
     }
 
     /**
@@ -62,14 +67,12 @@ class DocumentController extends Controller
         ]);
 
         $user = Auth::user();
-        $maxStorage = 50 * 1024 * 1024; // 50GB in KB
-        $currentUsage = $user->documents()->sum('size'); // Size is stored in KB
+        $fileSize = $request->file('file')->getSize() / 1024; // KB
 
-        $file = $request->file('file');
-        $fileSize = $file->getSize() / 1024; // KB
-
-        if (($currentUsage + $fileSize) > $maxStorage) {
-            return back()->with('error', 'No tienes suficiente espacio de almacenamiento. El límite es de 50GB.');
+        if (!$user->hasStorageAvailable($fileSize)) {
+            $limitMB = $user->storage_limit_mb ?? 51200;
+            $limitGB = number_format($limitMB / 1024, 2);
+            return back()->with('error', "No tienes suficiente espacio de almacenamiento. Tu límite es de {$limitGB} GB.");
         }
 
         // Verify folder ownership if provided
@@ -80,6 +83,7 @@ class DocumentController extends Controller
             }
         }
 
+        $file = $request->file('file');
         $path = $file->store('documents');
 
         $user->documents()->create([

@@ -24,6 +24,7 @@ class User extends Authenticatable
         'enabled',
         'profile_photo_path',
         'trash_retention_days',
+        'storage_limit_mb',
         'role_id',
         'role_level',
         'categoria',
@@ -191,5 +192,41 @@ class User extends Authenticatable
         }
 
         return true;
+    }
+
+    /**
+     * Get storage limit in KB.
+     */
+    public function getStorageLimitInKB()
+    {
+        return ($this->storage_limit_mb ?? 51200) * 1024;
+    }
+
+    /**
+     * Get storage used in MB.
+     */
+    public function getStorageUsedInMB()
+    {
+        return $this->documents()->sum('size') / 1024; // KB to MB
+    }
+
+    /**
+     * Get storage usage percentage.
+     */
+    public function getStoragePercentage()
+    {
+        $limit = $this->getStorageLimitInKB();
+        $used = $this->documents()->sum('size');
+        return $limit > 0 ? ($used / $limit) * 100 : 0;
+    }
+
+    /**
+     * Check if user has storage available.
+     */
+    public function hasStorageAvailable($sizeInKB)
+    {
+        $limit = $this->getStorageLimitInKB();
+        $used = $this->documents()->sum('size');
+        return ($used + $sizeInKB) <= $limit;
     }
 }

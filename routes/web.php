@@ -54,6 +54,10 @@ Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->gr
     Route::post('/database/backup', [DatabaseManagementController::class, 'backup'])->name('database.backup')->middleware('permission:manage_database');
     Route::post('/database/restore', [DatabaseManagementController::class, 'restore'])->name('database.restore')->middleware('permission:manage_database');
     Route::delete('/database/reset', [DatabaseManagementController::class, 'reset'])->name('database.reset')->middleware('permission:manage_database');
+
+    // Storage Management
+    Route::get('/storage', [\App\Http\Controllers\UserStorageController::class, 'index'])->name('storage.index');
+    Route::put('/storage/{user}', [\App\Http\Controllers\UserStorageController::class, 'update'])->name('storage.update');
 });
 
 // User Routes (Protected)
