@@ -38,7 +38,7 @@
     <div class="card mb-4">
         <div class="card-body">
             <div class="d-flex justify-content-between mb-1">
-                <span class="fw-bold"><span data-i18n="documents.storage">Almacenamiento</span> ({{ number_format($usedStorage / 1024, 2) }} MB / 50 GB)</span>
+                <span class="fw-bold"><span data-i18n="documents.storage">Almacenamiento</span> ({{ number_format($usedStorage / 1024, 2) }} MB / {{ number_format($totalStorage / 1024 / 1024, 2) }} GB)</span>
                 <span class="text-muted">{{ number_format($storagePercentage, 2) }}%</span>
             </div>
             <div class="progress" style="height: 10px;">

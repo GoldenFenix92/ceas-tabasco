@@ -163,6 +163,37 @@ class AdminController extends Controller
     }
 
     /**
+     * Reset user password to default.
+     */
+    public function resetPassword(User $user)
+    {
+        // Only super admin can reset passwords
+        if (Auth::user()->email !== 'admin@submsap.com') {
+            abort(403, 'Solo el Super Administrador puede resetear contraseñas.');
+        }
+
+        // Cannot reset admin password
+        if ($user->email === 'admin@submsap.com') {
+            return back()->with('error', 'No puedes resetear la contraseña del administrador.');
+        }
+
+        // Reset to default password
+        $user->update([
+            'password' => \Illuminate\Support\Facades\Hash::make('CEAS.DOMCCA'),
+        ]);
+
+        // Audit Log
+        AuditLog::create([
+            'user_id' => $user->id,
+            'actor_id' => Auth::id(),
+            'action' => 'RESET_PASSWORD',
+            'details' => json_encode(['email' => $user->email]),
+        ]);
+
+        return back()->with('success', "Contraseña de {$user->name} reseteada a CEAS.DOMCCA");
+    }
+
+    /**
      * Get audit logs for a specific user.
      */
     public function getUserAuditLogs(User $user)

@@ -55,7 +55,7 @@
                                 </td>
                                 <td>{{ $user->created_at->format('d/m/Y H:i') }}</td>
                                 <td>
-                                                                        @if($user->email !== 'admin@submsap.com')
+                                    @if($user->email !== 'admin@submsap.com')
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-sm btn-primary"
                                                 onclick="openPermissionsModal({{ $user->id }})" title="Permisos">
@@ -66,7 +66,7 @@
                                                 onclick="openEditUserModal({{ json_encode($user) }})" title="Editar Usuario">
                                                 <i class="bi bi-pencil"></i>
                                             </button>
-                                            
+
                                             <button type="button" class="btn btn-sm btn-info text-white"
                                                 onclick="openAuditLogs({{ $user->id }})" title="Historial">
                                                 <i class="bi bi-clock-history"></i>
@@ -76,7 +76,8 @@
                                                 @csrf
                                                 @if($user->enabled)
                                                     <button type="submit" class="btn btn-sm btn-warning"
-                                                        onclick="return confirm('¿Estás seguro de deshabilitar este usuario?')" title="Deshabilitar">
+                                                        onclick="return confirm('¿Estás seguro de deshabilitar este usuario?')"
+                                                        title="Deshabilitar">
                                                         <i class="bi bi-pause-circle"></i>
                                                     </button>
                                                 @else
@@ -86,17 +87,26 @@
                                                 @endif
                                             </form>
 
+                                            @if(Auth::user()->email === 'admin@submsap.com')
+                                                <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal"
+                                                    data-bs-target="#resetPasswordModal{{ $user->id }}" title="Resetear Contraseña">
+                                                    <i class="bi bi-key"></i>
+                                                </button>
+                                            @endif
+
                                             @if(auth()->user()->role_level >= 5)
                                                 <form method="POST" action="{{ route('admin.users.destroy', $user) }}" class="d-inline">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-danger"
-                                                        onclick="return confirm('¿Estás seguro de eliminar este usuario permanentemente? Esta acción no se puede deshacer.')" title="Eliminar">
+                                                        onclick="return confirm('¿Estás seguro de eliminar este usuario permanentemente? Esta acción no se puede deshacer.')"
+                                                        title="Eliminar">
                                                         <i class="bi bi-trash"></i>
                                                     </button>
                                                 </form>
                                             @else
-                                                <button type="button" class="btn btn-sm btn-secondary" disabled title="Solo Super Admin puede eliminar">
+                                                <button type="button" class="btn btn-sm btn-secondary" disabled
+                                                    title="Solo Super Admin puede eliminar">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             @endif
@@ -106,6 +116,39 @@
                                     @endif
                                 </td>
                             </tr>
+
+                            {{-- Reset Password Modal --}}
+                            @if(Auth::user()->email === 'admin@submsap.com' && $user->email !== 'admin@submsap.com')
+                                <div class="modal fade" id="resetPasswordModal{{ $user->id }}" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Resetear Contraseña</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>¿Estás seguro de resetear la contraseña de <strong>{{ $user->name }}</strong>?
+                                                </p>
+                                                <div class="alert alert-warning">
+                                                    <i class="bi bi-exclamation-triangle"></i>
+                                                    La contraseña se cambiará a: <strong>CEAS.DOMCCA</strong>
+                                                </div>
+                                                <p class="text-muted">El usuario podrá iniciar sesión con esta contraseña y
+                                                    cambiarla desde su perfil.</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-bs-dismiss="modal">Cancelar</button>
+                                                <form action="{{ route('admin.users.reset-password', $user) }}" method="POST"
+                                                    class="d-inline">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-warning">Resetear Contraseña</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
                         @empty
                             <tr>
                                 <td colspan="7" class="text-center" data-i18n="table.noData">No hay usuarios registrados</td>
@@ -448,17 +491,17 @@
         function openAuditLogs(userId) {
             const modal = new bootstrap.Modal(document.getElementById('auditLogsModal'));
             modal.show();
-            
+
             document.getElementById('auditLogsLoading').style.display = 'block';
             document.getElementById('auditLogsContent').style.display = 'none';
             document.getElementById('auditLogsTableBody').innerHTML = '';
-            
+
             fetch(`/admin/users/${userId}/audit-logs`)
                 .then(response => response.json())
                 .then(data => {
                     const tbody = document.getElementById('auditLogsTableBody');
                     tbody.innerHTML = '';
-                    
+
                     if (data.length === 0) {
                         tbody.innerHTML = '<tr><td colspan="4" class="text-center">No hay actividad registrada</td></tr>';
                     } else {
@@ -478,20 +521,20 @@
                                 } else if (log.action === 'DELETE_USER') {
                                     detailsStr = `Usuario eliminado: ${detailsObj.email}`;
                                 } else {
-                                     detailsStr = JSON.stringify(detailsObj);
+                                    detailsStr = JSON.stringify(detailsObj);
                                 }
-                            } catch (e) {}
+                            } catch (e) { }
 
                             row.innerHTML = `
-                                <td>${log.created_at}</td>
-                                <td>${log.action}</td>
-                                <td>${log.actor}</td>
-                                <td><small>${detailsStr}</small></td>
-                            `;
+                                        <td>${log.created_at}</td>
+                                        <td>${log.action}</td>
+                                        <td>${log.actor}</td>
+                                        <td><small>${detailsStr}</small></td>
+                                    `;
                             tbody.appendChild(row);
                         });
                     }
-                    
+
                     document.getElementById('auditLogsLoading').style.display = 'none';
                     document.getElementById('auditLogsContent').style.display = 'block';
                 })
@@ -560,11 +603,14 @@
                         </div>
                         <div class="mb-3">
                             <label for="edit_categoria" class="form-label" data-i18n="auth.category">Categoría</label>
-                            <input type="text" class="form-control" id="edit_categoria" name="categoria" style="text-transform: uppercase;">
+                            <input type="text" class="form-control" id="edit_categoria" name="categoria"
+                                style="text-transform: uppercase;">
                         </div>
                         <div class="mb-3">
-                            <label for="edit_funciones" class="form-label" data-i18n="auth.jobFunctions">Funciones Laborales</label>
-                            <textarea class="form-control" id="edit_funciones" name="funciones" rows="3" style="text-transform: uppercase;"></textarea>
+                            <label for="edit_funciones" class="form-label" data-i18n="auth.jobFunctions">Funciones
+                                Laborales</label>
+                            <textarea class="form-control" id="edit_funciones" name="funciones" rows="3"
+                                style="text-transform: uppercase;"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -580,13 +626,13 @@
         function openEditUserModal(user) {
             const modal = new bootstrap.Modal(document.getElementById('editUserModal'));
             const form = document.getElementById('editUserForm');
-            
+
             form.action = `/admin/users/${user.id}/update`;
             document.getElementById('edit_name').value = user.name;
             document.getElementById('edit_email').value = user.email;
             document.getElementById('edit_categoria').value = user.categoria || '';
             document.getElementById('edit_funciones').value = user.funciones || '';
-            
+
             modal.show();
         }
     </script>

@@ -47,6 +47,7 @@ Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->gr
     Route::post('/users/{user}/level', [PermissionController::class, 'updateUserLevel'])->name('users.level.update')->middleware('permission:manage_permissions');
     Route::get('/users/{user}/audit-logs', [AdminController::class, 'getUserAuditLogs'])->name('users.audit-logs')->middleware('permission:manage_users');
     Route::delete('/users/{user}', [AdminController::class, 'destroy'])->name('users.destroy')->middleware('permission:manage_users');
+    Route::post('/users/{user}/reset-password', [AdminController::class, 'resetPassword'])->name('users.reset-password');
 
 
     // Database Management
