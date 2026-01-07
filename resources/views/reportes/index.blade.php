@@ -144,7 +144,17 @@
                                              role="tabpanel">
                                             
                                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                                <h6 class="text-muted">Hoja: <strong>{{ $hoja }}</strong> ({{ $datosPorHoja[$hoja]->count() }} registros)</h6>
+                                                <div class="d-flex align-items-center">
+                                                    <h6 class="text-muted mb-0 me-3">Hoja: <strong>{{ $hoja }}</strong> ({{ $datosPorHoja[$hoja]->count() }} registros)</h6>
+                                                    <div class="btn-group">
+                                                        <button class="btn btn-sm btn-outline-secondary" onclick="openRenameSheetModal('{{ $hoja }}')">
+                                                            <i class="bi bi-pencil-square"></i> Renombrar
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger" onclick="confirmDeleteSheet('{{ $hoja }}')">
+                                                            <i class="bi bi-trash"></i> Eliminar Hoja
+                                                        </button>
+                                                    </div>
+                                                </div>
                                                 <button class="btn btn-sm btn-outline-success" 
                                                         onclick="openPdfModal('{{ route('reportes.pdf_hoja', ['hoja' => $hoja]) }}')">
                                                     <i class="bi bi-file-pdf"></i> PDF de esta hoja
@@ -191,18 +201,27 @@
                                                                         <th class="text-uppercase">{{ str_replace('_', ' ', $header) }}</th>
                                                                     @endforeach
                                                                 @endif
+                                                                <th>Acciones</th>
                                                             </tr>
                                                         @endif
                                                     </thead>
                                                     <tbody>
                                                         @foreach($datosPorHoja[$hoja] as $dato)
-                                                        <tr>
+                                                        <tr id="row-{{ $dato->id }}">
                                                             <td>{{ $loop->iteration }}</td>
                                                             @if($dato->datos)
-                                                                @foreach($dato->datos as $valor)
-                                                                    <td>{{ $valor ?? '---' }}</td>
+                                                                @foreach($dato->datos as $colIdx => $valor)
+                                                                    <td data-col="{{ $colIdx }}">{{ $valor ?? '---' }}</td>
                                                                 @endforeach
                                                             @endif
+                                                            <td class="text-nowrap">
+                                                                <button class="btn btn-sm btn-outline-primary me-1" onclick="editRow({{ $dato->id }})">
+                                                                    <i class="bi bi-pencil"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-danger" onclick="deleteRow({{ $dato->id }})">
+                                                                    <i class="bi bi-trash"></i>
+                                                                </button>
+                                                            </td>
                                                         </tr>
                                                         @endforeach
                                                     </tbody>
@@ -237,6 +256,32 @@
                     <i class="bi bi-download"></i> Descargar PDF
                 </a>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Renombrar Hoja -->
+<div class="modal fade" id="renameSheetModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="{{ route('reportes.renombrar_hoja') }}" method="POST">
+                @csrf
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i>Renombrar Hoja</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="viejo_nombre" id="oldSheetName">
+                    <div class="mb-3">
+                        <label for="nuevo_nombre" class="form-label">Nuevo nombre para <strong id="oldSheetDisplayName"></strong></label>
+                        <input type="text" class="form-control" name="nuevo_nombre" id="newSheetNameInput" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -335,6 +380,91 @@
             console.error('Error showing modal:', e);
             alert('Error al abrir modal: ' + e.message);
         }
+    }
+
+    function openRenameSheetModal(sheetName) {
+        document.getElementById('oldSheetName').value = sheetName;
+        document.getElementById('oldSheetDisplayName').textContent = sheetName;
+        document.getElementById('newSheetNameInput').value = sheetName;
+        const modal = new bootstrap.Modal(document.getElementById('renameSheetModal'));
+        modal.show();
+    }
+
+    function confirmDeleteSheet(sheetName) {
+        if (confirm(`¿Estás seguro de eliminar la hoja "${sheetName}" y todos sus datos?`)) {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `{{ url('/reportes/eliminar-hoja') }}/${sheetName}`;
+            form.innerHTML = `@csrf @method('DELETE')`;
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+
+    function editRow(id) {
+        const row = document.getElementById(`row-${id}`);
+        const cells = row.querySelectorAll('td[data-col]');
+        
+        if (row.classList.contains('editing')) {
+            // Save logic
+            const formData = new FormData();
+            formData.append('_method', 'PUT');
+            formData.append('_token', '{{ csrf_token() }}');
+            
+            cells.forEach(cell => {
+                const input = cell.querySelector('input');
+                formData.append('col_' + cell.dataset.col, input.value);
+            });
+
+            fetch(`{{ url('/reportes/row/update') }}/${id}`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(res => {
+                if (res.success) {
+                    cells.forEach(cell => {
+                        const input = cell.querySelector('input');
+                        cell.textContent = input.value;
+                    });
+                    row.classList.remove('editing');
+                    const btn = row.querySelector('.btn-outline-primary');
+                    btn.innerHTML = '<i class="bi bi-pencil"></i>';
+                    btn.classList.replace('btn-success', 'btn-outline-primary');
+                } else {
+                    alert('Error: ' + res.message);
+                }
+            });
+        } else {
+            // Toggle edit mode
+            cells.forEach(cell => {
+                const value = cell.textContent.trim() === '---' ? '' : cell.textContent.trim();
+                cell.innerHTML = `<input type="text" class="form-control form-control-sm" value="${value}">`;
+            });
+            row.classList.add('editing');
+            const btn = row.querySelector('.btn-outline-primary');
+            btn.innerHTML = '<i class="bi bi-check-lg"></i>';
+            btn.classList.replace('btn-outline-primary', 'btn-success');
+        }
+    }
+
+    function deleteRow(id) {
+        if (!confirm('¿Estás seguro de eliminar esta fila?')) return;
+
+        fetch(`{{ url('/reportes/row/delete') }}/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            }
+        })
+        .then(response => response.json())
+        .then(res => {
+            if (res.success) {
+                document.getElementById(`row-${id}`).remove();
+            } else {
+                alert('Error: ' + res.message);
+            }
+        });
     }
 </script>
 @endsection

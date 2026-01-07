@@ -128,6 +128,10 @@ Route::middleware(['auth', 'user.enabled'])->prefix('reportes')->name('reportes.
     Route::get('/pdf', [ReporteController::class, 'generarPdf'])->name('pdf')->middleware('permission:generate_reports');
     Route::get('/pdf/{hoja}', [ReporteController::class, 'generarPdfHoja'])->name('pdf_hoja')->middleware('permission:generate_reports');
     Route::delete('/limpiar', [ReporteController::class, 'eliminarDatos'])->name('limpiar')->middleware('permission:manage_database');
+    Route::post('/renombrar-hoja', [ReporteController::class, 'renombrarHoja'])->name('renombrar_hoja')->middleware('permission:manage_database');
+    Route::delete('/eliminar-hoja/{hoja}', [ReporteController::class, 'eliminarHoja'])->name('eliminar_hoja')->middleware('permission:manage_database');
+    Route::put('/row/update/{id}', [ReporteController::class, 'actualizarFila'])->name('row.update')->middleware('permission:manage_database');
+    Route::delete('/row/delete/{id}', [ReporteController::class, 'eliminarFila'])->name('row.delete')->middleware('permission:manage_database');
 });
 
 // Oficios Routes (Protected)
@@ -159,6 +163,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/reports', [ImportController::class, 'dashboard'])->name('reports.index');
     Route::get('/reports/fetch/{table}', [ImportController::class, 'fetchTable'])->name('reports.fetch');
     Route::get('/reports/pdf/{table}', [ImportController::class, 'downloadPdf'])->name('reports.pdf');
+    Route::post('/reports/rename', [ImportController::class, 'renameTable'])->name('reports.rename');
+    Route::put('/reports/row/update/{table}', [ImportController::class, 'updateRow'])->name('reports.row.update');
+    Route::delete('/reports/row/delete/{table}', [ImportController::class, 'deleteRow'])->name('reports.row.delete');
 });
 
 // Correspondencia Routes

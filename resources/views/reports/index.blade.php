@@ -36,7 +36,13 @@
                                 <div class="mb-3">
                                     <i class="bi bi-table text-primary" style="font-size: 3rem;"></i>
                                 </div>
-                                <h5 class="card-title fw-bold text-truncate" title="{{ $table }}">{{ $table }}</h5>
+                                <div class="d-flex justify-content-center align-items-center mb-2">
+                                    <h5 class="card-title fw-bold text-truncate mb-0 me-2" title="{{ $table }}">{{ $table }}</h5>
+                                    <button class="btn btn-sm btn-link p-0 text-secondary"
+                                        onclick="openRenameModal('{{ $table }}')">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </button>
+                                </div>
                                 <p class="card-text text-muted small" data-i18n="reports.tableGenerated">Tabla generada</p>
 
                                 <div class="d-grid gap-2">
@@ -83,7 +89,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="actions.close">Cerrar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                        data-i18n="actions.close">Cerrar</button>
                 </div>
             </div>
         </div>
@@ -105,9 +112,38 @@
         </div>
     </div>
 
+    <!-- Modal para Renombrar Tabla -->
+    <div class="modal fade" id="renameModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="{{ route('reports.rename') }}" method="POST">
+                    @csrf
+                    <div class="modal-header bg-warning text-dark">
+                        <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i>Renombrar Tabla</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" name="old_name" id="oldTableName">
+                        <div class="mb-3">
+                            <label for="new_name" class="form-label">Nuevo nombre para <strong
+                                    id="oldNameDisplay"></strong></label>
+                            <input type="text" class="form-control" name="new_name" id="newNameInput" required>
+                            <small class="text-muted">El nombre se convertirá automáticamente a formato snake_case.</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-warning">Renombrar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script>
         function openTableModal(tableName) {
-            const modal = new bootstrap.Modal(document.getElementById('tableModal'));
+            const modalElement = document.getElementById('tableModal');
+            const modal = new bootstrap.Modal(modalElement);
             const modalTitle = document.getElementById('modalTitle');
             const modalBody = document.getElementById('modalBody');
 
@@ -137,6 +173,83 @@
             pdfFrame.src = url;
 
             modal.show();
+        }
+
+        function openRenameModal(tableName) {
+            const modal = new bootstrap.Modal(document.getElementById('renameModal'));
+            document.getElementById('oldTableName').value = tableName;
+            document.getElementById('oldNameDisplay').textContent = tableName;
+            document.getElementById('newNameInput').value = tableName;
+            modal.show();
+        }
+
+        function editRow(tableName, id) {
+            const row = document.getElementById(`row-${id}`);
+            const cells = row.querySelectorAll('td[data-column]');
+
+            if (row.classList.contains('editing')) {
+                // Save logic
+                const data = { id: id };
+                cells.forEach(cell => {
+                    const input = cell.querySelector('input');
+                    data[cell.dataset.column] = input.value;
+                });
+
+                fetch(`{{ url('/reports/row/update') }}/${tableName}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify(data)
+                })
+                    .then(response => response.json())
+                    .then(res => {
+                        if (res.success) {
+                            cells.forEach(cell => {
+                                const input = cell.querySelector('input');
+                                cell.textContent = input.value;
+                            });
+                            row.classList.remove('editing');
+                            const btn = row.querySelector('.btn-outline-primary');
+                            btn.innerHTML = '<i class="bi bi-pencil"></i>';
+                            btn.classList.replace('btn-success', 'btn-outline-primary');
+                        } else {
+                            alert('Error: ' + res.message);
+                        }
+                    });
+            } else {
+                // Toggle edit mode
+                cells.forEach(cell => {
+                    const value = cell.textContent.trim() === '---' ? '' : cell.textContent.trim();
+                    cell.innerHTML = `<input type="text" class="form-control form-control-sm" value="${value}">`;
+                });
+                row.classList.add('editing');
+                const btn = row.querySelector('.btn-outline-primary');
+                btn.innerHTML = '<i class="bi bi-check-lg"></i>';
+                btn.classList.replace('btn-outline-primary', 'btn-success');
+            }
+        }
+
+        function deleteRow(tableName, id) {
+            if (!confirm('¿Estás seguro de eliminar esta fila?')) return;
+
+            fetch(`{{ url('/reports/row/delete') }}/${tableName}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({ id: id })
+            })
+                .then(response => response.json())
+                .then(res => {
+                    if (res.success) {
+                        document.getElementById(`row-${id}`).remove();
+                    } else {
+                        alert('Error: ' + res.message);
+                    }
+                });
         }
     </script>
 

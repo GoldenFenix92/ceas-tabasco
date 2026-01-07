@@ -129,4 +129,78 @@ class ReporteController extends Controller
             return back()->with('error', 'Error al eliminar los datos: ' . $e->getMessage());
         }
     }
+
+    /**
+     * Rename a specific sheet
+     */
+    public function renombrarHoja(Request $request)
+    {
+        $request->validate([
+            'viejo_nombre' => 'required|string',
+            'nuevo_nombre' => 'required|string|max:255'
+        ]);
+
+        try {
+            Dato::where('nombre_hoja', $request->viejo_nombre)
+                ->update(['nombre_hoja' => $request->nuevo_nombre]);
+
+            return back()->with('success', "Hoja renombrada a '{$request->nuevo_nombre}' correctamente.");
+        } catch (\Exception $e) {
+            return back()->with('error', 'Error al renombrar la hoja: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Delete a specific sheet and its data
+     */
+    public function eliminarHoja($nombreHoja)
+    {
+        try {
+            Dato::where('nombre_hoja', $nombreHoja)->delete();
+            return back()->with('success', "Hoja '{$nombreHoja}' eliminada correctamente.");
+        } catch (\Exception $e) {
+            return back()->with('error', 'Error al eliminar la hoja: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Update a specific row's data
+     */
+    public function actualizarFila(Request $request, $id)
+    {
+        try {
+            $dato = Dato::findOrFail($id);
+            $nuevosDatos = $request->except(['_token', '_method']);
+
+            // Reconstruir el array 'datos' manteniendo el orden
+            $currentData = $dato->datos;
+            foreach ($nuevosDatos as $key => $value) {
+                if (strpos($key, 'col_') === 0) {
+                    $index = (int) str_replace('col_', '', $key);
+                    if (isset($currentData[$index])) {
+                        $currentData[$index] = $value;
+                    }
+                }
+            }
+
+            $dato->update(['datos' => $currentData]);
+
+            return response()->json(['success' => true, 'message' => 'Fila actualizada correctamente.']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Delete a specific row
+     */
+    public function eliminarFila($id)
+    {
+        try {
+            Dato::findOrFail($id)->delete();
+            return response()->json(['success' => true, 'message' => 'Fila eliminada correctamente.']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Error: ' . $e->getMessage()], 500);
+        }
+    }
 }

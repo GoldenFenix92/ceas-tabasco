@@ -335,25 +335,97 @@ class ImportController extends Controller
 
         $tableData = DB::table($tableName)->orderBy('id', 'asc')->get(); // Get all data for modal
 
-        // Render simple HTML table
+        // Render HTML table with edit/delete actions
         $html = '<div class="table-responsive">';
-        $html .= '<table class="table table-bordered table-striped table-hover">';
+        $html .= '<table class="table table-sm table-bordered table-striped table-hover align-middle">';
         $html .= '<thead class="table-dark"><tr>';
+        $html .= '<th>#</th>';
         foreach ($columns as $col) {
             $html .= '<th>' . str_replace('_', ' ', strtoupper($col)) . '</th>';
         }
+        $html .= '<th>ACCIONES</th>';
         $html .= '</tr></thead><tbody>';
 
         foreach ($tableData as $row) {
-            $html .= '<tr>';
+            $html .= '<tr id="row-' . $row->id . '">';
+            $html .= '<td class="text-muted small">' . $row->id . '</td>';
             foreach ($columns as $col) {
-                $html .= '<td>' . $row->$col . '</td>';
+                $html .= '<td data-column="' . $col . '">' . ($row->$col ?? '---') . '</td>';
             }
+            $html .= '<td class="text-nowrap">';
+            $html .= '<button class="btn btn-sm btn-outline-primary me-1" onclick="editRow(\'' . $tableName . '\', ' . $row->id . ')">';
+            $html .= '<i class="bi bi-pencil"></i></button>';
+            $html .= '<button class="btn btn-sm btn-outline-danger" onclick="deleteRow(\'' . $tableName . '\', ' . $row->id . ')">';
+            $html .= '<i class="bi bi-trash"></i></button>';
+            $html .= '</td>';
             $html .= '</tr>';
         }
         $html .= '</tbody></table></div>';
 
         return $html;
+    }
+
+    public function updateRow(Request $request, $tableName)
+    {
+        $id = $request->id;
+        $data = $request->except(['_token', '_method', 'id']);
+
+        if (!Schema::hasTable($tableName)) {
+            return response()->json(['success' => false, 'message' => "La tabla '$tableName' no existe."], 404);
+        }
+
+        DB::table($tableName)->where('id', $id)->update($data);
+
+        return response()->json(['success' => true, 'message' => 'Fila actualizada correctamente.']);
+    }
+
+    public function deleteRow(Request $request, $tableName)
+    {
+        $id = $request->id;
+
+        if (!Schema::hasTable($tableName)) {
+            return response()->json(['success' => false, 'message' => "La tabla '$tableName' no existe."], 404);
+        }
+
+        DB::table($tableName)->where('id', $id)->delete();
+
+        return response()->json(['success' => true, 'message' => 'Fila eliminada correctamente.']);
+    }
+
+    public function renameTable(Request $request)
+    {
+        $request->validate([
+            'old_name' => 'required|string',
+            'new_name' => 'required|string|max:64'
+        ]);
+
+        $oldName = $request->old_name;
+        $newName = Str::snake($request->new_name);
+
+        if ($newName === $oldName) {
+            return redirect()->back()->with('error', 'El nuevo nombre es igual al anterior.');
+        }
+
+        // Renombrar físicamente la tabla si existe
+        if (Schema::hasTable($oldName)) {
+            if (Schema::hasTable($newName)) {
+                return redirect()->back()->with('error', "La tabla '$newName' ya existe.");
+            }
+            Schema::rename($oldName, $newName);
+        }
+
+        // Actualizar historial
+        $historyFile = 'imported_tables.json';
+        if (Storage::disk('local')->exists($historyFile)) {
+            $history = json_decode(Storage::disk('local')->get($historyFile), true);
+            $key = array_search($oldName, $history);
+            if ($key !== false) {
+                $history[$key] = $newName;
+                Storage::disk('local')->put($historyFile, json_encode($history));
+            }
+        }
+
+        return redirect()->route('reports.index')->with('success', "Tabla renombrada a '$newName' correctamente.");
     }
 
     public function destroy(Request $request)
@@ -366,23 +438,22 @@ class ImportController extends Controller
         $protectedTables = ['users', 'migrations', 'password_resets', 'failed_jobs', 'personal_access_tokens', 'sessions'];
 
         if (in_array($tableName, $protectedTables)) {
-            return redirect()->route('import.index')->with('error', "No puedes eliminar la tabla del sistema '$tableName'.");
+            return redirect()->route('reports.index')->with('error', "No puedes eliminar la tabla del sistema '$tableName'.");
         }
 
+        // Eliminar físicamente si existe
         if (Schema::hasTable($tableName)) {
             Schema::drop($tableName);
-
-            // Eliminar del historial
-            $historyFile = 'imported_tables.json';
-            if (Storage::exists($historyFile)) {
-                $history = json_decode(Storage::get($historyFile), true);
-                $history = array_values(array_diff($history, [$tableName]));
-                Storage::put($historyFile, json_encode($history));
-            }
-
-            return redirect()->back()->with('success', "La tabla '$tableName' ha sido eliminada correctamente.");
         }
 
-        return redirect()->back()->with('error', "La tabla '$tableName' no existe.");
+        // SIEMPRE eliminar del historial, incluso si la tabla no existe en DB
+        $historyFile = 'imported_tables.json';
+        if (Storage::disk('local')->exists($historyFile)) {
+            $history = json_decode(Storage::disk('local')->get($historyFile), true);
+            $history = array_values(array_diff($history, [$tableName]));
+            Storage::disk('local')->put($historyFile, json_encode($history));
+        }
+
+        return redirect()->back()->with('success', "El reporte '$tableName' ha sido eliminado correctamente.");
     }
 }
