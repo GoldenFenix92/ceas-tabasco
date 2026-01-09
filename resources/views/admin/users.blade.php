@@ -158,7 +158,7 @@
                 </table>
             </div>
 
-            <div class="mt-3">
+            <div class="mt-3 d-flex justify-content-center">
                 {{ $users->links() }}
             </div>
         </div>
@@ -526,11 +526,11 @@
                             } catch (e) { }
 
                             row.innerHTML = `
-                                        <td>${log.created_at}</td>
-                                        <td>${log.action}</td>
-                                        <td>${log.actor}</td>
-                                        <td><small>${detailsStr}</small></td>
-                                    `;
+                                            <td>${log.created_at}</td>
+                                            <td>${log.action}</td>
+                                            <td>${log.actor}</td>
+                                            <td><small>${detailsStr}</small></td>
+                                        `;
                             tbody.appendChild(row);
                         });
                     }

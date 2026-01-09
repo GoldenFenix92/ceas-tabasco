@@ -5,7 +5,8 @@
 @section('content')
     <div class="container-fluid">
         <div class="card shadow-sm">
-            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+            <div class="card-header d-flex justify-content-between align-items-center py-3"
+                style="background-color: var(--bg-sidebar);">
                 <h5 class="mb-0 text-primary"><i class="bi bi-file-earmark-spreadsheet me-2"></i>Generador de Tabla de
                     Reporte</h5>
                 <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary btn-sm">
@@ -156,7 +157,8 @@
 
                 @if($selectedTable && $tableData)
                     <div class="card border-primary mb-3 print-border-none">
-                        <div class="card-header bg-light d-flex justify-content-between align-items-center d-print-none">
+                        <div class="card-header d-flex justify-content-between align-items-center d-print-none"
+                            style="background-color: var(--bg-secondary);">
                             <div>
                                 <strong>Tabla: {{ $selectedTable }}</strong>
                                 <span class="badge bg-primary ms-2">{{ $tableData->total() }} registros</span>
@@ -195,8 +197,10 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="card-footer d-print-none">
-                            {{ $tableData->appends(['table' => $selectedTable])->links() }}
+                        <div class="card-footer d-print-none border-top-0 py-3" style="background-color: var(--bg-sidebar);">
+                            <div class="d-flex justify-content-center">
+                                {{ $tableData->appends(['table' => $selectedTable])->links() }}
+                            </div>
                         </div>
                     </div>
                 @elseif($search && empty($suggestions))
@@ -343,7 +347,7 @@
             // Parse Data
             const rows = dataInput.split('\n');
 
-            let html = '<table class="table table-bordered table-sm table-hover bg-white" style="font-size: 0.85rem;">';
+            let html = '<table class="table table-bordered table-sm table-hover" style="font-size: 0.85rem; background-color: var(--bg-primary);">';
 
             // Render Headers
             html += '<thead><tr>';
