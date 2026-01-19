@@ -87,6 +87,8 @@
         .field-line {
             border-bottom: 1px solid #000;
             display: inline-block;
+            font-size: 10pt;
+            /* Tamaño de letra modificado */
         }
 
         .asunto-contenido {
@@ -100,7 +102,7 @@
             width: 99%;
             border-collapse: collapse;
             margin: 8px 0 5px 0;
-            font-size: 6pt;
+            font-size: 7pt;
         }
 
         table.turnados th {

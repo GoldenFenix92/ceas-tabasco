@@ -96,11 +96,12 @@
             margin: 10px 0 35px 0;
         }
 
+        /* TABLA */
         table.turnados {
             width: 99%;
             border-collapse: collapse;
             margin: 8px 0 5px 0;
-            font-size: 6pt;
+            font-size: 7pt;
         }
 
         table.turnados th {
@@ -116,6 +117,18 @@
             border: 1px solid #000;
             padding: 10px 2px;
             text-align: center;
+        }
+
+        table.turnados td:first-child {
+            text-align: left;
+            padding-left: 3px;
+            font-size: 5pt;
+        }
+
+        table.turnados td:first-child {
+            text-align: left;
+            padding-left: 3px;
+            font-size: 5pt;
         }
 
         table.turnados td:first-child {
@@ -224,7 +237,7 @@
                     </table>
 
                     <div class="field-row">
-                        <span class="field-label">ASUNTO:</span>
+
                     </div>
                     <div class="asunto-contenido">{{ $correspondencia->asunto_completo ?? '' }}</div>
 

@@ -90,6 +90,8 @@
         .field-line {
             border-bottom: 1px solid #000;
             display: inline-block;
+            font-size: 10pt;
+            /* Tamaño de letra modificado */
         }
 
         /* TABLA */
@@ -97,7 +99,7 @@
             width: 99%;
             border-collapse: collapse;
             margin: 8px 0 5px 0;
-            font-size: 6pt;
+            font-size: 7pt;
         }
 
         table.turnados th {
@@ -245,9 +247,7 @@
                     <span class="field-label">ASUNTO:</span>
                     <span class="field-line" style="width: calc(99% - 60px); display: inline-block;"></span>
                 </div>
-                <div class="field-row" style="margin-top: 5px;">
-                    <span class="field-line" style="width: 99%; display: inline-block;"></span>
-                </div>
+
 
                 <!-- TABLA DE TURNADOS -->
                 <table class="turnados">
