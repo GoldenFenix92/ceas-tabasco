@@ -244,8 +244,10 @@
 
                 <!-- ASUNTO -->
                 <div class="field-row">
-                    <span class="field-label">ASUNTO:</span>
-                    <span class="field-line" style="width: calc(99% - 60px); display: inline-block;"></span>
+                    <span class="field-label" style="width: 48px;">ASUNTO:</span>
+                    <span class="field-line" style="width: calc(99% - 48px); display: inline-block;"></span>
+                    <span class="field-line"
+                        style="width: calc(99% - 48px); display: inline-block; margin-left: 48px; margin-top: 25px;"></span>
                 </div>
 
 
@@ -285,9 +287,9 @@
                 </div>
 
                 <!-- FIRMA CENTRADA -->
-                <div style="text-align: center; margin-top: 30px;">
+                <div style="text-align: center; margin-top: 28px;">
                     <div style="font-weight: bold; font-size: 7pt; margin-bottom: 5px;">FIRMA:</div>
-                    <div style="border-bottom: 1px solid #000; width: 200px; margin: 0 auto; height: 40px;"></div>
+                    <div style="border-bottom: 1px solid #000; width: 200px; margin: 0 auto; height: 30px;"></div>
                 </div>
 
             </div>
