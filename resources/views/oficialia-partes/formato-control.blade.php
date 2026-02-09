@@ -121,7 +121,7 @@
         }
 
         .col-asunto {
-            width: 15%;
+            width: 25%;
         }
 
         .col-turnado {
