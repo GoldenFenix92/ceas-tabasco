@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
 
     <script>
         (function () { const t = localStorage.getItem('theme') || 'light'; document.documentElement.setAttribute('data-theme', t); const s = localStorage.getItem('sidebarCollapsed') === 'true'; if (s) { document.documentElement.classList.add('sidebar-collapsed') } document.addEventListener('DOMContentLoaded', function () { const f = document.getElementById('favicon'); if (f) { f.href = t === 'dark' ? '{{asset("images/logo-dark.png")}}' : '{{asset("images/favicon.png")}}' } document.body.style.opacity = '1' }) })();

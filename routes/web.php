@@ -173,6 +173,8 @@ Route::middleware(['auth', 'user.enabled'])->prefix('correspondencia')->name('co
     // Gestión de Datos
     Route::get('/gestion-datos', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'index'])->name('gestion-datos');
     Route::post('/gestion-datos', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'store'])->name('gestion-datos.store');
+    Route::post('/gestion-datos/reorder', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'reorder'])->name('gestion-datos.reorder');
+    Route::post('/gestion-datos/sort-by-id', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'sortById'])->name('gestion-datos.sort-by-id');
     Route::put('/gestion-datos/{tipo}/{id}', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'update'])->name('gestion-datos.update');
     Route::delete('/gestion-datos/{tipo}/{id}', [\App\Http\Controllers\Correspondencia\GestionDatosController::class, 'destroy'])->name('gestion-datos.destroy');
 

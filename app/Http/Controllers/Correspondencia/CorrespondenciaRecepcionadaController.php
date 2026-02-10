@@ -31,10 +31,10 @@ class CorrespondenciaRecepcionadaController extends Controller
      */
     public function create()
     {
-        $remitentes = Remitente::orderBy('nombre')->get();
-        $destinatarios = Destinatario::orderBy('nombre')->get();
-        $asuntos = Asunto::orderBy('nombre')->get();
-        $turnadosDisponibles = CorrespondenciaTurnado::getTurnadosDisponibles();
+        $remitentes = Remitente::orderBy('orden')->orderBy('nombre')->get();
+        $destinatarios = Destinatario::orderBy('orden')->orderBy('nombre')->get();
+        $asuntos = Asunto::orderBy('orden')->orderBy('nombre')->get();
+        $turnadosDisponibles = \App\Models\Turnado::orderBy('orden')->pluck('nombre')->toArray();
 
         return view('correspondencia.recepcionada.create', compact('remitentes', 'destinatarios', 'asuntos', 'turnadosDisponibles'));
     }
@@ -104,10 +104,10 @@ class CorrespondenciaRecepcionadaController extends Controller
     public function edit(string $id)
     {
         $correspondencia = CorrespondenciaRecepcionada::with('turnados')->findOrFail($id);
-        $remitentes = Remitente::orderBy('nombre')->get();
-        $destinatarios = Destinatario::orderBy('nombre')->get();
-        $asuntos = Asunto::orderBy('nombre')->get();
-        $turnadosDisponibles = CorrespondenciaTurnado::getTurnadosDisponibles();
+        $remitentes = Remitente::orderBy('orden')->orderBy('nombre')->get();
+        $destinatarios = Destinatario::orderBy('orden')->orderBy('nombre')->get();
+        $asuntos = Asunto::orderBy('orden')->orderBy('nombre')->get();
+        $turnadosDisponibles = \App\Models\Turnado::orderBy('orden')->pluck('nombre')->toArray();
 
         return view('correspondencia.recepcionada.edit', compact('correspondencia', 'remitentes', 'destinatarios', 'asuntos', 'turnadosDisponibles'));
     }
@@ -186,8 +186,8 @@ class CorrespondenciaRecepcionadaController extends Controller
     {
         $correspondencia = CorrespondenciaRecepcionada::with(['remitente', 'destinatario', 'asunto', 'turnados'])->findOrFail($id);
 
-        // Obtener todos los turnados de la base de datos ordenados por ID ascendentemente
-        $turnadosDisponibles = \App\Models\Turnado::orderBy('id', 'asc')->pluck('nombre');
+        // Obtener todos los turnados de la base de datos ordenados por orden ascendentemente
+        $turnadosDisponibles = \App\Models\Turnado::orderBy('orden', 'asc')->pluck('nombre');
         $turnadosMarcados = $correspondencia->turnados->keyBy('turnado_nombre');
 
         // Determinar qué plantilla PDF usar según el tipo

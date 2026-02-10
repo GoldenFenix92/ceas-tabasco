@@ -16,12 +16,53 @@ class GestionDatosController extends Controller
      */
     public function index()
     {
-        $remitentes = Remitente::orderBy('nombre')->get();
-        $destinatarios = Destinatario::orderBy('nombre')->get();
-        $asuntos = Asunto::orderBy('nombre')->get();
-        $turnados = Turnado::orderBy('nombre')->get();
+        $remitentes = Remitente::orderBy('orden')->orderBy('nombre')->get();
+        $destinatarios = Destinatario::orderBy('orden')->orderBy('nombre')->get();
+        $asuntos = Asunto::orderBy('orden')->orderBy('nombre')->get();
+        $turnados = Turnado::orderBy('orden')->orderBy('nombre')->get();
 
         return view('correspondencia.gestion-datos', compact('remitentes', 'destinatarios', 'asuntos', 'turnados'));
+    }
+
+    /**
+     * Reordenar registros
+     */
+    public function reorder(Request $request)
+    {
+        $request->validate([
+            'ids' => 'required|array',
+            'tipo' => 'required|in:remitente,destinatario,asunto,turnado',
+        ]);
+
+        $model = $this->getModel($request->tipo);
+
+        foreach ($request->ids as $index => $id) {
+            $model::where('id', $id)->update(['orden' => $index]);
+        }
+
+        return response()->json(['success' => true]);
+    }
+
+    /**
+     * Ordenar por ID (resetear orden custom)
+     */
+    public function sortById(Request $request)
+    {
+        $request->validate([
+            'tipo' => 'required|in:remitente,destinatario,asunto,turnado',
+        ]);
+
+        $model = $this->getModel($request->tipo);
+
+        // Obtener todos los registros ordenados por ID
+        $registros = $model::orderBy('id')->get();
+
+        // Actualizar el orden basado en el ID
+        foreach ($registros as $index => $registro) {
+            $registro->update(['orden' => $index]);
+        }
+
+        return response()->json(['success' => true]);
     }
 
     /**

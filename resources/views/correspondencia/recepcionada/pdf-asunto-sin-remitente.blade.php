@@ -275,7 +275,7 @@
                     </div>
 
                     <!-- FIRMA CENTRADA -->
-                    <div style="text-align: center; margin-top: 30px;">
+                    <div style="text-align: center; margin-top: 15px;">
                         <div style="font-weight: bold; font-size: 7pt; margin-bottom: 5px;">FIRMA:</div>
                         <div style="border-bottom: 1px solid #000; width: 200px; margin: 0 auto; height: 40px;"></div>
                     </div>

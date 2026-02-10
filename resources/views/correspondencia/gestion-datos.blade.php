@@ -62,19 +62,28 @@
             <div class="tab-content">
                 <!-- Remitentes Tab -->
                 <div class="tab-pane fade show active" id="remitentes" role="tabpanel">
+                    <div class="d-flex justify-content-end mb-2">
+                        <button type="button" class="btn btn-sm btn-secondary" onclick="sortById('remitente')">
+                            <i class="bi bi-sort-numeric-down"></i> Ordenar por ID
+                        </button>
+                    </div>
                     <div class="table-responsive">
                         <table class="table table-hover">
                             <thead>
                                 <tr>
+                                    <th style="width: 50px;"></th>
                                     <th>ID</th>
                                     <th>Nombre</th>
                                     <th>Fecha de Registro</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="remitentes-list">
                                 @forelse($remitentes as $remitente)
-                                    <tr>
+                                    <tr data-id="{{ $remitente->id }}">
+                                        <td class="align-middle handle" style="cursor: move;">
+                                            <i class="bi bi-grip-vertical text-muted"></i>
+                                        </td>
                                         <td>{{ $remitente->id }}</td>
                                         <td>{{ $remitente->nombre }}</td>
                                         <td>{{ $remitente->created_at->format('d/m/Y H:i') }}</td>
@@ -99,7 +108,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="text-center">No hay remitentes registrados</td>
+                                        <td colspan="5" class="text-center">No hay remitentes registrados</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -109,19 +118,28 @@
 
                 <!-- Destinatarios Tab -->
                 <div class="tab-pane fade" id="destinatarios" role="tabpanel">
+                    <div class="d-flex justify-content-end mb-2">
+                        <button type="button" class="btn btn-sm btn-secondary" onclick="sortById('destinatario')">
+                            <i class="bi bi-sort-numeric-down"></i> Ordenar por ID
+                        </button>
+                    </div>
                     <div class="table-responsive">
                         <table class="table table-hover">
                             <thead>
                                 <tr>
+                                    <th style="width: 50px;"></th>
                                     <th>ID</th>
                                     <th>Nombre</th>
                                     <th>Fecha de Registro</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="destinatarios-list">
                                 @forelse($destinatarios as $destinatario)
-                                    <tr>
+                                    <tr data-id="{{ $destinatario->id }}">
+                                        <td class="align-middle handle" style="cursor: move;">
+                                            <i class="bi bi-grip-vertical text-muted"></i>
+                                        </td>
                                         <td>{{ $destinatario->id }}</td>
                                         <td>{{ $destinatario->nombre }}</td>
                                         <td>{{ $destinatario->created_at->format('d/m/Y H:i') }}</td>
@@ -146,7 +164,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="text-center">No hay destinatarios registrados</td>
+                                        <td colspan="5" class="text-center">No hay destinatarios registrados</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -156,19 +174,28 @@
 
                 <!-- Asuntos Tab -->
                 <div class="tab-pane fade" id="asuntos" role="tabpanel">
+                    <div class="d-flex justify-content-end mb-2">
+                        <button type="button" class="btn btn-sm btn-secondary" onclick="sortById('asunto')">
+                            <i class="bi bi-sort-numeric-down"></i> Ordenar por ID
+                        </button>
+                    </div>
                     <div class="table-responsive">
                         <table class="table table-hover">
                             <thead>
                                 <tr>
+                                    <th style="width: 50px;"></th>
                                     <th>ID</th>
                                     <th>Nombre del Asunto</th>
                                     <th>Fecha de Registro</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="asuntos-list">
                                 @forelse($asuntos as $asunto)
-                                    <tr>
+                                    <tr data-id="{{ $asunto->id }}">
+                                        <td class="align-middle handle" style="cursor: move;">
+                                            <i class="bi bi-grip-vertical text-muted"></i>
+                                        </td>
                                         <td>{{ $asunto->id }}</td>
                                         <td>{{ $asunto->nombre }}</td>
                                         <td>{{ $asunto->created_at->format('d/m/Y H:i') }}</td>
@@ -193,7 +220,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="text-center">No hay asuntos registrados</td>
+                                        <td colspan="5" class="text-center">No hay asuntos registrados</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -203,19 +230,28 @@
 
                 <!-- Turnados Tab -->
                 <div class="tab-pane fade" id="turnados" role="tabpanel">
+                    <div class="d-flex justify-content-end mb-2">
+                        <button type="button" class="btn btn-sm btn-secondary" onclick="sortById('turnado')">
+                            <i class="bi bi-sort-numeric-down"></i> Ordenar por ID
+                        </button>
+                    </div>
                     <div class="table-responsive">
                         <table class="table table-hover">
                             <thead>
                                 <tr>
+                                    <th style="width: 50px;"></th>
                                     <th>ID</th>
                                     <th>Turnado</th>
                                     <th>Fecha de Registro</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="turnados-list">
                                 @forelse($turnados as $turnado)
-                                    <tr>
+                                    <tr data-id="{{ $turnado->id }}">
+                                        <td class="align-middle handle" style="cursor: move;">
+                                            <i class="bi bi-grip-vertical text-muted"></i>
+                                        </td>
                                         <td>{{ $turnado->id }}</td>
                                         <td>{{ $turnado->nombre }}</td>
                                         <td>{{ $turnado->created_at->format('d/m/Y H:i') }}</td>
@@ -240,7 +276,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="text-center">No hay turnados registrados</td>
+                                        <td colspan="5" class="text-center">No hay turnados registrados</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -373,5 +409,68 @@
                 this.value = this.value.toUpperCase();
             });
         });
+        // Initialize Sortable for all lists
+        ['remitente', 'destinatario', 'asunto', 'turnado'].forEach(type => {
+            const listId = `${type}s-list`; // pluralize locally
+            const listEl = document.getElementById(listId);
+            
+            if (listEl) {
+                new Sortable(listEl, {
+                    animation: 150,
+                    handle: '.handle',
+                    onEnd: function (evt) {
+                        var newOrder = [];
+                        
+                        // Get all IDs in new order
+                        listEl.querySelectorAll('tr').forEach(function (row) {
+                            newOrder.push(row.getAttribute('data-id'));
+                        });
+
+                        // Send new order to server
+                        fetch('{{ route("correspondencia.gestion-datos.reorder") }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({ 
+                                ids: newOrder,
+                                tipo: type
+                            })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                console.log('Orden actualizado para ' + type);
+                            }
+                        })
+                        .catch(error => console.error('Error:', error));
+                    }
+                });
+            }
+        });
+
+        // Function to sort by ID
+        function sortById(type) {
+            if (!confirm('¿Estás seguro de que deseas reordenar esta lista por ID? Se perderá el orden personalizado actual.')) {
+                return;
+            }
+
+            fetch('{{ route("correspondencia.gestion-datos.sort-by-id") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({ tipo: type })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload(); // Reload to show new order
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
     </script>
 @endsection

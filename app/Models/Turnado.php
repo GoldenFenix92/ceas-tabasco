@@ -25,7 +25,7 @@ class Turnado extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nombre'];
+    protected $fillable = ['nombre', 'orden'];
 
     /**
      * Boot method para convertir nombre a mayúsculas automáticamente
