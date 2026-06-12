@@ -4,21 +4,22 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\User;
+use App\Models\Role;
 use Illuminate\Support\Facades\Hash;
 
 class TestUserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        // Crear usuario de prueba (deshabilitado)
+        $basicRole = Role::where('name', 'Usuario Básico')->first();
+
         User::create([
             'name' => 'Usuario',
             'email' => 'usuario@submsap.com',
-            'password' => Hash::make('CEAS.DOMCCA'),
+            'password' => Hash::make(config('app.default_password')),
             'enabled' => false,
+            'role_id' => $basicRole?->id,
+            'role_level' => 1,
         ]);
     }
 }

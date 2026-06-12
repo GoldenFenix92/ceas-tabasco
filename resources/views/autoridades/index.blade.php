@@ -68,7 +68,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <h4 data-i18n="autoridades.title">Gestión de Autoridades</h4>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('oficios.oficios.index') }}" class="btn btn-outline-secondary btn-sm">
+                    <a href="{{ route('oficios.index') }}" class="btn btn-outline-secondary btn-sm">
                         <i class="bi bi-arrow-left"></i> Volver a Oficios
                     </a>
                     <input type="text" id="searchAutoridades" class="form-control form-control-sm"

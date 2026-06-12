@@ -203,7 +203,7 @@
         <div class="destinatario-nombre">
             {{ strtoupper($dirigido->nombre_completo) }}
         </div>
-        <div class="destinatario-cargo">{!! nl2br(wordwrap(strtoupper($dirigido->cargo), 40, "\n")) !!}</div>
+        <div class="destinatario-cargo">{{ nl2br(e(wordwrap(strtoupper($dirigido->cargo), 40, "\n"))) }}</div>
         <div class="presente">P R E S E N T E.</div>
     </div>
     

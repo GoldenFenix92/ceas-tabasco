@@ -147,7 +147,7 @@
                         <p class="card-text">
                             Esta acción eliminará <strong>TODOS</strong> los registros de la base de datos, excepto:
                         <ul>
-                            <li>Cuenta de Administrador (admin@submsap.com)</li>
+                            <li>Cuenta de Administrador ({{ config('app.admin_email') }})</li>
                             <li>Usuario de Prueba (test@submsap.com)</li>
                         </ul>
                         <span class="text-danger fw-bold">Esta acción no se puede deshacer.</span>

@@ -353,6 +353,7 @@
     </div>
 
     <script>
+        function csrfToken() { return document.querySelector('meta[name="csrf-token"]').getAttribute('content'); }
         // Cambiar label según tipo seleccionado
         document.getElementById('tipoRegistro').addEventListener('change', function () {
             const tipo = this.value;
@@ -431,7 +432,7 @@
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
-                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                                'X-CSRF-TOKEN': csrfToken()
                             },
                             body: JSON.stringify({ 
                                 ids: newOrder,
@@ -439,12 +440,7 @@
                             })
                         })
                         .then(response => response.json())
-                        .then(data => {
-                            if (data.success) {
-                                console.log('Orden actualizado para ' + type);
-                            }
-                        })
-                        .catch(error => console.error('Error:', error));
+                        .then(data => {}).catch(() => {});
                     }
                 });
             }
@@ -452,7 +448,7 @@
 
         // Function to sort by ID
         function sortById(type) {
-            if (!confirm('¿Estás seguro de que deseas reordenar esta lista por ID? Se perderá el orden personalizado actual.')) {
+            if (!confirm('¿Estás seguro de deseas reordenar esta lista por ID? Se perderá el orden personalizado actual.')) {
                 return;
             }
 
@@ -460,7 +456,7 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    'X-CSRF-TOKEN': csrfToken()
                 },
                 body: JSON.stringify({ tipo: type })
             })
@@ -470,7 +466,7 @@
                     location.reload(); // Reload to show new order
                 }
             })
-            .catch(error => console.error('Error:', error));
+            .catch(() => {});
         }
     </script>
 @endsection

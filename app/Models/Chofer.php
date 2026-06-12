@@ -37,4 +37,11 @@ class Chofer extends Model
     {
         return $this->morphMany(SolicitudCombustible::class, 'recibe');
     }
+
+    protected function casts(): array
+    {
+        return [
+            'deleted_at' => 'datetime',
+        ];
+    }
 }

@@ -118,6 +118,10 @@ return [
     |
     */
 
+    'admin_email' => env('ADMIN_EMAIL', 'admin@submsap.com'),
+
+    'default_password' => env('APP_DEFAULT_PASSWORD', 'CEAS.DOMCCA'),
+
     'maintenance' => [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),

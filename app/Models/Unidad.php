@@ -29,4 +29,11 @@ class Unidad extends Model
     {
         return $this->hasMany(SolicitudCombustible::class);
     }
+
+    protected function casts(): array
+    {
+        return [
+            'deleted_at' => 'datetime',
+        ];
+    }
 }

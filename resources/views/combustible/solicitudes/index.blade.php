@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Solicit udes de Combustible')
+@section('title', 'Solicitudes de Combustible')
 @section('page-title', 'Solicitudes de Combustible')
 
 @section('content')

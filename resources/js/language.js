@@ -97,7 +97,7 @@ class LanguageManager {
             }
 
             if (langFlag) {
-                langFlag.textContent = this.currentLang === 'es' ? '🇪🇸' : '🇺🇸';
+                langFlag.textContent = this.currentLang === 'es' ? '🇲🇽' : '🇺🇸';
             }
         }
     }

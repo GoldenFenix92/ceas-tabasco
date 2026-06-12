@@ -29,7 +29,7 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
 
-            if (Auth::user()->email === 'admin@submsap.com') {
+            if (Auth::user()->email === config('app.admin_email')) {
                 return redirect()->intended(route('admin.dashboard'));
             }
 

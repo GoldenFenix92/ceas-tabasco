@@ -208,7 +208,7 @@
                                                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
                                                             data-i18n="actions.cancel">Cancelar</button>
                                                         <form
-                                                            action="{{ route('oficios.oficios.destroy', $oficio->id) }}"
+                                                            action="{{ route('oficios.destroy', $oficio->id) }}"
                                                             method="POST" class="d-inline">
                                                             @csrf
                                                             @method('DELETE')
@@ -235,7 +235,7 @@
     <div class="modal fade" id="createOficioModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
-                <form action="{{ route('oficios.oficios.store') }}" method="POST" id="formCreateOficio">
+                <form action="{{ route('oficios.store') }}" method="POST" id="formCreateOficio">
                     @csrf
                     <div class="modal-header">
                         <h5 class="modal-title" data-i18n="oficios.newOficio">Crear Oficio</h5>
@@ -611,7 +611,7 @@
                     }
                 });
             } catch (error) {
-                console.error('Error al cargar autoridades:', error);
+                window.i18n?.showAlert('Error al cargar autoridades', 'error');
             }
         }
 
@@ -695,7 +695,7 @@
 
             // Verificar si ya está en la lista
             if (ccpList.find(a => a.id == selectedValue)) {
-                alert('Esta autoridad ya está en la lista de copias');
+                window.i18n?.showAlert('Esta autoridad ya está en la lista de copias', 'warning');
                 return;
             }
 
@@ -789,7 +789,7 @@
                 horasUsadasMes = parseInt(data.horas_usadas) || 0;
                 actualizarContadorHoras();
             } catch (error) {
-                console.error('Error al cargar horas:', error);
+                window.i18n?.showAlert('Error al cargar horas disponibles', 'error');
             }
         }
 
@@ -837,7 +837,7 @@
                 diasUsadosAnio = parseInt(data.dias_usados) || 0;
                 actualizarContadorDias();
             } catch (error) {
-                console.error('Error al cargar días:', error);
+                window.i18n?.showAlert('Error al cargar días disponibles', 'error');
             }
         }
 

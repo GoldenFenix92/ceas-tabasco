@@ -18,4 +18,11 @@ class ActividadSolicitud extends Model
     {
         return $this->belongsTo(SolicitudCombustible::class, 'solicitud_combustible_id');
     }
+
+    protected function casts(): array
+    {
+        return [
+            'orden' => 'integer',
+        ];
+    }
 }

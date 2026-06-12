@@ -224,8 +224,6 @@
                 </div>
             </div>
         </div>
-
-    </div>
     </div>
 
     <div class="modal fade" id="selectorTipoPdfModal" tabindex="-1">
@@ -306,7 +304,7 @@
         // Generar PDF del tipo seleccionado
         function generarPdfTipo(tipo) {
             if (!correspondenciaIdActual) {
-                alert('Error: No se ha seleccionado una correspondencia');
+                window.i18n?.showAlert('Error: No se ha seleccionado una correspondencia', 'error');
                 return;
             }
             const pdfUrl = `/correspondencia/recepcionada/${correspondenciaIdActual}/pdf/${tipo}`;

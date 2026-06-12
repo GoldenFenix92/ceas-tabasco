@@ -169,8 +169,7 @@ class PermissionSeeder extends Seeder
             $basicUserRole->permissions()->sync($basicPermissions->pluck('id'));
         }
 
-        // Update admin user with Super Admin role
-        $adminUser = \App\Models\User::where('email', 'admin@submsap.com')->first();
+        $adminUser = \App\Models\User::where('email', config('app.admin_email'))->first();
         if ($adminUser && $superAdminRole) {
             $adminUser->update([
                 'role_id' => $superAdminRole->id,

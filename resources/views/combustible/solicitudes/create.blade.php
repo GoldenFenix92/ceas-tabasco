@@ -196,8 +196,7 @@
                     // Re-apply translations for dynamic content
                     if (window.i18n) window.i18n.applyTranslations();
                 })
-                .catch(error => {
-                    console.error('Error loading areas:', error);
+                .catch(() => {
                     document.getElementById('area_solicitante_id').innerHTML = '<option value="">Error al cargar áreas</option>';
                 });
         }
@@ -220,8 +219,7 @@
                     });
                     if (window.i18n) window.i18n.applyTranslations();
                 })
-                .catch(error => {
-                    console.error('Error loading unidades:', error);
+                .catch(() => {
                     document.getElementById('unidad_inventario').innerHTML = '<option value="">Error al cargar unidades</option>';
                 });
         }
@@ -244,8 +242,7 @@
                     });
                     if (window.i18n) window.i18n.applyTranslations();
                 })
-                .catch(error => {
-                    console.error('Error loading directivos:', error);
+                .catch(() => {
                     document.getElementById('autoriza_id').innerHTML = '<option value="">Error al cargar directivos</option>';
                 });
         }
@@ -257,9 +254,7 @@
                 .then(data => {
                     choferesData = data;
                 })
-                .catch(error => {
-                    console.error('Error loading choferes:', error);
-                });
+                .catch(() => {});
         }
 
         // Handle tipo changes for solicita
@@ -367,12 +362,18 @@
             actividades.forEach((act, index) => {
                 const li = document.createElement('li');
                 li.className = 'list-group-item d-flex justify-content-between align-items-center';
-                li.innerHTML = `
-                        <span>${act}</span>
-                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarActividad(${index})">
-                            <i class="bi bi-trash"></i>
-                        </button>
-                    `;
+
+                const span = document.createElement('span');
+                span.textContent = act;
+                li.appendChild(span);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn btn-sm btn-outline-danger';
+                btn.onclick = function () { eliminarActividad(index); };
+                btn.innerHTML = '<i class="bi bi-trash"></i>';
+                li.appendChild(btn);
+
                 lista.appendChild(li);
             });
 

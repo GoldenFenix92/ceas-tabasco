@@ -95,4 +95,12 @@ class Document extends Model
             str_contains($mime, 'text') ||
             str_contains($mime, 'plain');
     }
+
+    protected function casts(): array
+    {
+        return [
+            'size' => 'integer',
+            'deleted_at' => 'datetime',
+        ];
+    }
 }

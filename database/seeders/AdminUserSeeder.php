@@ -4,21 +4,22 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\User;
+use App\Models\Role;
 use Illuminate\Support\Facades\Hash;
 
 class AdminUserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        // Crear usuario administrador
+        $superAdminRole = Role::where('name', 'Super Administrador')->first();
+
         User::create([
             'name' => 'Administrador',
-            'email' => 'admin@submsap.com',
-            'password' => Hash::make('CEAS.DOMCCA'),
+            'email' => config('app.admin_email'),
+            'password' => Hash::make(config('app.default_password')),
             'enabled' => true,
+            'role_id' => $superAdminRole?->id,
+            'role_level' => 5,
         ]);
     }
 }

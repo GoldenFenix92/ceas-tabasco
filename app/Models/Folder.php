@@ -55,4 +55,11 @@ class Folder extends Model
 
         return $size;
     }
+
+    protected function casts(): array
+    {
+        return [
+            'deleted_at' => 'datetime',
+        ];
+    }
 }

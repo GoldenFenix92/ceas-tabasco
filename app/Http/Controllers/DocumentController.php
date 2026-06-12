@@ -31,9 +31,8 @@ class DocumentController extends Controller
         // Get folders shared with user
         $sharedFolders = Auth::user()->sharedFolders()->latest()->get();
 
-        // Users for sharing
         $users = User::where('id', '!=', Auth::id())
-            ->where('email', '!=', 'admin@submsap.com')
+            ->where('email', '!=', config('app.admin_email'))
             ->where('enabled', true)
             ->get();
 
@@ -192,7 +191,7 @@ class DocumentController extends Controller
      */
     public function destroy(Document $document)
     {
-        if (Auth::id() !== $document->user_id && Auth::user()->email !== 'admin@submsap.com') {
+        if (Auth::id() !== $document->user_id && Auth::user()->email !== config('app.admin_email')) {
             abort(403);
         }
 
@@ -239,8 +238,7 @@ class DocumentController extends Controller
             return true;
         }
 
-        // Admin
-        if (Auth::user()->email === 'admin@submsap.com') {
+        if (Auth::user()->email === config('app.admin_email')) {
             return true;
         }
 

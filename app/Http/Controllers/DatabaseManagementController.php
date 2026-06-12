@@ -82,10 +82,11 @@ class DatabaseManagementController extends Controller
         $request->validate([
             'format' => 'required|in:sql,csv',
             'tables' => 'required|array',
+            'tables.*' => 'string',
             'filename' => 'nullable|string|max:100|regex:/^[a-zA-Z0-9_-]+$/',
         ]);
 
-        $tables = $request->input('tables');
+        $tables = $this->filterValidTables($request->input('tables'));
         $format = $request->input('format');
 
         // Use custom filename or generate default
@@ -121,10 +122,11 @@ class DatabaseManagementController extends Controller
             $rows = DB::table($table)->get();
             foreach ($rows as $row) {
                 $row = (array) $row;
-                $values = array_map(function ($value) {
+                $pdo = DB::getPdo();
+                $values = array_map(function ($value) use ($pdo) {
                     if (is_null($value))
                         return "NULL";
-                    return "'" . addslashes($value) . "'";
+                    return $pdo->quote($value);
                 }, $row);
                 $content .= "INSERT INTO `$table` VALUES (" . implode(", ", $values) . ");\n";
             }
@@ -257,6 +259,12 @@ class DatabaseManagementController extends Controller
         }
 
         return back()->with('error', 'Formato de archivo no soportado.');
+    }
+
+    private function filterValidTables(array $tables): array
+    {
+        $validTables = Schema::getTableListing();
+        return array_values(array_intersect($tables, $validTables));
     }
 
     public function reset()

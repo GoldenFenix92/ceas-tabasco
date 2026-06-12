@@ -76,7 +76,7 @@
         <div class="col-md-8">
             <div class="card">
                 <div class="card-header">
-                    <h5 class="mb-0" data-i18n="dashboard.recentActivity">Actividad Reciente</h5>
+                    <h5 class="mb-0" data-i18n="dashboard.recentActivity">Usuarios Recientes</h5>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -150,7 +150,7 @@
                 <div class="card-body">
                     <div class="mb-3">
                         <small class="text-secondary" data-i18n="dashboard.version">Versión</small>
-                        <p class="mb-0 fw-bold">1.0.0</p>
+                        <p class="mb-0 fw-bold">{{ config('app.version', '1.0.0') }}</p>
                     </div>
                     <div class="mb-3">
                         <small class="text-secondary" data-i18n="dashboard.lastUpdate">Última actualización</small>

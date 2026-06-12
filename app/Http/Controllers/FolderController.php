@@ -36,7 +36,7 @@ class FolderController extends Controller
 
         // Users for sharing
         $users = User::where('id', '!=', Auth::id())
-            ->where('email', '!=', 'admin@submsap.com')
+            ->where('email', '!=', config('app.admin_email'))
             ->where('enabled', true)
             ->get();
 
@@ -45,6 +45,7 @@ class FolderController extends Controller
             'folders' => $folders,
             'documents' => $documents,
             'users' => $users,
+            'allFolders' => Auth::user()->folders()->latest()->get(),
         ]);
     }
 

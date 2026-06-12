@@ -22,4 +22,11 @@ class Remitente extends Model
             $model->nombre = strtoupper($model->nombre);
         });
     }
+
+    protected function casts(): array
+    {
+        return [
+            'orden' => 'integer',
+        ];
+    }
 }

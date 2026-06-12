@@ -55,7 +55,7 @@
                                 </td>
                                 <td>{{ $user->created_at->format('d/m/Y H:i') }}</td>
                                 <td>
-                                    @if($user->email !== 'admin@submsap.com')
+                                    @if($user->email !== config('app.admin_email'))
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-sm btn-primary"
                                                 onclick="openPermissionsModal({{ $user->id }})" title="Permisos">
@@ -87,7 +87,7 @@
                                                 @endif
                                             </form>
 
-                                            @if(Auth::user()->email === 'admin@submsap.com')
+                                            @if(Auth::user()->email === config('app.admin_email'))
                                                 <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal"
                                                     data-bs-target="#resetPasswordModal{{ $user->id }}" title="Resetear Contraseña">
                                                     <i class="bi bi-key"></i>
@@ -118,7 +118,7 @@
                             </tr>
 
                             {{-- Reset Password Modal --}}
-                            @if(Auth::user()->email === 'admin@submsap.com' && $user->email !== 'admin@submsap.com')
+                            @if(Auth::user()->email === config('app.admin_email') && $user->email !== config('app.admin_email'))
                                 <div class="modal fade" id="resetPasswordModal{{ $user->id }}" tabindex="-1">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
@@ -129,9 +129,9 @@
                                             <div class="modal-body">
                                                 <p>¿Estás seguro de resetear la contraseña de <strong>{{ $user->name }}</strong>?
                                                 </p>
-                                                <div class="alert alert-warning">
+                                                    <div class="alert alert-warning">
                                                     <i class="bi bi-exclamation-triangle"></i>
-                                                    La contraseña se cambiará a: <strong>CEAS.DOMCCA</strong>
+                                                    La contraseña se cambiará a: <strong>{{ config('app.default_password') }}</strong>
                                                 </div>
                                                 <p class="text-muted">El usuario podrá iniciar sesión con esta contraseña y
                                                     cambiarla desde su perfil.</p>
@@ -276,8 +276,7 @@
                     document.getElementById('permissionsContent').style.display = 'block';
                 })
                 .catch(error => {
-                    console.error('Error:', error);
-                    alert('Error al cargar los permisos');
+                    window.i18n?.showAlert('Error al cargar los permisos', 'error');
                 });
         }
 
@@ -459,11 +458,10 @@
                 .then(response => response.json())
                 .then(data => {
                     if (!data.success) {
-                        alert(data.message);
+                        window.i18n?.showAlert(data.message, 'error');
                         return;
                     }
 
-                    // Then update permissions
                     return fetch(`/admin/users/${currentUserId}/permissions`, {
                         method: 'POST',
                         headers: {
@@ -476,16 +474,15 @@
                 .then(response => response ? response.json() : null)
                 .then(data => {
                     if (data && data.success) {
-                        alert('Permisos actualizados exitosamente');
+                        window.i18n?.showAlert('Permisos actualizados exitosamente');
                         bootstrap.Modal.getInstance(document.getElementById('permissionsModal')).hide();
                         location.reload();
                     } else if (data) {
-                        alert(data.message || 'Error al act actualizar permisos');
+                        window.i18n?.showAlert(data.message || 'Error al actualizar permisos', 'error');
                     }
                 })
                 .catch(error => {
-                    console.error('Error:', error);
-                    alert('Error al guardar los permisos');
+                    window.i18n?.showAlert('Error al guardar los permisos', 'error');
                 });
         });
         function openAuditLogs(userId) {
@@ -538,8 +535,7 @@
                     document.getElementById('auditLogsLoading').style.display = 'none';
                     document.getElementById('auditLogsContent').style.display = 'block';
                 })
-                .catch(error => {
-                    console.error('Error:', error);
+                .catch(() => {
                     document.getElementById('auditLogsLoading').innerHTML = '<p class="text-danger">Error al cargar el historial</p>';
                 });
         }

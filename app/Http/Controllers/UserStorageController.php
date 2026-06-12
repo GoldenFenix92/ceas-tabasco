@@ -13,12 +13,11 @@ class UserStorageController extends Controller
      */
     public function index()
     {
-        // Only admin can access
-        if (Auth::user()->email !== 'admin@submsap.com') {
+        if (Auth::user()->email !== config('app.admin_email')) {
             abort(403, 'Acceso denegado.');
         }
 
-        $users = User::where('email', '!=', 'admin@submsap.com')
+        $users = User::where('email', '!=', config('app.admin_email'))
             ->withCount('documents')
             ->get()
             ->map(function ($user) {
@@ -35,8 +34,7 @@ class UserStorageController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        // Only admin can modify
-        if (Auth::user()->email !== 'admin@submsap.com') {
+        if (Auth::user()->email !== config('app.admin_email')) {
             abort(403, 'Acceso denegado.');
         }
 

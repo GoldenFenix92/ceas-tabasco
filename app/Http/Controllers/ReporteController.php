@@ -15,17 +15,8 @@ class ReporteController extends Controller
      */
     public function index()
     {
-        // Obtener hojas únicas ordenadas
-        $hojas = Dato::select('nombre_hoja', 'orden_hoja')
-            ->distinct()
-            ->orderBy('orden_hoja')
-            ->pluck('nombre_hoja');
-
-        // Obtener datos agrupados por hoja
-        $datosPorHoja = [];
-        foreach ($hojas as $hoja) {
-            $datosPorHoja[$hoja] = Dato::where('nombre_hoja', $hoja)->get();
-        }
+        $datosPorHoja = Dato::all()->groupBy('nombre_hoja');
+        $hojas = $datosPorHoja->keys();
 
         return view('reportes.index', compact('hojas', 'datosPorHoja'));
     }
@@ -80,16 +71,8 @@ class ReporteController extends Controller
             return back()->with('error', 'No hay datos para generar el PDF. Primero importa un archivo Excel.');
         }
 
-        // Agrupar por hoja
-        $hojas = Dato::select('nombre_hoja', 'orden_hoja')
-            ->distinct()
-            ->orderBy('orden_hoja')
-            ->pluck('nombre_hoja');
-
-        $datosPorHoja = [];
-        foreach ($hojas as $hoja) {
-            $datosPorHoja[$hoja] = Dato::where('nombre_hoja', $hoja)->get();
-        }
+        $datosPorHoja = $datos->groupBy('nombre_hoja');
+        $hojas = $datosPorHoja->keys();
 
         // Cargar vista y generar PDF
         $pdf = Pdf::loadView('reportes.pdf_tabla', compact('hojas', 'datosPorHoja'));

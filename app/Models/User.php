@@ -95,22 +95,26 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
-    /**
-     * Get all permissions (from role + direct permissions).
-     */
-    public function getAllPermissions()
+    private ?\Illuminate\Support\Collection $_allPermissions = null;
+
+    public function getAllPermissions(): \Illuminate\Support\Collection
     {
+        if ($this->_allPermissions !== null) {
+            return $this->_allPermissions;
+        }
+
         $rolePermissions = $this->role ? $this->role->permissions : collect();
         $directPermissions = $this->permissions()->wherePivot('granted', true)->get();
         $revokedPermissions = $this->permissions()->wherePivot('granted', false)->pluck('permissions.id');
 
-        // Combine role permissions with direct permissions, excluding revoked ones
-        return $rolePermissions
+        $this->_allPermissions = $rolePermissions
             ->merge($directPermissions)
             ->filter(function ($permission) use ($revokedPermissions) {
                 return !$revokedPermissions->contains($permission->id);
             })
             ->unique('id');
+
+        return $this->_allPermissions;
     }
 
     /**
@@ -118,8 +122,7 @@ class User extends Authenticatable
      */
     public function hasPermission($permission)
     {
-        // Admin user has all permissions
-        if ($this->email === 'admin@submsap.com') {
+        if ($this->email === config('app.admin_email')) {
             return true;
         }
 
@@ -194,39 +197,35 @@ class User extends Authenticatable
         return true;
     }
 
-    /**
-     * Get storage limit in KB.
-     */
-    public function getStorageLimitInKB()
+    private ?int $_storageUsed = null;
+
+    public function getStorageLimitInKB(): int
     {
         return ($this->storage_limit_mb ?? 51200) * 1024;
     }
 
-    /**
-     * Get storage used in MB.
-     */
-    public function getStorageUsedInMB()
+    public function getStorageUsedInKB(): int
     {
-        return $this->documents()->sum('size') / 1024; // KB to MB
+        if ($this->_storageUsed === null) {
+            $this->_storageUsed = (int) $this->documents()->sum('size');
+        }
+        return $this->_storageUsed;
     }
 
-    /**
-     * Get storage usage percentage.
-     */
-    public function getStoragePercentage()
+    public function getStorageUsedInMB(): float
+    {
+        return $this->getStorageUsedInKB() / 1024;
+    }
+
+    public function getStoragePercentage(): float
     {
         $limit = $this->getStorageLimitInKB();
-        $used = $this->documents()->sum('size');
+        $used = $this->getStorageUsedInKB();
         return $limit > 0 ? ($used / $limit) * 100 : 0;
     }
 
-    /**
-     * Check if user has storage available.
-     */
-    public function hasStorageAvailable($sizeInKB)
+    public function hasStorageAvailable(int $sizeInKB): bool
     {
-        $limit = $this->getStorageLimitInKB();
-        $used = $this->documents()->sum('size');
-        return ($used + $sizeInKB) <= $limit;
+        return ($this->getStorageUsedInKB() + $sizeInKB) <= $this->getStorageLimitInKB();
     }
 }

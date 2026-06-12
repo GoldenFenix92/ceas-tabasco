@@ -120,7 +120,7 @@ class OficioController extends Controller
 
         Oficio::create($validated);
 
-        return redirect()->route('oficios.oficios.index')
+        return redirect()->route('oficios.index')
             ->with('success', 'Oficio creado exitosamente.');
     }
 
@@ -138,7 +138,7 @@ class OficioController extends Controller
      */
     public function edit(string $id)
     {
-        $oficio = Oficio::findOrFail($id);
+        $oficio = Oficio::with('user')->findOrFail($id);
         return view('oficios.edit', compact('oficio'));
     }
 
@@ -247,7 +247,7 @@ class OficioController extends Controller
 
         $oficio->update($validated);
 
-        return redirect()->route('oficios.oficios.index')
+        return redirect()->route('oficios.index')
             ->with('success', 'Oficio actualizado exitosamente.');
     }
 
@@ -259,7 +259,7 @@ class OficioController extends Controller
         $oficio = Oficio::findOrFail($id);
         $oficio->delete(); // Soft delete
 
-        return redirect()->route('oficios.oficios.index')
+        return redirect()->route('oficios.index')
             ->with('success', 'Oficio eliminado exitosamente.');
     }
 

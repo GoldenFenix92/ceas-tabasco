@@ -138,7 +138,7 @@
                             <input type="password"
                                 class="form-control @error('current_password', 'updatePassword') is-invalid @enderror"
                                 id="current_password" name="current_password" required>
-                            <button class="btn btn-outline-secondary toggle-password" type="button">
+                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="current_password">
                                 <i class="bi bi-eye"></i>
                             </button>
                             @error('current_password', 'updatePassword')
@@ -154,7 +154,7 @@
                             <input type="password"
                                 class="form-control @error('password', 'updatePassword') is-invalid @enderror"
                                 id="password" name="password" required>
-                            <button class="btn btn-outline-secondary toggle-password" type="button">
+                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password">
                                 <i class="bi bi-eye"></i>
                             </button>
                             @error('password', 'updatePassword')
@@ -169,7 +169,7 @@
                         <div class="input-group">
                             <input type="password" class="form-control" id="password_confirmation"
                                 name="password_confirmation" required>
-                            <button class="btn btn-outline-secondary toggle-password" type="button">
+                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password_confirmation">
                                 <i class="bi bi-eye"></i>
                             </button>
                         </div>
@@ -215,20 +215,11 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        console.log('DOM cargado, inicializando scripts de perfil...');
-
-        // Verificar dependencias
-        if (typeof bootstrap === 'undefined') {
-            console.error('Bootstrap no está cargado.');
-            return;
-        }
         if (typeof Cropper === 'undefined') {
-            console.error('Cropper.js no está cargado.');
-            alert('Error: La librería de recorte de imágenes no se cargó correctamente. Por favor, recarga la página.');
+            window.i18n?.showAlert('Error: La librería de recorte de imágenes no se cargó correctamente. Por favor, recarga la página.', 'error');
             return;
         }
 
-        // Eliminar foto
         const deletePhotoBtn = document.getElementById('deletePhotoBtn');
         if (deletePhotoBtn) {
             deletePhotoBtn.addEventListener('click', function () {
@@ -238,7 +229,6 @@
             });
         }
 
-        // Sistema de recorte
         let cropper = null;
         const photoInput = document.getElementById('photoInput');
         const imageToCrop = document.getElementById('imageToCrop');
@@ -255,30 +245,24 @@
 
         if (photoInput) {
             photoInput.addEventListener('change', function (e) {
-                console.log('Cambio detectado en input');
                 const files = e.target.files;
                 if (files && files.length > 0) {
                     const file = files[0];
-                    console.log('Archivo:', file.name, file.size, 'bytes');
 
                     if (file.size > 10 * 1024 * 1024) {
-                        alert('La imagen es demasiado grande. Máximo 10MB.');
+                        window.i18n?.showAlert('La imagen es demasiado grande. Máximo 10MB.', 'error');
                         photoInput.value = '';
                         return;
                     }
 
                     const reader = new FileReader();
                     reader.onload = function (event) {
-                        console.log('Imagen leída, mostrando modal...');
                         imageToCrop.src = event.target.result;
                         
                         if (cropModal) {
                             cropModal.show();
-                        } else {
-                            console.error('El modal de recorte no se pudo inicializar.');
                         }
 
-                        // Destruir cropper anterior si existe
                         if (cropper) {
                             cropper.destroy();
                             cropper = null;
@@ -291,7 +275,6 @@
 
         if (cropModalElement) {
             cropModalElement.addEventListener('shown.bs.modal', function () {
-                console.log('Modal mostrado, inicializando Cropper...');
                 cropper = new Cropper(imageToCrop, {
                     aspectRatio: 1,
                     viewMode: 2,
@@ -303,11 +286,9 @@
                     cropBoxMovable: true,
                     cropBoxResizable: true,
                 });
-                console.log('Cropper inicializado');
             });
 
             cropModalElement.addEventListener('hidden.bs.modal', function () {
-                console.log('Modal oculto, limpiando...');
                 if (cropper) {
                     cropper.destroy();
                     cropper = null;
@@ -320,9 +301,8 @@
         const cropButton = document.getElementById('cropButton');
         if (cropButton) {
             cropButton.addEventListener('click', function () {
-                console.log('Recortando imagen...');
                 if (!cropper) {
-                    alert('Error: El recortador no está listo.');
+                    window.i18n?.showAlert('Error: El recortador no está listo.', 'error');
                     return;
                 }
 
@@ -337,14 +317,12 @@
                     reader.onloadend = function () {
                         const base64data = reader.result;
                         croppedPhotoInput.value = base64data;
-                        console.log('Imagen guardada en input hidden');
 
                         const profileImagePreview = document.getElementById('profileImagePreview');
                         if (profileImagePreview) {
                             if (profileImagePreview.tagName === 'IMG') {
                                 profileImagePreview.src = base64data;
                             } else {
-                                // Si era un div con iniciales, reemplazarlo por img
                                 const newImg = document.createElement('img');
                                 newImg.src = base64data;
                                 newImg.className = 'rounded-circle img-thumbnail';

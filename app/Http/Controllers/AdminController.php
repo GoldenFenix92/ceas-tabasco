@@ -41,8 +41,7 @@ class AdminController extends Controller
      */
     public function toggleUser(User $user)
     {
-        // Prevent disabling the admin user
-        if ($user->email === 'admin@submsap.com') {
+        if ($user->email === config('app.admin_email')) {
             return back()->with('error', 'No puedes deshabilitar la cuenta del administrador.');
         }
 
@@ -101,8 +100,7 @@ class AdminController extends Controller
      */
     public function destroy(User $user)
     {
-        // Prevent deleting admin or self
-        if ($user->email === 'admin@submsap.com' || $user->id === Auth::id()) {
+        if ($user->email === config('app.admin_email') || $user->id === Auth::id()) {
             return back()->with('error', 'No puedes eliminar esta cuenta.');
         }
 
@@ -167,22 +165,18 @@ class AdminController extends Controller
      */
     public function resetPassword(User $user)
     {
-        // Only super admin can reset passwords
-        if (Auth::user()->email !== 'admin@submsap.com') {
+        if (Auth::user()->email !== config('app.admin_email')) {
             abort(403, 'Solo el Super Administrador puede resetear contraseñas.');
         }
 
-        // Cannot reset admin password
-        if ($user->email === 'admin@submsap.com') {
+        if ($user->email === config('app.admin_email')) {
             return back()->with('error', 'No puedes resetear la contraseña del administrador.');
         }
 
-        // Reset to default password
         $user->update([
-            'password' => \Illuminate\Support\Facades\Hash::make('CEAS.DOMCCA'),
+            'password' => \Illuminate\Support\Facades\Hash::make(config('app.default_password')),
         ]);
 
-        // Audit Log
         AuditLog::create([
             'user_id' => $user->id,
             'actor_id' => Auth::id(),
@@ -190,7 +184,8 @@ class AdminController extends Controller
             'details' => json_encode(['email' => $user->email]),
         ]);
 
-        return back()->with('success', "Contraseña de {$user->name} reseteada a CEAS.DOMCCA");
+        $defaultPassword = config('app.default_password');
+        return back()->with('success', "Contraseña de {$user->name} reseteada a {$defaultPassword}");
     }
 
     /**

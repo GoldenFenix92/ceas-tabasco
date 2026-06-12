@@ -61,7 +61,7 @@ class PermissionController extends Controller
         ]);
 
         // Prevent modifying admin user from non-admin
-        if ($user->email === 'admin@submsap.com' && auth()->user()->email !== 'admin@submsap.com') {
+        if ($user->email === config('app.admin_email') && auth()->user()->email !== config('app.admin_email')) {
             return response()->json([
                 'success' => false,
                 'message' => 'No tienes permiso para modificar al usuario administrador.',
@@ -111,7 +111,7 @@ class PermissionController extends Controller
         ]);
 
         // Prevent modifying admin user from non-admin
-        if ($user->email === 'admin@submsap.com' && auth()->user()->email !== 'admin@submsap.com') {
+        if ($user->email === config('app.admin_email') && auth()->user()->email !== config('app.admin_email')) {
             return response()->json([
                 'success' => false,
                 'message' => 'No tienes permiso para modificar al usuario administrador.',

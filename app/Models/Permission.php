@@ -41,4 +41,10 @@ class Permission extends Model
     {
         return static::all()->groupBy('module');
     }
+
+    protected function casts(): array
+    {
+        return [
+        ];
+    }
 }

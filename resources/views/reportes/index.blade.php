@@ -357,28 +357,23 @@
     }
 
     function openPdfModal(url) {
-        console.log('Opening PDF modal with URL:', url);
-        
         const iframe = document.getElementById('pdfFrame');
         const modal = document.getElementById('pdfModal');
         const downloadBtn = document.getElementById('downloadPdfBtn');
         
         if (!iframe || !modal) {
-            alert('Error: No se encontró el modal');
+            window.i18n?.showAlert('Error: No se encontró el modal', 'error');
             return;
         }
         
-        // Set iframe source and download link
         iframe.src = url;
         downloadBtn.href = url;
         
-        // Show modal
         try {
             const bootstrapModal = new bootstrap.Modal(modal);
             bootstrapModal.show();
         } catch(e) {
-            console.error('Error showing modal:', e);
-            alert('Error al abrir modal: ' + e.message);
+            window.i18n?.showAlert('Error al abrir modal: ' + e.message, 'error');
         }
     }
 
@@ -409,7 +404,7 @@
             // Save logic
             const formData = new FormData();
             formData.append('_method', 'PUT');
-            formData.append('_token', '{{ csrf_token() }}');
+            formData.append('_token', document.querySelector('meta[name="csrf-token"]').getAttribute('content'));
             
             cells.forEach(cell => {
                 const input = cell.querySelector('input');
@@ -432,11 +427,10 @@
                     btn.innerHTML = '<i class="bi bi-pencil"></i>';
                     btn.classList.replace('btn-success', 'btn-outline-primary');
                 } else {
-                    alert('Error: ' + res.message);
+                    window.i18n?.showAlert('Error: ' + res.message, 'error');
                 }
             });
         } else {
-            // Toggle edit mode
             cells.forEach(cell => {
                 const value = cell.textContent.trim() === '---' ? '' : cell.textContent.trim();
                 cell.innerHTML = `<input type="text" class="form-control form-control-sm" value="${value}">`;
@@ -454,7 +448,7 @@
         fetch(`{{ url('/reportes/row/delete') }}/${id}`, {
             method: 'DELETE',
             headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
             }
         })
         .then(response => response.json())
@@ -462,7 +456,7 @@
             if (res.success) {
                 document.getElementById(`row-${id}`).remove();
             } else {
-                alert('Error: ' + res.message);
+                window.i18n?.showAlert('Error: ' + res.message, 'error');
             }
         });
     }

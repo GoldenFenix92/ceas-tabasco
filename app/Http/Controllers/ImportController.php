@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\ExampleItem;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Schema;
@@ -80,19 +79,6 @@ class ImportController extends Controller
         return view('import-demo', compact('tables', 'selectedTable', 'tableData', 'columns', 'suggestions', 'search'));
     }
 
-    public function analyze(Request $request)
-    {
-        // ... (analyze method remains unchanged or can be removed if unused) ...
-        // Keeping it for now as it doesn't hurt
-        return redirect()->route('import.index');
-    }
-
-    public function process(Request $request)
-    {
-        // ... (process method remains unchanged or can be removed if unused) ...
-        return redirect()->route('import.index');
-    }
-
     public function processPaste(Request $request)
     {
         $request->validate([
@@ -162,8 +148,11 @@ class ImportController extends Controller
         $consecutiveCol = $columns[0] ?? null;
         $currentMax = 0;
         if ($mode === 'append' && $consecutiveCol) {
-            // Intentar obtener el máximo como número
-            $currentMax = DB::table($tableName)->max(DB::raw('CAST(' . $consecutiveCol . ' AS UNSIGNED)')) ?? 0;
+            $columnList = Schema::getColumnListing($tableName);
+            if (in_array($consecutiveCol, $columnList, true)) {
+                $currentMax = DB::table($tableName)->whereNotNull($consecutiveCol)
+                    ->max(DB::raw('CAST(' . $consecutiveCol . ' AS UNSIGNED)')) ?? 0;
+            }
         }
 
         // Procesar datos
@@ -335,27 +324,27 @@ class ImportController extends Controller
 
         $tableData = DB::table($tableName)->orderBy('id', 'asc')->get(); // Get all data for modal
 
-        // Render HTML table with edit/delete actions
         $html = '<div class="table-responsive">';
         $html .= '<table class="table table-sm table-bordered table-striped table-hover align-middle">';
         $html .= '<thead class="table-dark"><tr>';
         $html .= '<th>#</th>';
         foreach ($columns as $col) {
-            $html .= '<th>' . str_replace('_', ' ', strtoupper($col)) . '</th>';
+            $html .= '<th>' . e(str_replace('_', ' ', strtoupper($col))) . '</th>';
         }
         $html .= '<th>ACCIONES</th>';
         $html .= '</tr></thead><tbody>';
 
         foreach ($tableData as $row) {
-            $html .= '<tr id="row-' . $row->id . '">';
-            $html .= '<td class="text-muted small">' . $row->id . '</td>';
+            $html .= '<tr id="row-' . e($row->id) . '">';
+            $html .= '<td class="text-muted small">' . e($row->id) . '</td>';
             foreach ($columns as $col) {
-                $html .= '<td data-column="' . $col . '">' . ($row->$col ?? '---') . '</td>';
+                $value = $row->$col ?? '---';
+                $html .= '<td data-column="' . e($col) . '">' . e($value) . '</td>';
             }
             $html .= '<td class="text-nowrap">';
-            $html .= '<button class="btn btn-sm btn-outline-primary me-1" onclick="editRow(\'' . $tableName . '\', ' . $row->id . ')">';
+            $html .= '<button class="btn btn-sm btn-outline-primary me-1" onclick="editRow(\'' . e($tableName) . '\', ' . e($row->id) . ')">';
             $html .= '<i class="bi bi-pencil"></i></button>';
-            $html .= '<button class="btn btn-sm btn-outline-danger" onclick="deleteRow(\'' . $tableName . '\', ' . $row->id . ')">';
+            $html .= '<button class="btn btn-sm btn-outline-danger" onclick="deleteRow(\'' . e($tableName) . '\', ' . e($row->id) . ')">';
             $html .= '<i class="bi bi-trash"></i></button>';
             $html .= '</td>';
             $html .= '</tr>';

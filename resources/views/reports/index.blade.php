@@ -158,9 +158,8 @@
                 .then(html => {
                     modalBody.innerHTML = html;
                 })
-                .catch(error => {
+                .catch(() => {
                     modalBody.innerHTML = '<div class="alert alert-danger">Error al cargar los datos.</div>';
-                    console.error('Error:', error);
                 });
         }
 
@@ -199,7 +198,7 @@
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                     },
                     body: JSON.stringify(data)
                 })
@@ -215,7 +214,7 @@
                             btn.innerHTML = '<i class="bi bi-pencil"></i>';
                             btn.classList.replace('btn-success', 'btn-outline-primary');
                         } else {
-                            alert('Error: ' + res.message);
+                            window.i18n?.showAlert('Error: ' + res.message, 'error');
                         }
                     });
             } else {
@@ -238,7 +237,7 @@
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                 },
                 body: JSON.stringify({ id: id })
             })
@@ -247,7 +246,7 @@
                     if (res.success) {
                         document.getElementById(`row-${id}`).remove();
                     } else {
-                        alert('Error: ' + res.message);
+                        window.i18n?.showAlert('Error: ' + res.message, 'error');
                     }
                 });
         }

@@ -19,6 +19,9 @@
 </head>
 
 <body>
+    <noscript style="display:block;padding:20px;text-align:center;background:#dc3545;color:#fff;font-weight:bold;">
+        Este sitio requiere JavaScript para funcionar correctamente. Por favor, actívalo en tu navegador.
+    </noscript>
     <!-- Theme Toggle Button (Floating) -->
     <div class="floating-theme-toggle">
         <button class="theme-toggle-auth" id="theme-toggle" aria-label="Cambiar tema">
@@ -29,7 +32,7 @@
     <div class="auth-container">
         <div class="auth-card">
             <div class="logo-container">
-                <img id="auth-logo" src="{{ asset('images/logo-light.png') }}" alt="Logo Gobierno de Tabasco">
+                <img id="auth-logo" src="{{ asset('images/logo-light.png') }}" alt="Logo Gobierno de Tabasco" loading="lazy">
             </div>
 
             @yield('content')
@@ -66,8 +69,9 @@
             // Password Toggle Logic
             document.querySelectorAll('.toggle-password').forEach(button => {
                 button.addEventListener('click', function () {
-                    const input = this.previousElementSibling;
+                    const input = document.getElementById(this.dataset.target);
                     const icon = this.querySelector('i');
+                    if (!input) return;
 
                     if (input.type === 'password') {
                         input.type = 'text';

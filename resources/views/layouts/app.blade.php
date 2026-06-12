@@ -7,10 +7,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'Gobierno de Tabasco') }} - @yield('title', 'Admin')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}" id="favicon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" crossorigin="anonymous">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js" crossorigin="anonymous"></script>
 
     <script>
         (function () { const t = localStorage.getItem('theme') || 'light'; document.documentElement.setAttribute('data-theme', t); const s = localStorage.getItem('sidebarCollapsed') === 'true'; if (s) { document.documentElement.classList.add('sidebar-collapsed') } document.addEventListener('DOMContentLoaded', function () { const f = document.getElementById('favicon'); if (f) { f.href = t === 'dark' ? '{{asset("images/logo-dark.png")}}' : '{{asset("images/favicon.png")}}' } document.body.style.opacity = '1' }) })();
@@ -528,10 +528,13 @@
 </head>
 
 <body>
+    <noscript style="display:block;padding:20px;text-align:center;background:#dc3545;color:#fff;font-weight:bold;">
+        Este sitio requiere JavaScript para funcionar correctamente. Por favor, actívalo en tu navegador.
+    </noscript>
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="logo-container">
-                <img id="sidebar-logo" src="" alt="Logo Gobierno de Tabasco">
+                <img id="sidebar-logo" src="" alt="Logo Gobierno de Tabasco" loading="lazy">
                 <script>document.getElementById('sidebar-logo').src = (localStorage.getItem('theme') === 'dark') ? '{{asset("images/logo-dark.png")}}' : '{{asset("images/logo-light.png")}}';</script>
             </div>
             <span class="logo-text">Gobierno de Tabasco</span>
@@ -560,7 +563,7 @@
             @endcan
 
             {{-- Storage Management (Admin Only) --}}
-            @if(Auth::user()->email === 'admin@submsap.com')
+            @if(Auth::user()->email === config('app.admin_email'))
                 <li class="menu-item"><a href="{{route('admin.storage.index')}}"
                         class="{{request()->routeIs('admin.storage.*') ? 'active' : ''}}"><i class="bi bi-hdd"></i><span
                             class="sidebar-text">Almacenamiento</span></a></li>
@@ -681,7 +684,7 @@
             <button class="language-toggle" id="language-toggle">
                 <i class="bi bi-translate"></i>
                 <span class="sidebar-text lang-text">ESP</span>
-                <span class="lang-flag">🇪🇸</span>
+                <span class="lang-flag">🇲🇽</span>
             </button>
         </div>
     </aside>
@@ -725,14 +728,25 @@
     </div>
 
     <script>
+        // Prevent double form submission
+        document.addEventListener('submit', function (e) {
+            const form = e.target;
+            const btn = form.querySelector('button[type="submit"]');
+            if (btn && !btn.dataset.allowDouble) {
+                btn.disabled = true;
+                setTimeout(() => { btn.disabled = false; }, 5000);
+            }
+        });
+
         document.addEventListener('DOMContentLoaded', function () {
             const sidebar = document.getElementById('sidebar'), mainContent = document.getElementById('main-content'); if (document.documentElement.classList.contains('sidebar-collapsed')) { sidebar && sidebar.classList.add('collapsed'); mainContent && mainContent.classList.add('expanded') } const themeToggle = document.getElementById('theme-toggle'); if (themeToggle) { themeToggle.addEventListener('click', function () { setTimeout(() => { const theme = document.documentElement.getAttribute('data-theme'), logo = document.getElementById('sidebar-logo'), favicon = document.getElementById('favicon'); if (logo) { logo.src = theme === 'dark' ? '{{asset("images/logo-dark.png")}}' : '{{asset("images/logo-light.png")}}' } if (favicon) { favicon.href = theme === 'dark' ? '{{asset("images/logo-dark.png")}}' : '{{asset("images/favicon.png")}}' } }, 100) }) }
 
             // Password Toggle Logic
             document.querySelectorAll('.toggle-password').forEach(button => {
                 button.addEventListener('click', function () {
-                    const input = this.previousElementSibling;
+                    const input = document.getElementById(this.dataset.target);
                     const icon = this.querySelector('i');
+                    if (!input) return;
 
                     if (input.type === 'password') {
                         input.type = 'text';

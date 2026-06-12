@@ -28,11 +28,11 @@ Route::get('/', function () {
 
 // Authentication Routes
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [LoginController::class, 'login']);
+Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
-Route::post('/register', [RegisterController::class, 'register']);
+Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:3,60');
 
 // Admin Routes (Protected)
 Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->group(function () {
@@ -78,7 +78,7 @@ Route::middleware(['auth', 'user.enabled'])->group(function () {
 Route::middleware(['auth', 'user.enabled'])->group(function () {
     Route::get('/documents', [DocumentController::class, 'index'])->name('documents.index');
     Route::get('/documents/create', [DocumentController::class, 'create'])->name('documents.create');
-    Route::post('/documents', [DocumentController::class, 'store'])->name('documents.store');
+    Route::post('/documents', [DocumentController::class, 'store'])->name('documents.store')->middleware('throttle:10,1');
     Route::get('/documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
     Route::get('/documents/{document}/view', [DocumentController::class, 'view'])->name('documents.view');
     Route::get('/documents/{document}/public-view', [DocumentController::class, 'publicView'])->name('documents.publicView')->middleware('signed');
@@ -140,7 +140,13 @@ Route::middleware(['auth', 'user.enabled'])->prefix('oficios')->name('oficios.')
     Route::get('/horas-usadas-mes', [OficioController::class, 'getHorasUsadasMes'])->name('horas-usadas-mes');
     Route::get('/autoridades-pdf', [OficioController::class, 'getAutoridadesParaPDF'])->name('autoridades-pdf');
     Route::get('/{oficio}/generar-pdf', [OficioController::class, 'generarPDF'])->name('generar-pdf');
-    Route::resource('oficios', OficioController::class);
+    Route::get('/', [OficioController::class, 'index'])->name('index');
+    Route::get('/create', [OficioController::class, 'create'])->name('create');
+    Route::post('/', [OficioController::class, 'store'])->name('store');
+    Route::get('/{oficio}', [OficioController::class, 'show'])->name('show');
+    Route::get('/{oficio}/edit', [OficioController::class, 'edit'])->name('edit');
+    Route::put('/{oficio}', [OficioController::class, 'update'])->name('update');
+    Route::delete('/{oficio}', [OficioController::class, 'destroy'])->name('destroy');
 });
 
 // Autoridades Routes (Protected)
@@ -152,10 +158,8 @@ Route::middleware(['auth', 'user.enabled'])->prefix('autoridades')->name('autori
 });
 
 // Import Demo Routes
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'user.enabled'])->group(function () {
     Route::get('/import-demo', [ImportController::class, 'index'])->name('import.index');
-    Route::post('/import-demo/analyze', [ImportController::class, 'analyze'])->name('import.analyze');
-    Route::post('/import-demo/process', [ImportController::class, 'process'])->name('import.process');
     Route::post('/import-demo/paste', [ImportController::class, 'processPaste'])->name('import.paste');
     Route::delete('/import-demo/delete', [ImportController::class, 'destroy'])->name('import.destroy');
 

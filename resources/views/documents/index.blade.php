@@ -17,7 +17,7 @@
                 @endif
             </div>
             <div>
-                <a href="{{ route('oficios.oficios.index') }}" class="btn btn-outline-success me-2">
+                <a href="{{ route('oficios.index') }}" class="btn btn-outline-success me-2">
                     <i class="bi bi-file-earmark-text"></i> <span data-i18n="nav.oficios">Oficios</span>
                 </a>
                 <a href="{{ route('trash.index') }}" class="btn btn-outline-danger me-2">

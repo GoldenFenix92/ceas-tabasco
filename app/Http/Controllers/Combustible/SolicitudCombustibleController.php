@@ -61,9 +61,12 @@ class SolicitudCombustibleController extends Controller
             $actividades = json_decode($request->actividades, true);
             if (is_array($actividades)) {
                 foreach ($actividades as $index => $actividad) {
+                    if (!is_string($actividad) || trim($actividad) === '') {
+                        continue;
+                    }
                     \App\Models\ActividadSolicitud::create([
                         'solicitud_combustible_id' => $solicitud->id,
-                        'descripcion' => $actividad,
+                        'descripcion' => mb_substr(trim($actividad), 0, 500),
                         'orden' => $index,
                     ]);
                 }
@@ -72,14 +75,6 @@ class SolicitudCombustibleController extends Controller
 
         return redirect()->route('combustible.solicitudes.index')
             ->with('success', 'Solicitud de combustible creada exitosamente.');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
     }
 
     /**
@@ -129,9 +124,12 @@ class SolicitudCombustibleController extends Controller
             $actividades = json_decode($request->actividades, true);
             if (is_array($actividades)) {
                 foreach ($actividades as $index => $actividad) {
+                    if (!is_string($actividad) || trim($actividad) === '') {
+                        continue;
+                    }
                     \App\Models\ActividadSolicitud::create([
                         'solicitud_combustible_id' => $solicitud->id,
-                        'descripcion' => $actividad,
+                        'descripcion' => mb_substr(trim($actividad), 0, 500),
                         'orden' => $index,
                     ]);
                 }

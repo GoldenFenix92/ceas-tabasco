@@ -30,7 +30,7 @@
             <div class="input-group">
                 <input type="password" class="form-control @error('password') is-invalid @enderror" id="password"
                     name="password" required autocomplete="current-password">
-                <button class="btn btn-outline-secondary toggle-password" type="button">
+                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="password">
                     <i class="bi bi-eye"></i>
                 </button>
             </div>
