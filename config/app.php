@@ -120,6 +120,8 @@ return [
 
     'admin_email' => env('ADMIN_EMAIL', 'admin@submsap.com'),
 
+    'test_user_email' => env('TEST_USER_EMAIL', 'usuario@submsap.com'),
+
     'default_password' => env('APP_DEFAULT_PASSWORD', 'CEAS.DOMCCA'),
 
     'maintenance' => [

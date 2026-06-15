@@ -19,7 +19,56 @@
             </div>
         @endif
 
-        <div class="row">
+        {{-- Información de la conexión actual --}}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-hdd-network me-2"></i>Conexión a Base de Datos</h5>
+                </div>
+                <div class="card-body">
+                    @php
+                        $conn = config('database.default');
+                        $cfg = config("database.connections.$conn");
+                        $host = $cfg['host'] ?? 'N/A';
+                        $isRemote = !in_array($host, ['127.0.0.1', 'localhost', ''], true);
+                        $version = '';
+                        try { $version = \Illuminate\Support\Facades\DB::selectOne('SELECT VERSION() AS version')?->version ?? ''; } catch (\Exception) {}
+                    @endphp
+                    <div class="row">
+                        <div class="col-md-3">
+                            <strong>Driver:</strong>
+                            <span class="badge bg-primary">{{ $conn }}</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Host:</strong>
+                            {{ $host }}:{{ $cfg['port'] ?? 'N/A' }}
+                            @if($isRemote)
+                                <span class="badge bg-warning text-dark">Remoto</span>
+                            @else
+                                <span class="badge bg-success">Local</span>
+                            @endif
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Base de Datos:</strong>
+                            {{ $cfg['database'] ?? 'N/A' }}
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Usuario:</strong>
+                            {{ $cfg['username'] ?? 'N/A' }}
+                        </div>
+                        @if($version)
+                            <div class="col-12 mt-2">
+                                <strong>Versión:</strong> {{ $version }}
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
             <!-- Backup Section -->
             <div class="col-md-6 mb-4">
                 <div class="card h-100">
@@ -148,7 +197,7 @@
                             Esta acción eliminará <strong>TODOS</strong> los registros de la base de datos, excepto:
                         <ul>
                             <li>Cuenta de Administrador ({{ config('app.admin_email') }})</li>
-                            <li>Usuario de Prueba (test@submsap.com)</li>
+                            <li>Usuario de Prueba ({{ config('app.test_user_email') }})</li>
                         </ul>
                         <span class="text-danger fw-bold">Esta acción no se puede deshacer.</span>
                         </p>

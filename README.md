@@ -1,4 +1,4 @@
-# 🏛️ Sistema de Gestión - Gobierno de Tabasco
+# 🏛️ Sistema de Gestión Administrativa
 
 <div align="center">
 
@@ -8,7 +8,7 @@
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-**Sistema integral de gestión administrativa para el Gobierno del Estado de Tabasco**
+**Sistema integral de gestión administrativa con control de documentos, combustible, permisos y reportes**
 
 [Instalación](#-instalación) • [Características](#-características) • [Tecnologías](#-tecnologías) • [Configuración](#-configuración) • [Documentación](#-documentación)
 
@@ -134,18 +134,21 @@ npm install
 cp .env.example .env
 ```
 
-Edita el archivo `.env` y configura las credenciales de tu base de datos:
+Edita el archivo `.env` y configura las credenciales de tu base de datos. Revisa `.env.example` para ver todas las variables disponibles.
 
 ```env
-APP_NAME="Sistema Gobierno de Tabasco"
+APP_NAME="Sistema de Gestion"
 APP_URL=http://localhost:8000
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=submsap_domcca
+DB_DATABASE=nombre_de_tu_bd
 DB_USERNAME=root
-DB_PASSWORD=tu_contraseña_mysql
+DB_PASSWORD=
+
+ADMIN_EMAIL=admin@example.com
+APP_DEFAULT_PASSWORD=password_seguro
 ```
 
 ### 4. Generar Clave de Aplicación
@@ -156,10 +159,10 @@ php artisan key:generate
 
 ### 5. Crear la Base de Datos
 
-Crea una base de datos llamada `submsap_domcca` en MySQL:
+Crea una base de datos en MySQL con el nombre que configuraste en `.env`:
 
 ```sql
-CREATE DATABASE submsap_domcca CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE nombre_de_tu_bd CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ### 6. Ejecutar Migraciones y Seeders
@@ -276,27 +279,17 @@ tabasco-project/
 
 ## 👤 Credenciales de Prueba
 
-### Usuario Administrador
+Las credenciales por defecto se configuran via variables de entorno en `.env`:
 
-```
-Email:    admin@submsap.com
-Password: CEAS.DOMCCA
-```
-
-### Usuario de Prueba (Deshabilitado)
-
-```
-Email:    usuario@submsap.com
-Password: CEAS.DOMCCA
-Estado:   Requiere aprobación del administrador
-```
+| Variable | Valor por defecto | Descripción |
+|---|---|---|
+| `ADMIN_EMAIL` | `admin@submsap.com` | Correo del administrador |
+| `TEST_USER_EMAIL` | `usuario@submsap.com` | Correo del usuario de prueba |
+| `APP_DEFAULT_PASSWORD` | `CEAS.DOMCCA` | Contraseña para ambos usuarios |
 
 > [!CAUTION]
-> **IMPORTANTE**: Estas son credenciales de desarrollo. **NUNCA** las uses en producción.
-> 
-> Cambia las contraseñas inmediatamente después del primer inicio de sesión.
-> 
-> Para más información, consulta **[CREDENCIALES.md](CREDENCIALES.md)**
+> **IMPORTANTE**: Cambia estos valores en `.env` antes de usar en producción.
+> Consulta **[CREDENCIALES.md](CREDENCIALES.md)** para más detalles.
 
 ## 🎨 Personalización
 
@@ -388,7 +381,7 @@ php artisan view:cache
 
 ## 📚 Documentación
 
-- **[INSTRUCCIONES_RED_LOCAL.md](INSTRUCCIONES_RED_LOCAL.md)** - Guía completa para acceso en red local
+- **[DEVELOPER.md](DEVELOPER.md)** - Guía para desarrolladores
 - **[CREDENCIALES.md](CREDENCIALES.md)** - Credenciales de prueba y seguridad
 - **[Laravel Documentation](https://laravel.com/docs)** - Documentación oficial de Laravel
 - **[Bootstrap Documentation](https://getbootstrap.com/docs)** - Documentación de Bootstrap
@@ -457,15 +450,12 @@ Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más det
 ## 👥 Soporte
 
 Para soporte técnico o consultas:
-- **Email**: soporte@submsap.com
 - **Documentación**: Consulta los archivos .md en el repositorio
 
 ---
 
 <div align="center">
 
-**Desarrollado para el Gobierno del Estado de Tabasco**
-
-🏛️ **Sistema de Gestión Gubernamental** 🏛️
+🏛️ **Sistema de Gestión Administrativa** 🏛️
 
 </div>

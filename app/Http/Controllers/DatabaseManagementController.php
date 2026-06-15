@@ -12,28 +12,23 @@ class DatabaseManagementController extends Controller
 {
     public function index()
     {
-        // Get all tables and filter out system tables
+        // Get all tables and filter only those from current database
         $allTables = Schema::getTableListing();
-        $excludePatterns = ['phpmyadmin', 'information_schema', 'performance_schema', 'mysql', 'sys'];
+        $currentDb = config('database.connections.' . config('database.default') . '.database');
 
-        $tables = array_filter($allTables, function ($table) use ($excludePatterns) {
-            foreach ($excludePatterns as $pattern) {
-                if (stripos($table, $pattern) !== false) {
-                    return false;
-                }
-            }
-            return true;
-        });
-
-        // Remove database prefix from table names if present
-        $tables = array_map(function ($table) {
-            // If table name contains a dot, take only the part after the last dot
+        $tables = [];
+        foreach ($allTables as $table) {
             if (strpos($table, '.') !== false) {
-                $parts = explode('.', $table);
-                return end($parts);
+                [$db, $name] = explode('.', $table, 2);
+                if ($db === $currentDb) {
+                    $tables[] = $name;
+                }
+            } else {
+                $tables[] = $table;
             }
-            return $table;
-        }, $tables);
+        }
+
+        sort($tables);
 
         // Get existing backups (both files and directories)
         $backups = [];
@@ -263,48 +258,53 @@ class DatabaseManagementController extends Controller
 
     private function filterValidTables(array $tables): array
     {
-        $validTables = Schema::getTableListing();
-        return array_values(array_intersect($tables, $validTables));
+        $allTables = Schema::getTableListing();
+        $currentDb = config('database.connections.' . config('database.default') . '.database');
+
+        $normalized = [];
+        foreach ($allTables as $table) {
+            if (strpos($table, '.') !== false) {
+                [$db, $name] = explode('.', $table, 2);
+                if ($db === $currentDb) {
+                    $normalized[] = $name;
+                }
+            } else {
+                $normalized[] = $table;
+            }
+        }
+
+        return array_values(array_intersect($tables, $normalized));
     }
 
     public function reset()
     {
         $allTables = Schema::getTableListing();
+        $currentDb = config('database.connections.' . config('database.default') . '.database');
         $excludeTables = ['migrations', 'sessions', 'cache', 'cache_locks', 'jobs', 'failed_jobs'];
-        $excludePatterns = ['phpmyadmin', 'information_schema', 'performance_schema', 'mysql', 'sys', 'pma__'];
 
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
         foreach ($allTables as $table) {
-            // Remove database prefix from table name if present
+            // Only process tables from current database
             $cleanTableName = $table;
             if (strpos($table, '.') !== false) {
-                $parts = explode('.', $table);
-                $cleanTableName = end($parts);
+                [$db, $name] = explode('.', $table, 2);
+                if ($db !== $currentDb) {
+                    continue;
+                }
+                $cleanTableName = $name;
             }
 
             // Skip excluded tables
             if (in_array($cleanTableName, $excludeTables))
                 continue;
 
-            // Skip system tables by pattern
-            $skipTable = false;
-            foreach ($excludePatterns as $pattern) {
-                if (stripos($cleanTableName, $pattern) !== false) {
-                    $skipTable = true;
-                    break;
-                }
-            }
-            if ($skipTable)
-                continue;
-
             if ($cleanTableName === 'users') {
-                // Delete all except users with ID 1 and 2
+                // Delete all except admin and test users
                 DB::table('users')
                     ->whereNotIn('id', [1, 2])
                     ->delete();
             } else {
-                // Use the clean table name for the operation
                 DB::table($cleanTableName)->truncate();
             }
         }

@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DatabaseManagementController;
+use App\Http\Controllers\DatabaseAnalyzerController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
@@ -55,6 +56,12 @@ Route::middleware(['auth', 'user.enabled'])->prefix('admin')->name('admin.')->gr
     Route::post('/database/backup', [DatabaseManagementController::class, 'backup'])->name('database.backup')->middleware('permission:manage_database');
     Route::post('/database/restore', [DatabaseManagementController::class, 'restore'])->name('database.restore')->middleware('permission:manage_database');
     Route::delete('/database/reset', [DatabaseManagementController::class, 'reset'])->name('database.reset')->middleware('permission:manage_database');
+
+    // Database Analyzer
+    Route::get('/database/analyzer', [DatabaseAnalyzerController::class, 'index'])->name('database.analyzer')->middleware('permission:manage_database');
+    Route::post('/database/analyzer/scan', [DatabaseAnalyzerController::class, 'scan'])->name('database.analyzer.scan')->middleware('permission:manage_database');
+    Route::get('/database/analyzer/browse', [DatabaseAnalyzerController::class, 'browse'])->name('database.analyzer.browse')->middleware('permission:manage_database');
+    Route::post('/database/analyzer/analyze', [DatabaseAnalyzerController::class, 'analyze'])->name('database.analyzer.analyze')->middleware('permission:manage_database');
 
     // Storage Management
     Route::get('/storage', [\App\Http\Controllers\UserStorageController::class, 'index'])->name('storage.index');

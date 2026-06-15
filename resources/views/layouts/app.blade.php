@@ -621,16 +621,20 @@
             {{-- Configuration Module --}}
             @can('manage_database')
                 <li class="menu-item">
-                    <a href="#configSubmenu" data-bs-toggle="collapse"
-                        class="{{request()->routeIs('admin.database.*') ? 'active' : ''}}"><i class="bi bi-gear"></i><span
-                            class="sidebar-text" data-i18n="nav.configuration">Configuración</span><i
-                            class="bi bi-chevron-down ms-auto"></i></a>
-                    <div class="collapse {{request()->routeIs('admin.database.*') ? 'show' : ''}}" id="configSubmenu">
+        <a href="#configSubmenu" data-bs-toggle="collapse"
+            class="{{request()->routeIs('admin.database.*') ? 'active' : ''}}"><i class="bi bi-gear"></i><span
+                class="sidebar-text" data-i18n="nav.configuration">Configuración</span><i
+                class="bi bi-chevron-down ms-auto"></i></a>
+        <div class="collapse {{request()->routeIs('admin.database.*') ? 'show' : ''}} {{request()->routeIs('admin.database.analyzer*') ? 'show' : ''}}" id="configSubmenu">
                         <ul class="list-unstyled">
                             <li><a href="{{route('admin.database.index')}}"
-                                    class="{{request()->routeIs('admin.database.*') ? 'active' : ''}}"><i
+                                    class="{{request()->routeIs('admin.database.index') || request()->routeIs('admin.database.backup') || request()->routeIs('admin.database.restore') || request()->routeIs('admin.database.reset') ? 'active' : ''}}"><i
                                         class="bi bi-database"></i><span class="sidebar-text"
                                         data-i18n="nav.databaseManagement">Gestión de Base de Datos</span></a></li>
+                            <li><a href="{{route('admin.database.analyzer')}}"
+                                    class="{{request()->routeIs('admin.database.analyzer*') ? 'active' : ''}}"><i
+                                        class="bi bi-search-heart"></i><span class="sidebar-text"
+                                        data-i18n="nav.dbAnalyzer">Analizador de DB</span></a></li>
                         </ul>
                     </div>
                 </li>

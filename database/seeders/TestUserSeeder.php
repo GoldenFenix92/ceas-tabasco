@@ -15,7 +15,7 @@ class TestUserSeeder extends Seeder
 
         User::create([
             'name' => 'Usuario',
-            'email' => 'usuario@submsap.com',
+            'email' => config('app.test_user_email'),
             'password' => Hash::make(config('app.default_password')),
             'enabled' => false,
             'role_id' => $basicRole?->id,
