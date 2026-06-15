@@ -24,34 +24,34 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header bg-info text-white">
-                    <h5 class="mb-0"><i class="bi bi-hdd-network me-2"></i>Conexión Actual</h5>
+                    <h5 class="mb-0"><i class="bi bi-hdd-network me-2"></i><span data-i18n="database.currentConnection">Conexión Actual</span></h5>
                 </div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-3">
-                            <strong>Driver:</strong>
+                            <strong data-i18n="database.driver">Driver:</strong>
                             <span class="badge bg-primary">{{ $dbInfo['driver'] }}</span>
                         </div>
                         <div class="col-md-3">
-                            <strong>Host:</strong>
+                            <strong data-i18n="database.host">Host:</strong>
                             {{ $dbInfo['host'] }}:{{ $dbInfo['port'] }}
                             @if($dbInfo['is_remote'])
-                                <span class="badge bg-warning text-dark">Remoto</span>
+                                <span class="badge bg-warning text-dark" data-i18n="database.remote">Remoto</span>
                             @else
-                                <span class="badge bg-success">Local</span>
+                                <span class="badge bg-success" data-i18n="database.local">Local</span>
                             @endif
                         </div>
                         <div class="col-md-3">
-                            <strong>Base de Datos:</strong>
+                            <strong data-i18n="database.dbName">Base de Datos:</strong>
                             {{ $dbInfo['database'] }}
                         </div>
                         <div class="col-md-3">
-                            <strong>Usuario:</strong>
+                            <strong data-i18n="database.username">Usuario:</strong>
                             {{ $dbInfo['username'] }}
                         </div>
                         @if($dbInfo['version'])
                             <div class="col-12 mt-2">
-                                <strong>Versión del Servidor:</strong>
+                                <strong data-i18n="database.serverVersion">Versión del Servidor:</strong>
                                 {{ $dbInfo['version'] }}
                             </div>
                         @endif
@@ -66,26 +66,26 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header bg-secondary text-white">
-                    <h5 class="mb-0"><i class="bi bi-search me-2"></i>Rastrear Archivos de Respaldo</h5>
+                    <h5 class="mb-0"><i class="bi bi-search me-2"></i><span data-i18n="dbAnalyzer.scanBackupFiles">Rastrear Archivos de Respaldo</span></h5>
                 </div>
                 <div class="card-body">
                     <form method="POST" action="{{ route('admin.database.analyzer.scan') }}" class="row g-3 align-items-end">
                         @csrf
                         <div class="col-md-8">
-                            <label for="path" class="form-label">Ruta Personalizada (opcional)</label>
+                            <label for="path" class="form-label" data-i18n="dbAnalyzer.customPath">Ruta Personalizada (opcional)</label>
                             <div class="input-group">
                                 <input type="text" class="form-control" id="path" name="path"
-                                    placeholder="Ej: C:\respaldos\ o /home/user/backups/"
+                                    placeholder="" data-i18n-placeholder="dbAnalyzer.pathPlaceholder"
                                     value="{{ $selectedPath ?? '' }}">
-                                <button type="button" class="btn btn-outline-secondary" id="btnBrowse" title="Examinar">
+                                <button type="button" class="btn btn-outline-secondary" id="btnBrowse" title="" data-i18n-title="dbAnalyzer.browse">
                                     <i class="bi bi-folder2-open"></i>
                                 </button>
                             </div>
-                            <div class="form-text">Deja vacío para buscar en los respaldos del sistema.</div>
+                            <div class="form-text" data-i18n="dbAnalyzer.pathHelp">Deja vacío para buscar en los respaldos del sistema.</div>
                         </div>
                         <div class="col-md-4">
                             <button type="submit" class="btn btn-secondary w-100">
-                                <i class="bi bi-search me-2"></i>Rastrear Archivos
+                                <i class="bi bi-search me-2"></i><span data-i18n="dbAnalyzer.scanFiles">Rastrear Archivos</span>
                             </button>
                         </div>
                     </form>
@@ -100,11 +100,11 @@
             <div class="col-12">
                 <div class="card border-primary">
                     <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0"><i class="bi bi-file-earmark-bar-graph me-2"></i>Análisis: {{ $analysis['file_name'] }}</h5>
+                        <h5 class="mb-0"><i class="bi bi-file-earmark-bar-graph me-2"></i><span data-i18n="dbAnalyzer.analysis">Análisis:</span> {{ $analysis['file_name'] }}</h5>
                         <div>
                             <span class="badge bg-body-secondary text-dark-emphasis me-2">{{ strtoupper($analysis['extension']) }}</span>
                             <span class="badge bg-body-secondary text-dark-emphasis">{{ $analysis['file_size'] }}</span>
-                            <a href="{{ route('admin.database.analyzer') }}" class="btn btn-sm btn-outline-light ms-2" title="Limpiar análisis">
+                            <a href="{{ route('admin.database.analyzer') }}" class="btn btn-sm btn-outline-light ms-2" title="" data-i18n-title="dbAnalyzer.clearAnalysis">
                                 <i class="bi bi-x-lg"></i>
                             </a>
                         </div>
@@ -114,19 +114,19 @@
                             <div class="col-md-4">
                                 <div class="border rounded p-3 text-center bg-body-tertiary">
                                     <h3 class="mb-0 text-primary">{{ $analysis['total_tables'] }}</h3>
-                                    <small class="text-body-secondary">Tablas</small>
+                                    <small class="text-body-secondary" data-i18n="dbAnalyzer.tables">Tablas</small>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="border rounded p-3 text-center bg-body-tertiary">
                                     <h3 class="mb-0 text-success">{{ $analysis['total_rows'] }}</h3>
-                                    <small class="text-body-secondary">Registros</small>
+                                    <small class="text-body-secondary" data-i18n="dbAnalyzer.records">Registros</small>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="border rounded p-3 text-center bg-body-tertiary">
                                     <h3 class="mb-0 text-info">{{ $analysis['total_lines'] }}</h3>
-                                    <small class="text-body-secondary">Líneas</small>
+                                    <small class="text-body-secondary" data-i18n="dbAnalyzer.lines">Líneas</small>
                                 </div>
                             </div>
                         </div>
@@ -135,12 +135,12 @@
                             <div class="card mb-3">
                                 <div class="card-header d-flex justify-content-between align-items-center">
                                     <strong><i class="bi bi-table me-2"></i>{{ $table['name'] }}</strong>
-                                    <span class="badge bg-primary">{{ $table['row_count'] }} registros</span>
+                                    <span class="badge bg-primary"><span data-i18n="dbAnalyzer.records">registros</span>: {{ $table['row_count'] }}</span>
                                 </div>
                                 <div class="card-body">
                                     @if($table['create_sql'])
                                         <div class="mb-3">
-                                            <label class="form-label fw-bold">Estructura (CREATE TABLE):</label>
+                                            <label class="form-label fw-bold" data-i18n="dbAnalyzer.structure">Estructura (CREATE TABLE):</label>
                                             <pre class="bg-dark text-light p-3 rounded"
                                                 style="max-height: 200px; overflow-y: auto; font-size: 0.8rem;"><code>{{ $table['create_sql'] }}</code></pre>
                                         </div>
@@ -148,7 +148,7 @@
 
                                     @if(!empty($table['columns']))
                                         <div class="mb-2">
-                                            <label class="form-label fw-bold">Columnas ({{ count($table['columns']) }}):</label>
+                                            <label class="form-label fw-bold"><span data-i18n="dbAnalyzer.columns">Columnas</span> ({{ count($table['columns']) }}):</label>
                                             <div class="d-flex flex-wrap gap-1">
                                                 @foreach($table['columns'] as $col)
                                                     <span class="badge bg-secondary">{{ $col }}</span>
@@ -159,7 +159,7 @@
 
                                     @if(!empty($table['sample_data']))
                                         <div class="mt-2">
-                                            <label class="form-label fw-bold">Datos de muestra:</label>
+                                            <label class="form-label fw-bold" data-i18n="dbAnalyzer.sampleData">Datos de muestra:</label>
                                             <div class="table-responsive">
                                                 <table class="table table-sm table-bordered table-striped">
                                                     <thead class="table-dark">
@@ -197,9 +197,9 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0"><i class="bi bi-files me-2"></i>Archivos Encontrados ({{ count($files) }})</h5>
-                        <a href="{{ route('admin.database.analyzer') }}" class="btn btn-sm btn-outline-light" title="Limpiar búsqueda">
-                            <i class="bi bi-x-lg"></i> Limpiar
+                        <h5 class="mb-0"><i class="bi bi-files me-2"></i><span data-i18n="dbAnalyzer.filesFound">Archivos Encontrados</span> ({{ count($files) }})</h5>
+                        <a href="{{ route('admin.database.analyzer') }}" class="btn btn-sm btn-outline-light" title="" data-i18n-title="dbAnalyzer.clearSearch">
+                            <i class="bi bi-x-lg"></i> <span data-i18n="dbAnalyzer.clear">Limpiar</span>
                         </a>
                     </div>
                     <div class="card-body">
@@ -207,11 +207,11 @@
                             <table class="table table-hover">
                                 <thead>
                                     <tr>
-                                        <th>Archivo</th>
-                                        <th>Tamaño</th>
-                                        <th>Fecha</th>
-                                        <th>Origen</th>
-                                        <th>Acción</th>
+                                        <th data-i18n="dbAnalyzer.file">Archivo</th>
+                                        <th data-i18n="dbAnalyzer.size">Tamaño</th>
+                                        <th data-i18n="dbAnalyzer.date">Fecha</th>
+                                        <th data-i18n="dbAnalyzer.origin">Origen</th>
+                                        <th data-i18n="dbAnalyzer.action">Acción</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -225,9 +225,9 @@
                                             <td>{{ $file['date'] }}</td>
                                             <td>
                                                 @if($file['source'] === 'storage')
-                                                    <span class="badge bg-info">Sistema</span>
+                                                    <span class="badge bg-info" data-i18n="dbAnalyzer.system">Sistema</span>
                                                 @else
-                                                    <span class="badge bg-warning text-dark">Personalizado</span>
+                                                    <span class="badge bg-warning text-dark" data-i18n="dbAnalyzer.custom">Personalizado</span>
                                                 @endif
                                             </td>
                                             <td>
@@ -236,7 +236,7 @@
                                                     <input type="hidden" name="file_path" value="{{ $file['path'] }}">
                                                     <input type="hidden" name="source" value="{{ $file['source'] }}">
                                                     <button type="submit" class="btn btn-sm btn-primary">
-                                                        <i class="bi bi-graph-up"></i> Analizar
+                                                        <i class="bi bi-graph-up"></i> <span data-i18n="dbAnalyzer.analyze">Analizar</span>
                                                     </button>
                                                 </form>
                                             </td>
@@ -253,7 +253,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="alert alert-warning">
-                    <i class="bi bi-exclamation-triangle me-2"></i>No se encontraron archivos SQL o CSV en la ruta especificada.
+                    <i class="bi bi-exclamation-triangle me-2"></i><span data-i18n="dbAnalyzer.noFilesFound">No se encontraron archivos SQL o CSV en la ruta especificada.</span>
                 </div>
             </div>
         </div>
@@ -266,33 +266,33 @@
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-secondary text-white">
-                <h5 class="modal-title"><i class="bi bi-folder2-open me-2"></i>Explorador de Archivos</h5>
+                <h5 class="modal-title"><i class="bi bi-folder2-open me-2"></i><span data-i18n="dbAnalyzer.fileBrowser">Explorador de Archivos</span></h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <nav aria-label="breadcrumb" class="mb-3">
                     <ol class="breadcrumb mb-0" id="browserBreadcrumb">
-                        <li class="breadcrumb-item"><a href="#" data-path="">Raíz</a></li>
+                        <li class="breadcrumb-item"><a href="#" data-path="" data-i18n="dbAnalyzer.root">Raíz</a></li>
                     </ol>
                 </nav>
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Ruta actual:</label>
+                    <label class="form-label fw-bold" data-i18n="dbAnalyzer.currentPath">Ruta actual:</label>
                     <input type="text" class="form-control font-monospace" id="browserCurrentPath" readonly>
                 </div>
                 <div class="table-responsive border rounded" style="max-height: 400px;">
                     <table class="table table-hover mb-0" id="browserTable">
                         <thead class="table-dark">
                             <tr>
-                                <th>Nombre</th>
-                                <th>Tipo</th>
-                                <th>Tamaño</th>
+                                <th data-i18n="dbAnalyzer.name">Nombre</th>
+                                <th data-i18n="dbAnalyzer.type">Tipo</th>
+                                <th data-i18n="dbAnalyzer.size">Tamaño</th>
                             </tr>
                         </thead>
                         <tbody id="browserBody">
                             <tr>
                                 <td colspan="3" class="text-center text-body-secondary py-4">
                                     <div class="spinner-border spinner-border-sm me-2" role="status"></div>
-                                    Cargando...
+                                    <span data-i18n="dbAnalyzer.loading">Cargando...</span>
                                 </td>
                             </tr>
                         </tbody>
@@ -300,9 +300,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><span data-i18n="dbAnalyzer.cancel">Cancelar</span></button>
                 <button type="button" class="btn btn-primary" id="btnSelectPath">
-                    <i class="bi bi-check-lg me-1"></i>Seleccionar Ruta
+                    <i class="bi bi-check-lg me-1"></i><span data-i18n="dbAnalyzer.selectPath">Seleccionar Ruta</span>
                 </button>
             </div>
         </div>
@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     function loadPath(dirPath) {
-        browserBody.innerHTML = '<tr><td colspan="3" class="text-center text-body-secondary py-4"><div class="spinner-border spinner-border-sm me-2" role="status"></div>Cargando...</td></tr>';
+        browserBody.innerHTML = '<tr><td colspan="3" class="text-center text-body-secondary py-4"><div class="spinner-border spinner-border-sm me-2" role="status"></div>' + i18n.t('dbAnalyzer.loading') + '</td></tr>';
 
         const params = new URLSearchParams();
         if (dirPath) params.set('path', dirPath);
@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Breadcrumb
                 var crumbs = data.current ? data.current.split(/[\\\/]/).filter(Boolean) : [];
-                var html = '<li class="breadcrumb-item"><a href="#" data-path="">Raíz</a></li>';
+                var html = '<li class="breadcrumb-item"><a href="#" data-path="">' + i18n.t('dbAnalyzer.root') + '</a></li>';
                 var cumPath = '';
                 crumbs.forEach(function (part) {
                     cumPath += part + '\\';
@@ -359,14 +359,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Files and folders
                 if (!data.entries || data.entries.length === 0) {
-                    browserBody.innerHTML = '<tr><td colspan="3" class="text-center text-body-secondary py-4">No hay archivos SQL/CSV en esta ubicación.</td></tr>';
+                    browserBody.innerHTML = '<tr><td colspan="3" class="text-center text-body-secondary py-4">' + i18n.t('dbAnalyzer.noFilesHere') + '</td></tr>';
                     return;
                 }
 
                 var rows = '';
                 data.entries.forEach(function (entry) {
                     var icon = entry.type === 'dir' ? 'folder' : 'file-earmark-code';
-                    var typeLabel = entry.type === 'dir' ? 'Carpeta' : 'Archivo';
+                    var typeLabel = entry.type === 'dir' ? i18n.t('dbAnalyzer.folder') : i18n.t('dbAnalyzer.file');
                     var sizeStr = '';
                     if (entry.size !== undefined) {
                         sizeStr = entry.size > 1024 ? (entry.size / 1024).toFixed(2) + ' KB' : entry.size + ' B';
@@ -386,9 +386,9 @@ document.addEventListener('DOMContentLoaded', function () {
                         this.classList.add('table-active');
                         selectedPath = this.dataset.path;
                         if (this.dataset.type === 'dir') {
-                            btnSelectPath.textContent = 'Abrir Carpeta';
+                            btnSelectPath.textContent = i18n.t('dbAnalyzer.openFolder');
                         } else {
-                            btnSelectPath.textContent = 'Seleccionar Archivo';
+                            btnSelectPath.textContent = i18n.t('dbAnalyzer.selectFile');
                         }
                     });
                     row.addEventListener('dblclick', function () {
@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
             })
             .catch(function () {
-                browserBody.innerHTML = '<tr><td colspan="3" class="text-danger text-center py-4">Error al conectar con el servidor.</td></tr>';
+                browserBody.innerHTML = '<tr><td colspan="3" class="text-danger text-center py-4">' + i18n.t('dbAnalyzer.serverError') + '</td></tr>';
             });
     }
 

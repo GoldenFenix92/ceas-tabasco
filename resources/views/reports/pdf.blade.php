@@ -83,7 +83,7 @@
         }
 
         /* ========================================== */
-        /* 🎯 ANCHOS Y ALINEACIONES POR COLUMNA */
+        /* >> ANCHOS Y ALINEACIONES POR COLUMNA */
         /* ========================================== */
 
         /* Primera columna (N°) - 2% CENTRADO */
@@ -135,7 +135,7 @@
             padding-left: 3px;
         }
 
-        /* TOTAL: 2% + 12% + 15% + 15% + 40% + 16% = 100% ✓ */
+        /* TOTAL: 2% + 12% + 15% + 15% + 40% + 16% = 100% */
     </style>
 </head>
 

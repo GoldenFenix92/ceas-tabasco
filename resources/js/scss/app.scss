@@ -208,6 +208,11 @@ p {
                 .lang-flag {
                     margin-left: 0;
                 }
+
+                .lang-flag svg {
+                    width: 1.25rem;
+                    height: auto;
+                }
             }
         }
     }
@@ -316,8 +321,14 @@ p {
             }
 
             .lang-flag {
-                font-size: 1.25rem;
+                display: inline-flex;
+                align-items: center;
                 flex-shrink: 0;
+            }
+
+            .lang-flag svg {
+                width: 1.25rem;
+                height: auto;
             }
         }
     }
