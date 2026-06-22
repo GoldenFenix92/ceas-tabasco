@@ -25,9 +25,9 @@
         }
 
         .half {
-            width: 47%;
+            width: 48%;
             float: left;
-            padding: 0 0.2cm;
+            padding: 0 0.15cm;
         }
 
         .half:first-child {
@@ -36,7 +36,7 @@
         }
 
         .half:last-child {
-            padding-left: 0.2cm;
+            padding-left: 0.15cm;
         }
 
         .header-logos {
@@ -81,6 +81,12 @@
 
         .field-label {
             font-weight: bold;
+        }
+
+        .field-line {
+            border-bottom: 1px solid #000;
+            display: inline-block;
+            font-size: 8pt;
         }
 
         .asunto-contenido {
@@ -189,22 +195,16 @@
 
                 <table style="width: 100%; border: none; margin: 4px 0;">
                     <tr>
-                        <td style="border: none; width: 33%; padding: 0; text-align: left;">
+                        <td style="border: none; width: 50%; padding: 0; text-align: left;">
                             <span class="field-label">FECHA:</span>
                             <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 45px);">
                                 {{ $correspondencia->fecha->format('d/m/Y') }}
                             </span>
                         </td>
-                        <td style="border: none; width: 33%; padding: 0; text-align: left;">
+                        <td style="border: none; width: 50%; padding: 0; text-align: left;">
                             <span class="field-label">TIPO:</span>
                             <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 35px);">
                                 {{ $correspondencia->tipo ?? '' }}
-                            </span>
-                        </td>
-                        <td style="border: none; width: 34%; padding: 0; text-align: left;">
-                            <span class="field-label">FOLIO:</span>
-                            <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 40px);">
-                                {{ $correspondencia->folio }}
                             </span>
                         </td>
                     </tr>
@@ -224,7 +224,17 @@
                     </span>
                 </div>
 
-                <div class="asunto-contenido">{{ $correspondencia->asunto_completo ?? '' }}</div>
+                @if($correspondencia->asunto_completo)
+                    <div class="asunto-contenido">{{ $correspondencia->asunto_completo }}</div>
+                @else
+                    <div class="field-row">
+                        <span class="field-label">ASUNTO:</span>
+                        <span class="field-line" style="width: calc(100% - 55px);"></span>
+                    </div>
+                    <div class="field-row" style="margin-top: 2px;">
+                        <span class="field-line" style="width: 100%;"></span>
+                    </div>
+                @endif
 
                 <table class="turnados">
                     <thead>
