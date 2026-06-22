@@ -61,8 +61,8 @@ Homestead.yaml
 *.tmp
 *.bak
 *.old
+public/translations_backup.json
 
-# Optional: Scripts personales (descomenta si no quieres subirlos)
-# iniciar_servidor.bat
-# iniciar_servidor.ps1
-# fix_db_schema.php
+# Database backups (generados por la app)
+/storage/backups
+/storage/app/backups

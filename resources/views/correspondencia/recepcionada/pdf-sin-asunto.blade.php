@@ -8,13 +8,13 @@
     <style>
         @page {
             size: letter landscape;
-            margin: 0.5cm;
+            margin: 0.35cm;
         }
 
         body {
             font-family: Arial, sans-serif;
-            font-size: 8pt;
-            line-height: 1.3;
+            font-size: 6.5pt;
+            line-height: 1.15;
             color: #000;
             margin: 0;
             padding: 0;
@@ -27,7 +27,7 @@
         .half {
             width: 47%;
             float: left;
-            padding: 0 0.3cm;
+            padding: 0 0.2cm;
         }
 
         .half:first-child {
@@ -36,12 +36,12 @@
         }
 
         .half:last-child {
-            padding-left: 0.3cm;
+            padding-left: 0.2cm;
         }
 
         .header-logos {
             width: 100%;
-            margin-bottom: 5px;
+            margin-bottom: 2px;
         }
 
         .header-logos table {
@@ -51,128 +51,107 @@
 
         .header-logos td {
             border: none;
-            vertical-align: top;
+            vertical-align: middle;
             padding: 0;
         }
 
         .logo {
-            width: 60px;
+            width: 45px;
             height: auto;
         }
 
         .header-text {
             text-align: center;
-            font-size: 7pt;
+            font-size: 5.5pt;
             font-weight: bold;
-            line-height: 1.2;
+            line-height: 1.1;
         }
 
         .title {
             text-align: center;
-            font-size: 8pt;
+            font-size: 6.5pt;
             font-weight: bold;
-            margin: 5px 0;
+            margin: 2px 0;
         }
 
         .field-row {
-            margin: 10px 0;
-            font-size: 7pt;
+            margin: 3px 0;
+            font-size: 6.5pt;
         }
 
         .field-label {
             font-weight: bold;
-            display: inline-block;
-        }
-
-        .field-line {
-            border-bottom: 1px solid #000;
-            display: inline-block;
-            font-size: 10pt;
-            /* Tamaño de letra modificado */
         }
 
         .asunto-contenido {
             text-align: center;
-            font-size: 12pt;
+            font-size: 8pt;
             font-weight: bold;
-            margin: 10px 0 15px 0;
+            margin: 3px 0 4px 0;
+            padding: 2px 0;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
         }
 
         table.turnados {
-            width: 99%;
+            width: 100%;
             border-collapse: collapse;
-            margin: 8px 0 5px 0;
-            font-size: 7pt;
+            margin: 2px 0 2px 0;
+            font-size: 5.5pt;
         }
 
         table.turnados th {
             background-color: #9D2449;
             color: white;
             border: 1px solid #000;
-            padding: 5px 2px;
+            padding: 2px 1px;
             text-align: center;
             font-weight: bold;
+            font-size: 5.5pt;
         }
 
         table.turnados td {
             border: 1px solid #000;
-            padding: 10px 2px;
+            padding: 2px 1px;
             text-align: center;
         }
 
         table.turnados td:first-child {
             text-align: left;
-            padding-left: 3px;
+            padding-left: 2px;
             font-size: 5pt;
         }
 
-        .checkbox {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border: 1px solid #000;
-            background: white;
-        }
-
-        .checkbox.checked::before {
-            content: 'X';
-            font-size: 7pt;
-            font-weight: bold;
-            position: relative;
-            top: -2px;
-            left: 1px;
-        }
-
         .comentario {
-            margin: 8px 0 5px 0;
+            margin: 2px 0;
         }
 
         .comentario-label {
             font-weight: bold;
-            font-size: 7pt;
-            margin-bottom: 2px;
+            font-size: 6pt;
         }
 
         .comentario-line {
             border-bottom: 1px solid #000;
-            height: 12px;
-            margin: 2px 0;
+            height: 8px;
+            margin: 1px 0;
         }
 
-        .firma {
-            margin-top: 10px;
-            text-align: left;
+        .firma-area {
+            text-align: center;
+            margin-top: 3px;
         }
 
         .firma-label {
             font-weight: bold;
-            font-size: 7pt;
+            font-size: 6pt;
         }
 
         .firma-line {
             border-bottom: 1px solid #000;
-            width: 120px;
-            margin-top: 2px;
+            width: 160px;
+            margin: 0 auto;
+            height: 18px;
         }
 
         .clear {
@@ -208,40 +187,43 @@
 
                 <div class="title">CONTROL DE CORRESPONDENCIA RECEPCIONADA {{ now()->year }}</div>
 
-                <table style="width: 99%; border: none; margin: 15px 0;">
+                <table style="width: 100%; border: none; margin: 4px 0;">
                     <tr>
                         <td style="border: none; width: 33%; padding: 0; text-align: left;">
                             <span class="field-label">FECHA:</span>
-                            <span class="field-line" style="width: calc(100% - 50px); display: inline-block;"></span>
+                            <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 45px);">
+                                {{ $correspondencia->fecha->format('d/m/Y') }}
+                            </span>
                         </td>
                         <td style="border: none; width: 33%; padding: 0; text-align: left;">
                             <span class="field-label">TIPO:</span>
-                            <span class="field-line" style="width: calc(100% - 40px); display: inline-block;"></span>
+                            <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 35px);">
+                                {{ $correspondencia->tipo ?? '' }}
+                            </span>
                         </td>
                         <td style="border: none; width: 34%; padding: 0; text-align: left;">
                             <span class="field-label">FOLIO:</span>
-                            <span class="field-line" style="width: calc(100% - 50px); display: inline-block;"></span>
+                            <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 40px);">
+                                {{ $correspondencia->folio }}
+                            </span>
                         </td>
                     </tr>
                 </table>
 
                 <div class="field-row">
                     <span class="field-label">DE:</span>
-                    <span class="field-line" style="width: calc(99% - 25px); display: inline-block;">
+                    <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 22px);">
                         {{ $correspondencia->remitente ? $correspondencia->remitente->nombre : '' }}
                     </span>
                 </div>
 
                 <div class="field-row">
                     <span class="field-label">PARA:</span>
-                    <span class="field-line" style="width: calc(99% - 40px); display: inline-block;">
+                    <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 35px);">
                         {{ $correspondencia->destinatario ? $correspondencia->destinatario->nombre : '' }}
                     </span>
                 </div>
 
-                <div class="field-row">
-                    <span class="field-label">ASUNTO:</span>
-                </div>
                 <div class="asunto-contenido">{{ $correspondencia->asunto_completo ?? '' }}</div>
 
                 <table class="turnados">
@@ -256,9 +238,6 @@
                     </thead>
                     <tbody>
                         @foreach($turnadosDisponibles as $turnado)
-                            @php
-                                $marcado = $turnadosMarcados->get($turnado);
-                            @endphp
                             <tr>
                                 <td>{{ $turnado }}</td>
                                 <td></td>
@@ -274,13 +253,11 @@
                     <div class="comentario-label">COMENTARIO:</div>
                     <div class="comentario-line">{{ $correspondencia->comentario }}</div>
                     <div class="comentario-line"></div>
-                    <div class="comentario-line"></div>
                 </div>
 
-                <!-- FIRMA CENTRADA -->
-                <div style="text-align: center; margin-top: 30px;">
-                    <div style="font-weight: bold; font-size: 7pt; margin-bottom: 5px;">FIRMA:</div>
-                    <div style="border-bottom: 1px solid #000; width: 200px; margin: 0 auto; height: 40px;"></div>
+                <div class="firma-area">
+                    <div class="firma-label">FIRMA:</div>
+                    <div class="firma-line"></div>
                 </div>
             </div>
         @endfor

@@ -27,6 +27,16 @@
             </button>
         </div>
         <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" id="busquedaCorrespondencia"
+                            placeholder="Buscar por folio, remitente, destinatario, asunto..."
+                            oninput="filtrarCorrespondencia(this.value)">
+                    </div>
+                </div>
+            </div>
             <div class="table-responsive">
                 <table class="table table-hover">
                     <thead>
@@ -289,6 +299,36 @@
                     // Por ahora, simplemente redirigiremos
                     window.location.href = `/correspondencia/recepcionada/${id}/edit`;
                 });
+        }
+
+        // Filtro dinámico de búsqueda
+        function filtrarCorrespondencia(valor) {
+            const termino = valor.toLowerCase().trim();
+            const tbody = document.querySelector('.table-hover tbody');
+            if (!tbody) return;
+            const trs = tbody.querySelectorAll('tr');
+            let visibles = 0;
+            trs.forEach(tr => {
+                if (tr.querySelector('td[colspan]')) {
+                    tr.style.display = !termino ? '' : 'none';
+                    return;
+                }
+                const texto = tr.textContent.toLowerCase();
+                const coincide = !termino || texto.includes(termino);
+                tr.style.display = coincide ? '' : 'none';
+                if (coincide) visibles++;
+            });
+            const emptyRow = tbody.querySelector('tr.empty-search');
+            if (!visibles && trs.length > 0) {
+                if (!emptyRow) {
+                    const row = document.createElement('tr');
+                    row.className = 'empty-search';
+                    row.innerHTML = '<td colspan="6" class="text-center text-muted">Sin resultados</td>';
+                    tbody.appendChild(row);
+                }
+            } else if (emptyRow) {
+                emptyRow.remove();
+            }
         }
 
         // Variable global para almacenar ID de correspondencia

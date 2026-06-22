@@ -26,6 +26,15 @@
             </button>
         </div>
         <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" id="busquedaGestionDatos"
+                            placeholder="Buscar en todas las pestañas..." oninput="filtrarGestionDatos(this.value)">
+                    </div>
+                </div>
+            </div>
             <!-- Tabs -->
             <ul class="nav nav-tabs mb-3" role="tablist">
                 <li class="nav-item" role="presentation">
@@ -445,6 +454,34 @@
                 });
             }
         });
+
+        // Filtro dinámico de búsqueda
+        function filtrarGestionDatos(valor) {
+            const termino = valor.toLowerCase().trim();
+            document.querySelectorAll('.tab-pane table tbody').forEach(tbody => {
+                const trs = tbody.querySelectorAll('tr');
+                let visibles = 0;
+                trs.forEach(tr => {
+                    if (tr.querySelector('td[colspan]')) return;
+                    const texto = tr.textContent.toLowerCase();
+                    const coincide = !termino || texto.includes(termino);
+                    tr.style.display = coincide ? '' : 'none';
+                    if (coincide) visibles++;
+                });
+                const emptyRow = tbody.querySelector('tr.empty-search');
+                if (!visibles && trs.length > 0) {
+                    if (!emptyRow) {
+                        const colspan = trs[0].querySelectorAll('td').length || 5;
+                        const row = document.createElement('tr');
+                        row.className = 'empty-search';
+                        row.innerHTML = `<td colspan="${colspan}" class="text-center text-muted">Sin resultados</td>`;
+                        tbody.appendChild(row);
+                    }
+                } else if (emptyRow) {
+                    emptyRow.remove();
+                }
+            });
+        }
 
         // Function to sort by ID
         function sortById(type) {
