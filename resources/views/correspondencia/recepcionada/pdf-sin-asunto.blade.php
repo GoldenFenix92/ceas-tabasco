@@ -6,28 +6,28 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Correspondencia {{ $correspondencia->folio }}</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
         @page {
             size: letter landscape;
-            margin: 0.35cm;
+            margin: 0.5cm;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            font-size: 6.5pt;
-            line-height: 1.15;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8pt;
+            line-height: 1.3;
             color: #000;
             margin: 0;
             padding: 0;
         }
 
-        .container {
-            width: 100%;
-        }
+        .container { width: 100%; }
 
         .half {
-            width: 48%;
+            width: 47%;
             float: left;
-            padding: 0 0.15cm;
+            padding: 0 0.3cm;
         }
 
         .half:first-child {
@@ -36,133 +36,109 @@
         }
 
         .half:last-child {
-            padding-left: 0.15cm;
+            padding-left: 0.3cm;
         }
 
         .header-logos {
             width: 100%;
-            margin-bottom: 2px;
+            margin-bottom: 5px;
         }
 
-        .header-logos table {
-            width: 100%;
-            border: none;
-        }
+        .header-logos table { width: 100%; border: none; }
+        .header-logos td { border: none; vertical-align: top; padding: 0; }
 
-        .header-logos td {
-            border: none;
-            vertical-align: middle;
-            padding: 0;
-        }
-
-        .logo {
-            width: 45px;
-            height: auto;
-        }
+        .logo { width: 60px; height: auto; }
 
         .header-text {
             text-align: center;
-            font-size: 5.5pt;
+            font-size: 7pt;
             font-weight: bold;
-            line-height: 1.1;
+            line-height: 1.2;
         }
 
         .title {
             text-align: center;
-            font-size: 6.5pt;
+            font-size: 8pt;
             font-weight: bold;
-            margin: 2px 0;
+            margin: 5px 0;
         }
 
-        .field-row {
-            margin: 3px 0;
-            font-size: 6.5pt;
-        }
+        .field-row { margin: 20px 0; font-size: 7pt; }
 
         .field-label {
             font-weight: bold;
+            display: inline-block;
         }
 
         .field-line {
             border-bottom: 1px solid #000;
             display: inline-block;
-            font-size: 8pt;
-        }
-
-        .asunto-contenido {
-            text-align: center;
-            font-size: 8pt;
-            font-weight: bold;
-            margin: 3px 0 4px 0;
-            padding: 2px 0;
-            border-top: 1px solid #000;
-            border-bottom: 1px solid #000;
+            font-size: 10pt;
         }
 
         table.turnados {
-            width: 100%;
+            width: 99%;
             border-collapse: collapse;
-            margin: 2px 0 2px 0;
-            font-size: 5.5pt;
+            margin: 8px 0 5px 0;
+            font-size: 7pt;
         }
 
         table.turnados th {
             background-color: #9D2449;
             color: white;
             border: 1px solid #000;
-            padding: 2px 1px;
+            padding: 5px 2px;
             text-align: center;
             font-weight: bold;
-            font-size: 5.5pt;
         }
 
         table.turnados td {
             border: 1px solid #000;
-            padding: 2px 1px;
+            padding: 10px 2px;
             text-align: center;
         }
 
         table.turnados td:first-child {
             text-align: left;
-            padding-left: 2px;
+            padding-left: 3px;
             font-size: 5pt;
         }
 
-        .comentario {
-            margin: 2px 0;
+        .checkbox {
+            display: inline-block;
+            width: 8px; height: 8px;
+            border: 1px solid #000;
+            background: white;
         }
 
-        .comentario-label {
+        .checkbox.checked::before {
+            content: 'X';
+            font-size: 7pt;
             font-weight: bold;
-            font-size: 6pt;
+            position: relative;
+            top: -2px;
+            left: 1px;
         }
+
+        .comentario { margin: 8px 0 5px 0; }
+
+        .comentario-label { font-weight: bold; font-size: 7pt; margin-bottom: 2px; }
 
         .comentario-line {
             border-bottom: 1px solid #000;
-            height: 8px;
-            margin: 1px 0;
+            height: 12px;
+            margin: 2px 0;
         }
 
-        .firma-area {
-            text-align: center;
-            margin-top: 3px;
-        }
-
-        .firma-label {
-            font-weight: bold;
-            font-size: 6pt;
-        }
-
+        .firma { margin-top: 10px; text-align: left; }
+        .firma-label { font-weight: bold; font-size: 7pt; }
         .firma-line {
             border-bottom: 1px solid #000;
-            width: 160px;
-            margin: 0 auto;
-            height: 18px;
+            width: 120px;
+            margin-top: 2px;
         }
 
-        .clear {
-            clear: both;
-        }
+        .clear { clear: both; }
     </style>
 </head>
 
@@ -193,46 +169,50 @@
 
                 <div class="title">CONTROL DE CORRESPONDENCIA RECEPCIONADA {{ now()->year }}</div>
 
-                <table style="width: 100%; border: none; margin: 4px 0;">
+                <table style="width: 99%; border: none; margin: 15px 0;">
                     <tr>
-                        <td style="border: none; width: 50%; padding: 0; text-align: left;">
+                        <td style="border: none; width: 33%; padding: 0; text-align: left;">
                             <span class="field-label">FECHA:</span>
-                            <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 45px);">
-                                {{ $correspondencia->fecha->format('d/m/Y') }}
-                            </span>
+                            <span class="field-line" style="width: calc(100% - 50px); display: inline-block;"></span>
                         </td>
-                        <td style="border: none; width: 50%; padding: 0; text-align: left;">
+                        <td style="border: none; width: 33%; padding: 0; text-align: left;">
                             <span class="field-label">TIPO:</span>
-                            <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 35px);">
-                                {{ $correspondencia->tipo ?? '' }}
-                            </span>
+                            <span class="field-line" style="width: calc(100% - 40px); display: inline-block;"></span>
+                        </td>
+                        <td style="border: none; width: 34%; padding: 0; text-align: left;">
+                            <span class="field-label">FOLIO:</span>
+                            <span class="field-line" style="width: calc(100% - 50px); display: inline-block;"></span>
                         </td>
                     </tr>
                 </table>
 
-                <div class="field-row">
-                    <span class="field-label">DE:</span>
-                    <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 22px);">
-                        {{ $correspondencia->remitente ? $correspondencia->remitente->nombre : '' }}
-                    </span>
-                </div>
+                @if($correspondencia->remitente)
+                    <div class="field-row">
+                        <span class="field-label">DE:</span>
+                        <span class="field-line" style="width: calc(99% - 25px); display: inline-block;">
+                            {{ $correspondencia->remitente->nombre }}
+                        </span>
+                    </div>
+                @endif
 
-                <div class="field-row">
-                    <span class="field-label">PARA:</span>
-                    <span style="border-bottom: 1px solid #000; display: inline-block; width: calc(100% - 35px);">
-                        {{ $correspondencia->destinatario ? $correspondencia->destinatario->nombre : '' }}
-                    </span>
-                </div>
+                @if($correspondencia->destinatario)
+                    <div class="field-row">
+                        <span class="field-label">PARA:</span>
+                        <span class="field-line" style="width: calc(99% - 40px); display: inline-block;">
+                            {{ $correspondencia->destinatario->nombre }}
+                        </span>
+                    </div>
+                @endif
 
                 @if($correspondencia->asunto_completo)
-                    <div class="asunto-contenido">{{ $correspondencia->asunto_completo }}</div>
+                    <div style="text-align: center; font-size: 10pt; font-weight: bold; margin: 20px 0;">
+                        {{ $correspondencia->asunto_completo }}
+                    </div>
                 @else
                     <div class="field-row">
-                        <span class="field-label">ASUNTO:</span>
-                        <span class="field-line" style="width: calc(100% - 55px);"></span>
-                    </div>
-                    <div class="field-row" style="margin-top: 2px;">
-                        <span class="field-line" style="width: 100%;"></span>
+                        <span class="field-label" style="width: 48px;">ASUNTO:</span>
+                        <span class="field-line" style="width: calc(99% - 48px); display: inline-block;"></span>
+                        <span class="field-line" style="width: calc(99% - 48px); display: inline-block; margin-left: 48px; margin-top: 25px;"></span>
                     </div>
                 @endif
 
@@ -263,11 +243,12 @@
                     <div class="comentario-label">COMENTARIO:</div>
                     <div class="comentario-line">{{ $correspondencia->comentario }}</div>
                     <div class="comentario-line"></div>
+                    <div class="comentario-line"></div>
                 </div>
 
-                <div class="firma-area">
-                    <div class="firma-label">FIRMA:</div>
-                    <div class="firma-line"></div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <div style="font-weight: bold; font-size: 7pt; margin-bottom: 5px;">FIRMA:</div>
+                    <div style="border-bottom: 1px solid #000; width: 200px; margin: 0 auto; height: 15px;"></div>
                 </div>
             </div>
         @endfor
