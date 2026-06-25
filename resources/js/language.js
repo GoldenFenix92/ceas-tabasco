@@ -92,12 +92,14 @@ class LanguageManager {
             const langText = langButton.querySelector('.lang-text');
             const langFlag = langButton.querySelector('.lang-flag');
 
+            const targetLang = this.currentLang === 'es' ? 'en' : 'es';
+
             if (langText) {
-                langText.textContent = this.currentLang.toUpperCase();
+                langText.textContent = this.t('button.' + (targetLang === 'es' ? 'spanish' : 'english'));
             }
 
             if (langFlag) {
-                langFlag.innerHTML = this.currentLang === 'es'
+                langFlag.innerHTML = targetLang === 'es'
                     ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 12" width="18" height="12"><rect width="6" height="12" fill="#006847"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#ce1126"/></svg>'
                     : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 12" width="18" height="12"><rect y="0" width="18" height="0.923" fill="#b22234"/><rect y="1.846" width="18" height="0.923" fill="#b22234"/><rect y="3.692" width="18" height="0.923" fill="#b22234"/><rect y="5.538" width="18" height="0.923" fill="#b22234"/><rect y="7.385" width="18" height="0.923" fill="#b22234"/><rect y="9.231" width="18" height="0.923" fill="#b22234"/><rect y="11.077" width="18" height="0.923" fill="#b22234"/><rect width="7.2" height="6.462" fill="#3b3b6d"/></svg>';
             }

@@ -34,12 +34,12 @@
                         <thead>
                             <tr>
                                 <th data-i18n="fields.folio">Folio</th>
-                                <th data-i18n="common.date">Fecha</th>
-                                <th>Área Solicitante</th>
+                                <th data-i18n="fields.date">Fecha</th>
+                                <th data-i18n="fields.requestingArea">Área Solicitante</th>
                                 <th data-i18n="fuel.unit">Unidad</th>
                                 <th data-i18n="fields.amount">Monto</th>
                                 <th data-i18n="fields.authorizes">Autoriza</th>
-                                <th>Creada</th>
+                                <th data-i18n="fields.created">Creada</th>
                                 <th data-i18n="common.actions">Acciones</th>
                             </tr>
                         </thead>
@@ -119,7 +119,7 @@
                     <h5 class="modal-title" id="viewerTitle">Visualizar Documento</h5>
                     <div class="ms-auto">
                         <a href="#" id="openNewTabLink" target="_blank" class="btn btn-sm btn-outline-secondary me-2">
-                            <i class="bi bi-box-arrow-up-right"></i> Abrir en nueva pestaña
+                            <i class="bi bi-box-arrow-up-right"></i> <span data-i18n="common.openNewTab">Abrir en nueva pestaña</span>
                         </a>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>

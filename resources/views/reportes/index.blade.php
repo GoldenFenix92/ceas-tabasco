@@ -6,7 +6,7 @@
 <div class="container-fluid">
     <div class="card shadow-sm">
         <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-            <h5 class="mb-0 text-primary"><i class="bi bi-file-earmark-excel me-2"></i>Generador de Reportes desde Excel</h5>
+            <h5 class="mb-0 text-primary"><i class="bi bi-file-earmark-excel me-2"></i><span data-i18n="reports.title">Generador de Reportes desde Excel</span></h5>
         </div>
         <div class="card-body">
             @if(session('success'))

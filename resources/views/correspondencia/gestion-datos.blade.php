@@ -20,9 +20,9 @@
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Gestión de Datos de Correspondencia</h5>
+            <h5 class="mb-0" data-i18n="correspondence.title">Gestión de Datos de Correspondencia</h5>
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#nuevoRegistroModal">
-                <i class="bi bi-plus-circle"></i> Nuevo Registro
+                <i class="bi bi-plus-circle"></i> <span data-i18n="correspondence.newRecord">Nuevo Registro</span>
             </button>
         </div>
         <div class="card-body">
@@ -31,6 +31,7 @@
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-search"></i></span>
                         <input type="text" class="form-control" id="busquedaGestionDatos"
+                            data-i18n-placeholder="correspondence.searchAll"
                             placeholder="Buscar en todas las pestañas..." oninput="filtrarGestionDatos(this.value)">
                     </div>
                 </div>
@@ -40,28 +41,28 @@
                 <li class="nav-item" role="presentation">
                     <button class="nav-link active" id="remitentes-tab" data-bs-toggle="tab" data-bs-target="#remitentes"
                         type="button" role="tab">
-                        <i class="bi bi-person"></i> Remitentes
+                        <i class="bi bi-person"></i> <span data-i18n="correspondence.senders">Remitentes</span>
                         <span class="badge bg-primary">{{ $remitentes->count() }}</span>
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link" id="destinatarios-tab" data-bs-toggle="tab" data-bs-target="#destinatarios"
                         type="button" role="tab">
-                        <i class="bi bi-people"></i> Destinatarios
+                        <i class="bi bi-people"></i> <span data-i18n="correspondence.recipients">Destinatarios</span>
                         <span class="badge bg-primary">{{ $destinatarios->count() }}</span>
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link" id="asuntos-tab" data-bs-toggle="tab" data-bs-target="#asuntos" type="button"
                         role="tab">
-                        <i class="bi bi-tag"></i> Asuntos
+                        <i class="bi bi-tag"></i> <span data-i18n="correspondence.subjects">Asuntos</span>
                         <span class="badge bg-primary">{{ $asuntos->count() }}</span>
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link" id="turnados-tab" data-bs-toggle="tab" data-bs-target="#turnados" type="button"
                         role="tab">
-                        <i class="bi bi-arrow-right-circle"></i> Turnado
+                        <i class="bi bi-arrow-right-circle"></i> <span data-i18n="correspondence.turnado">Turnado</span>
                         <span class="badge bg-primary">{{ $turnados->count() }}</span>
                     </button>
                 </li>
@@ -73,7 +74,7 @@
                 <div class="tab-pane fade show active" id="remitentes" role="tabpanel">
                     <div class="d-flex justify-content-end mb-2">
                         <button type="button" class="btn btn-sm btn-secondary" onclick="sortById('remitente')">
-                            <i class="bi bi-sort-numeric-down"></i> Ordenar por ID
+                            <i class="bi bi-sort-numeric-down"></i> <span data-i18n="correspondence.sortByID">Ordenar por ID</span>
                         </button>
                     </div>
                     <div class="table-responsive">
@@ -81,10 +82,10 @@
                             <thead>
                                 <tr>
                                     <th style="width: 50px;"></th>
-                                    <th>ID</th>
-                                    <th>Nombre</th>
-                                    <th>Fecha de Registro</th>
-                                    <th>Acciones</th>
+                                    <th data-i18n="common.id">ID</th>
+                                    <th data-i18n="common.name">Nombre</th>
+                                    <th data-i18n="fields.createdAt">Fecha de Registro</th>
+                                    <th data-i18n="common.actions">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="remitentes-list">
@@ -117,7 +118,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center">No hay remitentes registrados</td>
+                                        <td colspan="5" class="text-center" data-i18n="correspondence.noSenders">No hay remitentes registrados</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -129,7 +130,7 @@
                 <div class="tab-pane fade" id="destinatarios" role="tabpanel">
                     <div class="d-flex justify-content-end mb-2">
                         <button type="button" class="btn btn-sm btn-secondary" onclick="sortById('destinatario')">
-                            <i class="bi bi-sort-numeric-down"></i> Ordenar por ID
+                            <i class="bi bi-sort-numeric-down"></i> <span data-i18n="correspondence.sortByID">Ordenar por ID</span>
                         </button>
                     </div>
                     <div class="table-responsive">
@@ -137,10 +138,10 @@
                             <thead>
                                 <tr>
                                     <th style="width: 50px;"></th>
-                                    <th>ID</th>
-                                    <th>Nombre</th>
-                                    <th>Fecha de Registro</th>
-                                    <th>Acciones</th>
+                                    <th data-i18n="common.id">ID</th>
+                                    <th data-i18n="common.name">Nombre</th>
+                                    <th data-i18n="fields.createdAt">Fecha de Registro</th>
+                                    <th data-i18n="common.actions">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="destinatarios-list">
@@ -173,7 +174,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center">No hay destinatarios registrados</td>
+                                        <td colspan="5" class="text-center" data-i18n="correspondence.noRecipients">No hay destinatarios registrados</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -185,18 +186,18 @@
                 <div class="tab-pane fade" id="asuntos" role="tabpanel">
                     <div class="d-flex justify-content-end mb-2">
                         <button type="button" class="btn btn-sm btn-secondary" onclick="sortById('asunto')">
-                            <i class="bi bi-sort-numeric-down"></i> Ordenar por ID
+                            <i class="bi bi-sort-numeric-down"></i> <span data-i18n="correspondence.sortByID">Ordenar por ID</span>
                         </button>
                     </div>
                     <div class="table-responsive">
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th style="width: 50px;"></th>
-                                    <th>ID</th>
-                                    <th>Nombre del Asunto</th>
-                                    <th>Fecha de Registro</th>
-                                    <th>Acciones</th>
+<th style="width: 50px;"></th>
+                                    <th data-i18n="common.id">ID</th>
+                                    <th data-i18n="common.name">Nombre</th>
+                                    <th data-i18n="fields.createdAt">Fecha de Registro</th>
+                                    <th data-i18n="common.actions">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="asuntos-list">
@@ -229,7 +230,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center">No hay asuntos registrados</td>
+                                        <td colspan="5" class="text-center" data-i18n="correspondence.noSubjects">No hay asuntos registrados</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -241,7 +242,7 @@
                 <div class="tab-pane fade" id="turnados" role="tabpanel">
                     <div class="d-flex justify-content-end mb-2">
                         <button type="button" class="btn btn-sm btn-secondary" onclick="sortById('turnado')">
-                            <i class="bi bi-sort-numeric-down"></i> Ordenar por ID
+                            <i class="bi bi-sort-numeric-down"></i> <span data-i18n="correspondence.sortByID">Ordenar por ID</span>
                         </button>
                     </div>
                     <div class="table-responsive">
@@ -249,10 +250,10 @@
                             <thead>
                                 <tr>
                                     <th style="width: 50px;"></th>
-                                    <th>ID</th>
-                                    <th>Turnado</th>
-                                    <th>Fecha de Registro</th>
-                                    <th>Acciones</th>
+                                    <th data-i18n="common.id">ID</th>
+                                    <th data-i18n="correspondence.turnado">Turnado</th>
+                                    <th data-i18n="fields.createdAt">Fecha de Registro</th>
+                                    <th data-i18n="common.actions">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="turnados-list">
@@ -285,7 +286,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center">No hay turnados registrados</td>
+                                        <td colspan="5" class="text-center" data-i18n="correspondence.noTurnados">No hay turnados registrados</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -303,30 +304,30 @@
                 <form method="POST" action="{{ route('correspondencia.gestion-datos.store') }}">
                     @csrf
                     <div class="modal-header">
-                        <h5 class="modal-title">Nuevo Registro</h5>
+                        <h5 class="modal-title" data-i18n="correspondence.newRecord">Nuevo Registro</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label for="tipoRegistro" class="form-label">Tipo de Registro</label>
+                            <label for="tipoRegistro" class="form-label" data-i18n="common.type">Tipo de Registro</label>
                             <select class="form-control" id="tipoRegistro" name="tipo" required>
-                                <option value="">Seleccione un tipo...</option>
-                                <option value="remitente">Remitente</option>
-                                <option value="destinatario">Destinatario</option>
-                                <option value="asunto">Asunto</option>
-                                <option value="turnado">Turnado</option>
+                                <option value="" data-i18n="common.select">Seleccione un tipo...</option>
+                                <option value="remitente" data-i18n="correspondence.senders">Remitente</option>
+                                <option value="destinatario" data-i18n="correspondence.recipients">Destinatario</option>
+                                <option value="asunto" data-i18n="correspondence.subjects">Asunto</option>
+                                <option value="turnado" data-i18n="correspondence.turnado">Turnado</option>
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label for="nombreRegistro" class="form-label" id="labelNombre">Nombre</label>
+                            <label for="nombreRegistro" class="form-label" id="labelNombre" data-i18n="common.name">Nombre</label>
                             <input type="text" class="form-control text-uppercase" id="nombreRegistro" name="nombre"
                                 required maxlength="255" style="text-transform: uppercase;">
-                            <small class="text-muted">El texto se convertirá automáticamente a mayúsculas</small>
+                            <small class="text-muted" data-i18n="common.uppercaseAuto">El texto se convertirá automáticamente a mayúsculas</small>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-primary">Guardar</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="common.cancel">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" data-i18n="common.save">Guardar</button>
                     </div>
                 </form>
             </div>
@@ -346,15 +347,15 @@
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label for="nombreEditar" class="form-label" id="labelNombreEditar">Nombre</label>
+                            <label for="nombreEditar" class="form-label" id="labelNombreEditar" data-i18n="common.name">Nombre</label>
                             <input type="text" class="form-control text-uppercase" id="nombreEditar" name="nombre" required
                                 maxlength="255" style="text-transform: uppercase;">
-                            <small class="text-muted">El texto se convertirá automáticamente a mayúsculas</small>
+                            <small class="text-muted" data-i18n="common.uppercaseAuto">El texto se convertirá automáticamente a mayúsculas</small>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-primary">Actualizar</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="common.cancel">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" data-i18n="common.update">Actualizar</button>
                     </div>
                 </form>
             </div>

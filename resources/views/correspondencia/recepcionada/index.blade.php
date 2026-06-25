@@ -20,10 +20,10 @@
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Correspondencias Recepcionadas</h5>
+            <h5 class="mb-0" data-i18n="correspondence.received">Correspondencias Recepcionadas</h5>
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#correspondenciaModal"
                 onclick="abrirModalNueva()">
-                <i class="bi bi-plus-circle"></i> Nueva Correspondencia
+                <i class="bi bi-plus-circle"></i> <span data-i18n="correspondence.newCorrespondence">Nueva Correspondencia</span>
             </button>
         </div>
         <div class="card-body">
@@ -32,6 +32,7 @@
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-search"></i></span>
                         <input type="text" class="form-control" id="busquedaCorrespondencia"
+                            data-i18n-placeholder="correspondence.searchPlaceholder"
                             placeholder="Buscar por folio, remitente, destinatario, asunto..."
                             oninput="filtrarCorrespondencia(this.value)">
                     </div>
@@ -41,12 +42,12 @@
                 <table class="table table-hover">
                     <thead>
                         <tr>
-                            <th>Folio</th>
-                            <th>Fecha</th>
-                            <th>De</th>
-                            <th>Para</th>
-                            <th>Asunto</th>
-                            <th>Acciones</th>
+                            <th data-i18n="common.folio">Folio</th>
+                            <th data-i18n="common.date">Fecha</th>
+                            <th data-i18n="common.from">De</th>
+                            <th data-i18n="common.to">Para</th>
+                            <th data-i18n="common.subject">Asunto</th>
+                            <th data-i18n="common.actions">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -83,7 +84,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center">No hay correspondencias registradas</td>
+                                                <td colspan="6" class="text-center" data-i18n="correspondence.noCorrespondence">No hay correspondencias registradas</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -101,28 +102,27 @@
                     @csrf
                     <input type="hidden" id="method" name="_method" value="POST">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="correspondenciaModalLabel">Nueva Correspondencia</h5>
+                        <h5 class="modal-title" id="correspondenciaModalLabel" data-i18n="correspondence.newCorrespondence">Nueva Correspondencia</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <div class="row">
-                            <!-- Columna Izquierda - Datos Principales -->
                             <div class="col-md-6">
-                                <h6 class="border-bottom pb-2 mb-3">Datos Principales</h6>
+                                <h6 class="border-bottom pb-2 mb-3" data-i18n="correspondence.mainData">Datos Principales</h6>
 
                                 <div class="mb-3">
-                                    <label for="fecha" class="form-label">Fecha <span class="text-danger">*</span></label>
+                                    <label for="fecha" class="form-label"><span data-i18n="common.date">Fecha</span> <span class="text-danger">*</span></label>
                                     <input type="date" class="form-control" id="fecha" name="fecha" required>
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="tipo" class="form-label">Tipo</label>
+                                    <label for="tipo" class="form-label" data-i18n="correspondence.type">Tipo</label>
                                     <input type="text" class="form-control text-uppercase" id="tipo" name="tipo"
                                         style="text-transform: uppercase;">
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="remitente_id" class="form-label">De (Remitente)</label>
+                                    <label for="remitente_id" class="form-label"><span data-i18n="common.from">De</span> (Remitente)</label>
                                     <select class="form-control" id="remitente_id" name="remitente_id">
                                         <option value="">Seleccione...</option>
                                         @foreach(\App\Models\Remitente::orderBy('nombre')->get() as $remitente)
@@ -132,7 +132,7 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="destinatario_id" class="form-label">Para (Destinatario)</label>
+                                    <label for="destinatario_id" class="form-label"><span data-i18n="common.to">Para</span> (Destinatario)</label>
                                     <select class="form-control" id="destinatario_id" name="destinatario_id">
                                         <option value="">Seleccione...</option>
                                         @foreach(\App\Models\Destinatario::orderBy('nombre')->get() as $destinatario)
@@ -142,7 +142,7 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="asunto_id" class="form-label">Asunto</label>
+                                    <label for="asunto_id" class="form-label" data-i18n="common.subject">Asunto</label>
                                     <select class="form-control" id="asunto_id" name="asunto_id">
                                         <option value="">Seleccione o escriba abajo...</option>
                                         @foreach(\App\Models\Asunto::orderBy('nombre')->get() as $asunto)
@@ -155,24 +155,23 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="comentario" class="form-label">Comentario</label>
+                                    <label for="comentario" class="form-label" data-i18n="correspondence.comment">Comentario</label>
                                     <textarea class="form-control text-uppercase" id="comentario" name="comentario" rows="3"
                                         style="text-transform: uppercase;"></textarea>
                                 </div>
                             </div>
 
-                            <!-- Columna Derecha - Turnados -->
                             <div class="col-md-6">
-                                <h6 class="border-bottom pb-2 mb-3">Turnado A:</h6>
+                                <h6 class="border-bottom pb-2 mb-3" data-i18n="correspondence.turnadoTo">Turnado A:</h6>
                                 <div class="table-responsive">
                                     <table class="table table-sm table-bordered">
                                         <thead class="table-light">
                                             <tr>
-                                                <th style="width: 50%;">Destino</th>
-                                                <th class="text-center" style="width: 12.5%;">Atender</th>
-                                                <th class="text-center" style="width: 12.5%;">Comentar</th>
-                                                <th class="text-center" style="width: 12.5%;">Conocim.</th>
-                                                <th class="text-center" style="width: 12.5%;">Archivar</th>
+                                                <th style="width: 50%;" data-i18n="correspondence.destination">Destino</th>
+                                                <th class="text-center" style="width: 12.5%;" data-i18n="correspondence.attend">Atender</th>
+                                                <th class="text-center" style="width: 12.5%;" data-i18n="correspondence.commentLabel">Comentar</th>
+                                                <th class="text-center" style="width: 12.5%;" data-i18n="correspondence.knowledge">Conocim.</th>
+                                                <th class="text-center" style="width: 12.5%;" data-i18n="correspondence.archive">Archivar</th>
                                             </tr>
                                         </thead>
                                         <tbody id="turnadosBody">
@@ -207,8 +206,8 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-primary">Guardar</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="common.cancel">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" data-i18n="common.save">Guardar</button>
                     </div>
                 </form>
             </div>
@@ -220,16 +219,16 @@
         <div class="modal-dialog modal-fullscreen">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="pdfModalLabel">Vista Previa - Correspondencia</h5>
+                    <h5 class="modal-title" id="pdfModalLabel" data-i18n="correspondence.preview">Vista Previa - Correspondencia</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-0">
                     <iframe id="pdfFrame" style="width: 100%; height: calc(100vh - 120px); border: none;"></iframe>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="common.close">Cerrar</button>
                     <button type="button" class="btn btn-primary" onclick="imprimirPdf()">
-                        <i class="bi bi-printer"></i> Imprimir
+                        <i class="bi bi-printer"></i> <span data-i18n="common.print">Imprimir</span>
                     </button>
                 </div>
             </div>
@@ -240,29 +239,29 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title"><i class="bi bi-file-pdf me-2"></i>Seleccionar Tipo de PDF</h5>
+                    <h5 class="modal-title"><i class="bi bi-file-pdf me-2"></i><span data-i18n="correspondence.selectPdfType">Seleccionar Tipo de PDF</span></h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="text-muted mb-3">Seleccione el formato de PDF que desea generar:</p>
+                    <p class="text-muted mb-3" data-i18n="correspondence.selectFormat">Seleccione el formato de PDF que desea generar:</p>
                     <div class="d-grid gap-2">
                         <button type="button" class="btn btn-outline-primary btn-lg" onclick="generarPdfTipo('con-asunto')">
-                            <i class="bi bi-file-text me-2"></i><strong>Con Asunto Completo</strong>
-                            <small class="d-block text-muted mt-1">Incluye DE, PARA y detalles del ASUNTO</small>
+                            <i class="bi bi-file-text me-2"></i><strong data-i18n="correspondence.fullSubject">Con Asunto Completo</strong>
+                            <small class="d-block text-muted mt-1" data-i18n="correspondence.fullSubjectDesc">Incluye DE, PARA y detalles del ASUNTO</small>
                         </button>
                         <button type="button" class="btn btn-outline-success btn-lg" onclick="generarPdfTipo('sin-asunto')">
-                            <i class="bi bi-file-earmark me-2"></i><strong>Asunto Simplificado</strong>
-                            <small class="d-block text-muted mt-1">Incluye DE y PARA con ASUNTO resaltado</small>
+                            <i class="bi bi-file-earmark me-2"></i><strong data-i18n="correspondence.simplifiedSubject">Asunto Simplificado</strong>
+                            <small class="d-block text-muted mt-1" data-i18n="correspondence.simplifiedSubjectDesc">Incluye DE y PARA con ASUNTO resaltado</small>
                         </button>
                         <button type="button" class="btn btn-outline-warning btn-lg"
                             onclick="generarPdfTipo('asunto-sin-remitente')">
-                            <i class="bi bi-file-earmark-text me-2"></i><strong>Solo Asunto</strong>
-                            <small class="d-block text-muted mt-1">ASUNTO resaltado sin DE ni PARA</small>
+                            <i class="bi bi-file-earmark-text me-2"></i><strong data-i18n="correspondence.onlySubject">Solo Asunto</strong>
+                            <small class="d-block text-muted mt-1" data-i18n="correspondence.onlySubjectDesc">ASUNTO resaltado sin DE ni PARA</small>
                         </button>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="common.cancel">Cancelar</button>
                 </div>
             </div>
         </div>
