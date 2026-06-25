@@ -68,7 +68,8 @@
             "update": "Actualizar",
             "uppercaseAuto": "El texto se convertirá automáticamente a mayúsculas",
             "header": "Encabezado",
-            "status": "Estado"
+            "status": "Estado",
+            "email": "Correo Electrónico"
         },
         "actions": {
             "back": "Volver",
@@ -104,7 +105,8 @@
             "lastName": "Apellidos",
             "inventory": "Inventario",
             "serial": "N° Serie",
-            "plate": "Placa"
+            "plate": "Placa",
+            "assignedDriver": "Chofer Asignado"
         },
         "fuel": {
             "requests": "Solicitudes de Combustible",
@@ -280,6 +282,7 @@
             "headerRowsHelp": "Indica cuántas filas del Excel son encabezados antes de los datos reales",
             "importData": "Importar Datos",
             "generatePdf": "Generar PDF",
+            "generatePdfHelp": "Genera un PDF con los datos importados en formato de tabla.",
             "fullPdf": "PDF Completo (Todas las hojas)",
             "clearData": "Limpiar Datos",
             "instructions": "Instrucciones",
@@ -584,7 +587,8 @@
             "update": "Update",
             "uppercaseAuto": "Text will be automatically converted to uppercase",
             "header": "Header",
-            "status": "Status"
+            "status": "Status",
+            "email": "Email"
         },
         "actions": {
             "back": "Back",
@@ -620,7 +624,8 @@
             "lastName": "Last Name(s)",
             "inventory": "Inventory #",
             "serial": "Serial #",
-            "plate": "Plate"
+            "plate": "Plate",
+            "assignedDriver": "Assigned Driver"
         },
         "fuel": {
             "requests": "Fuel Requests",
@@ -796,6 +801,7 @@
             "headerRowsHelp": "Indicates how many rows are headers before actual data",
             "importData": "Import Data",
             "generatePdf": "Generate PDF",
+            "generatePdfHelp": "Generate a PDF with imported data in table format.",
             "fullPdf": "Full PDF (All sheets)",
             "clearData": "Clear Data",
             "instructions": "Instructions",

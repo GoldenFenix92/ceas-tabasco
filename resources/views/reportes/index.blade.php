@@ -27,36 +27,36 @@
                 <div class="col-md-4">
                     <div class="card mb-3">
                         <div class="card-header bg-primary text-white">
-                            <h6 class="mb-0"><i class="bi bi-cloud-arrow-up me-2"></i>Importar Archivo Excel</h6>
+                            <h6 class="mb-0"><i class="bi bi-cloud-arrow-up me-2"></i><span data-i18n="reports.importExcel">Importar Archivo Excel</span></h6>
                         </div>
                         <div class="card-body">
                             <form action="{{ route('reportes.importar') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="mb-3">
-                                    <label for="archivo" class="form-label fw-bold">Seleccionar archivo Excel</label>
+                                    <label for="archivo" class="form-label fw-bold" data-i18n="reports.selectFile">Seleccionar archivo Excel</label>
                                     <input type="file" class="form-control @error('archivo') is-invalid @enderror" 
                                            id="archivo" name="archivo" accept=".xlsx,.xls,.csv" required>
                                     @error('archivo')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
-                                    <small class="text-muted">Formatos: .xlsx, .xls, .csv (máx. 10MB)</small>
+                                    <small class="text-muted" data-i18n="reports.formats">Formatos: .xlsx, .xls, .csv (máx. 10MB)</small>
                                 </div>
                                 <div class="mb-3">
                                     <div class="form-check">
                                         <input class="form-check-input" type="checkbox" id="tiene_jerarquia" name="tiene_jerarquia" onchange="toggleJerarquia()">
                                         <label class="form-check-label" for="tiene_jerarquia">
-                                            <strong>Este Excel tiene encabezados jerárquicos</strong>
+                                            <strong data-i18n="reports.hierarchicalHeaders">Este Excel tiene encabezados jerárquicos</strong>
                                         </label>
                                     </div>
-                                    <small class="text-muted">Marca esto si tu Excel tiene múltiples filas de encabezados (ej: celdas combinadas)</small>
+                                    <small class="text-muted" data-i18n="reports.hierarchicalHelp">Marca esto si tu Excel tiene múltiples filas de encabezados (ej: celdas combinadas)</small>
                                 </div>
                                 <div class="mb-3" id="filas_encabezado_container" style="display: none;">
-                                    <label for="filas_encabezado" class="form-label">Número de filas de encabezado</label>
+                                    <label for="filas_encabezado" class="form-label" data-i18n="reports.headerRows">Número de filas de encabezado</label>
                                     <input type="number" class="form-control" id="filas_encabezado" name="filas_encabezado" value="2" min="1" max="5">
-                                    <small class="text-muted">Indica cuántas filas del Excel son encabezados antes de los datos reales</small>
+                                    <small class="text-muted" data-i18n="reports.headerRowsHelp">Indica cuántas filas del Excel son encabezados antes de los datos reales</small>
                                 </div>
                                 <button type="submit" class="btn btn-primary w-100">
-                                    <i class="bi bi-upload"></i> Importar Datos
+                                    <i class="bi bi-upload"></i> <span data-i18n="reports.importData">Importar Datos</span>
                                 </button>
                             </form>
                         </div>
@@ -64,15 +64,15 @@
 
                     <div class="card">
                         <div class="card-header bg-success text-white">
-                            <h6 class="mb-0"><i class="bi bi-file-earmark-pdf me-2"></i>Generar PDF</h6>
+                            <h6 class="mb-0"><i class="bi bi-file-earmark-pdf me-2"></i><span data-i18n="reports.generatePdf">Generar PDF</span></h6>
                         </div>
                         <div class="card-body">
-                            <p class="mb-3">Genera un PDF con los datos importados en formato de tabla.</p>
+                            <p class="mb-3" data-i18n="reports.generatePdfHelp">Genera un PDF con los datos importados en formato de tabla.</p>
                             
                             <div class="d-grid gap-2">
                                 <button type="button" class="btn btn-success" 
                                        onclick="openPdfModal('{{ route('reportes.pdf') }}')" @if($hojas->isEmpty()) disabled @endif>
-                                    <i class="bi bi-file-pdf"></i> PDF Completo (Todas las hojas)
+                                    <i class="bi bi-file-pdf"></i> <span data-i18n="reports.fullPdf">PDF Completo (Todas las hojas)</span>
                                 </button>
                             </div>
                             
@@ -84,7 +84,7 @@
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-outline-danger w-100" 
                                         @if($hojas->isEmpty()) disabled @endif>
-                                    <i class="bi bi-trash"></i> Limpiar Datos
+                                    <i class="bi bi-trash"></i> <span data-i18n="reports.clearData">Limpiar Datos</span>
                                 </button>
                             </form>
                         </div>
@@ -92,14 +92,14 @@
                     
                     <div class="card mt-3">
                         <div class="card-header bg-secondary text-white">
-                            <h6 class="mb-0"><i class="bi bi-info-circle me-2"></i>Instrucciones</h6>
+                            <h6 class="mb-0"><i class="bi bi-info-circle me-2"></i><span data-i18n="reports.instructions">Instrucciones</span></h6>
                         </div>
                         <div class="card-body small">
                             <ol class="ps-3 mb-0">
-                                <li>Sube tu archivo Excel (.xlsx)</li>
-                                <li>El sistema detectará automáticamente todas las pestañas</li>
-                                <li>Navega por las pestañas para ver los datos</li>
-                                <li>Genera un PDF completo o individual por hoja</li>
+                                <li data-i18n="reports.instruction1">Sube tu archivo Excel (.xlsx)</li>
+                                <li data-i18n="reports.instruction2">El sistema detectará automáticamente todas las pestañas</li>
+                                <li data-i18n="reports.instruction3">Navega por las pestañas para ver los datos</li>
+                                <li data-i18n="reports.instruction4">Genera un PDF completo o individual por hoja</li>
                             </ol>
                         </div>
                     </div>
@@ -109,9 +109,9 @@
                     <div class="card">
                         <div class="card-header bg-info text-white">
                             <h6 class="mb-0">
-                                <i class="bi bi-table me-2"></i>Vista Previa de Datos 
+                                <i class="bi bi-table me-2"></i><span data-i18n="reports.dataPreview">Vista Previa de Datos</span>
                                 @if($hojas->count() > 0)
-                                    <span class="badge bg-white text-info">{{ $hojas->count() }} Hojas</span>
+                                    <span class="badge bg-white text-info">{{ $hojas->count() }} <span data-i18n="reports.sheets">Hojas</span></span>
                                 @endif
                             </h6>
                         </div>
@@ -119,7 +119,7 @@
                             @if($hojas->isEmpty())
                                 <div class="text-center text-muted py-5">
                                     <i class="bi bi-inbox" style="font-size: 3rem;"></i>
-                                    <p class="mt-3">No hay datos importados. Sube un archivo Excel para comenzar.</p>
+                                    <p class="mt-3" data-i18n="reports.noData">No hay datos importados. Sube un archivo Excel para comenzar.</p>
                                 </div>
                             @else
                                 <ul class="nav nav-tabs mb-3" id="sheetTabs" role="tablist">
@@ -145,19 +145,19 @@
                                             
                                             <div class="d-flex justify-content-between align-items-center mb-2">
                                                 <div class="d-flex align-items-center">
-                                                    <h6 class="text-muted mb-0 me-3">Hoja: <strong>{{ $hoja }}</strong> ({{ $datosPorHoja[$hoja]->count() }} registros)</h6>
+                                                    <h6 class="text-muted mb-0 me-3"><span data-i18n="reports.sheet">Hoja</span>: <strong>{{ $hoja }}</strong> ({{ $datosPorHoja[$hoja]->count() }} <span data-i18n="reports.records">registros</span>)</h6>
                                                     <div class="btn-group">
                                                         <button class="btn btn-sm btn-outline-secondary" onclick="openRenameSheetModal('{{ $hoja }}')">
-                                                            <i class="bi bi-pencil-square"></i> Renombrar
+                                                            <i class="bi bi-pencil-square"></i> <span data-i18n="reports.rename">Renombrar</span>
                                                         </button>
                                                         <button class="btn btn-sm btn-outline-danger" onclick="confirmDeleteSheet('{{ $hoja }}')">
-                                                            <i class="bi bi-trash"></i> Eliminar Hoja
+                                                            <i class="bi bi-trash"></i> <span data-i18n="reports.deleteSheet">Eliminar Hoja</span>
                                                         </button>
                                                     </div>
                                                 </div>
                                                 <button class="btn btn-sm btn-outline-success" 
                                                         onclick="openPdfModal('{{ route('reportes.pdf_hoja', ['hoja' => $hoja]) }}')">
-                                                    <i class="bi bi-file-pdf"></i> PDF de esta hoja
+                                                    <i class="bi bi-file-pdf"></i> <span data-i18n="reports.pdfSheet">PDF de esta hoja</span>
                                                 </button>
                                             </div>
                                             
@@ -201,7 +201,7 @@
                                                                         <th class="text-uppercase">{{ str_replace('_', ' ', $header) }}</th>
                                                                     @endforeach
                                                                 @endif
-                                                                <th>Acciones</th>
+                                                                <th data-i18n="common.actions">Acciones</th>
                                                             </tr>
                                                         @endif
                                                     </thead>
@@ -244,16 +244,16 @@
     <div class="modal-dialog modal-xl" style="height: 90vh;">
         <div class="modal-content h-100">
             <div class="modal-header bg-success text-white">
-                <h5 class="modal-title">Previsualización de PDF</h5>
+                <h5 class="modal-title" data-i18n="reports.pdfPreview">Previsualización de PDF</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-0" style="height: calc(90vh - 120px);">
                 <iframe id="pdfFrame" style="width: 100%; height: 100%; border: none;"></iframe>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="common.close">Cerrar</button>
                 <a id="downloadPdfBtn" href="#" class="btn btn-success" download>
-                    <i class="bi bi-download"></i> Descargar PDF
+                    <i class="bi bi-download"></i> <span data-i18n="reports.downloadPdf">Descargar PDF</span>
                 </a>
             </div>
         </div>
@@ -267,19 +267,19 @@
             <form action="{{ route('reportes.renombrar_hoja') }}" method="POST">
                 @csrf
                 <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i>Renombrar Hoja</h5>
+                    <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i><span data-i18n="reports.renameSheet">Renombrar Hoja</span></h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="viejo_nombre" id="oldSheetName">
                     <div class="mb-3">
-                        <label for="nuevo_nombre" class="form-label">Nuevo nombre para <strong id="oldSheetDisplayName"></strong></label>
+                        <label for="nuevo_nombre" class="form-label"><span data-i18n="reports.newName">Nuevo nombre para</span> <strong id="oldSheetDisplayName"></strong></label>
                         <input type="text" class="form-control" name="nuevo_nombre" id="newSheetNameInput" required>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="common.cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="reports.saveChanges">Guardar Cambios</button>
                 </div>
             </form>
         </div>
