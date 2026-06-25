@@ -68,7 +68,7 @@ class ReporteController extends Controller
         $datos = Dato::all();
 
         if ($datos->isEmpty()) {
-            return back()->with('error', 'No hay datos para generar el PDF. Primero importa un archivo Excel.');
+            return back()->with('error', 'notifications.no_data_pdf');
         }
 
         $datosPorHoja = $datos->groupBy('nombre_hoja');
@@ -107,7 +107,7 @@ class ReporteController extends Controller
     {
         try {
             Dato::truncate();
-            return back()->with('success', 'Todos los datos han sido eliminados.');
+            return back()->with('success', 'notifications.all_data_deleted');
         } catch (\Exception $e) {
             return back()->with('error', 'Error al eliminar los datos: ' . $e->getMessage());
         }

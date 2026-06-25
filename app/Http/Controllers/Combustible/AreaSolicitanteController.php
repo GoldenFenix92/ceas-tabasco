@@ -44,7 +44,7 @@ class AreaSolicitanteController extends Controller
         \App\Models\AreaSolicitante::create($validated);
 
         return redirect()->route('combustible.areas-solicitantes.index')
-            ->with('success', 'Área solicitante creada exitosamente.');
+            ->with('success', 'notifications.area_created');
     }
 
     /**
@@ -81,7 +81,7 @@ class AreaSolicitanteController extends Controller
         $area->update($validated);
 
         return redirect()->route('combustible.areas-solicitantes.index')
-            ->with('success', 'Área solicitante actualizada exitosamente.');
+            ->with('success', 'notifications.area_updated');
     }
 
     /**
@@ -93,6 +93,6 @@ class AreaSolicitanteController extends Controller
         $area->update(['activo' => false]);
 
         return redirect()->route('combustible.areas-solicitantes.index')
-            ->with('success', 'Área solicitante desactivada exitosamente.');
+            ->with('success', 'notifications.area_disabled');
     }
 }

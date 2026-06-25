@@ -163,7 +163,7 @@ class CorrespondenciaRecepcionadaController extends Controller
         }
 
         return redirect()->route('correspondencia.recepcionada.index')
-            ->with('success', 'Correspondencia actualizada exitosamente.');
+            ->with('success', 'notifications.correspondencia_updated');
     }
 
     /**

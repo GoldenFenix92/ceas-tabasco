@@ -133,7 +133,7 @@ class DatabaseManagementController extends Controller
         $path = 'backups/' . $filename . '.sql';
         Storage::put($path, $content);
 
-        return back()->with('success', 'Backup SQL creado exitosamente.');
+        return back()->with('success', 'notifications.backup_sql_created');
     }
 
     private function backupCsv($tables, $filename)
@@ -194,7 +194,7 @@ class DatabaseManagementController extends Controller
 
         $path = 'backups/' . $request->input('backup_file');
         if (!Storage::exists($path)) {
-            return back()->with('error', 'El archivo de backup no existe.');
+            return back()->with('error', 'notifications.backup_not_found');
         }
 
         $extension = pathinfo($request->input('backup_file'), PATHINFO_EXTENSION);
@@ -202,7 +202,7 @@ class DatabaseManagementController extends Controller
         if ($extension === 'sql') {
             $content = Storage::get($path);
             DB::unprepared($content);
-            return back()->with('success', 'Base de datos restaurada exitosamente desde SQL.');
+            return back()->with('success', 'notifications.db_restored_sql');
         } else {
             // Check if it's a CSV backup folder
             if (Storage::directoryExists($path)) {
@@ -253,7 +253,7 @@ class DatabaseManagementController extends Controller
             }
         }
 
-        return back()->with('error', 'Formato de archivo no soportado.');
+        return back()->with('error', 'notifications.format_not_supported');
     }
 
     private function filterValidTables(array $tables): array
@@ -311,6 +311,6 @@ class DatabaseManagementController extends Controller
 
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-        return back()->with('success', 'Base de datos reseteada exitosamente (Usuarios con ID 1 y 2 preservados).');
+        return back()->with('success', 'notifications.db_reset');
     }
 }

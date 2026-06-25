@@ -29,7 +29,7 @@ class AutoridadController extends Controller
         Autoridad::create($validated);
 
         return redirect()->route('autoridades.index')
-            ->with('success', 'Autoridad creada exitosamente.');
+            ->with('success', 'notifications.autoridad_created');
     }
 
     /**
@@ -47,7 +47,7 @@ class AutoridadController extends Controller
         $autoridad->update($validated);
 
         return redirect()->route('autoridades.index')
-            ->with('success', 'Autoridad actualizada exitosamente.');
+            ->with('success', 'notifications.autoridad_updated');
     }
 
     /**
@@ -59,6 +59,6 @@ class AutoridadController extends Controller
         $autoridad->delete(); // Soft delete
 
         return redirect()->route('autoridades.index')
-            ->with('success', 'Autoridad eliminada exitosamente.');
+            ->with('success', 'notifications.autoridad_deleted');
     }
 }

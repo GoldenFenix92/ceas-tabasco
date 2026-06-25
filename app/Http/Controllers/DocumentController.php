@@ -95,10 +95,10 @@ class DocumentController extends Controller
         ]);
 
         if ($request->folder_id) {
-            return redirect()->route('folders.show', $request->folder_id)->with('success', 'Documento subido correctamente.');
+            return redirect()->route('folders.show', $request->folder_id)->with('success', 'notifications.document_uploaded');
         }
 
-        return redirect()->route('documents.index')->with('success', 'Documento subido correctamente.');
+        return redirect()->route('documents.index')->with('success', 'notifications.document_uploaded');
     }
 
     /**
@@ -153,10 +153,10 @@ class DocumentController extends Controller
         // Check if already shared
         if (!$document->sharedWith()->where('user_id', $user->id)->exists()) {
             $document->sharedWith()->attach($user->id);
-            return back()->with('success', 'Documento compartido con ' . $user->name);
+            return back()->with('success', 'notifications.document_shared')->with('success_params', json_encode(['name' => $user->name]));
         }
 
-        return back()->with('info', 'El documento ya estaba compartido con este usuario.');
+        return back()->with('info', 'notifications.document_already_shared');
     }
 
     /**
@@ -183,7 +183,7 @@ class DocumentController extends Controller
 
         $document->update(['folder_id' => $request->folder_id]);
 
-        return back()->with('success', 'Documento movido exitosamente.');
+        return back()->with('success', 'notifications.document_moved');
     }
 
     /**
@@ -201,7 +201,7 @@ class DocumentController extends Controller
 
         $document->delete();
 
-        return back()->with('success', 'Documento eliminado.');
+        return back()->with('success', 'notifications.document_deleted');
     }
 
     /**

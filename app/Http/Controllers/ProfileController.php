@@ -64,7 +64,7 @@ class ProfileController extends Controller
                 $imageData = base64_decode($imageData);
 
                 if ($imageData === false) {
-                    return back()->withErrors(['photo' => 'Error al procesar la imagen.']);
+                    return back()->withErrors(['photo' => 'notifications.photo_error']);
                 }
 
                 // Generate unique filename
@@ -79,7 +79,7 @@ class ProfileController extends Controller
 
         $user->save();
 
-        return back()->with('success', 'Perfil actualizado correctamente.');
+        return back()->with('success', 'notifications.profile_updated');
     }
 
     /**
@@ -96,7 +96,7 @@ class ProfileController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        return back()->with('success', 'Contraseña actualizada correctamente.');
+        return back()->with('success', 'notifications.password_updated');
     }
 
     /**
@@ -112,6 +112,6 @@ class ProfileController extends Controller
             $user->save();
         }
 
-        return back()->with('success', 'Foto de perfil eliminada.');
+        return back()->with('success', 'notifications.photo_deleted');
     }
 }

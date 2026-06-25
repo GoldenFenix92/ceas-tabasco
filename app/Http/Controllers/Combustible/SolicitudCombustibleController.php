@@ -74,7 +74,7 @@ class SolicitudCombustibleController extends Controller
         }
 
         return redirect()->route('combustible.solicitudes.index')
-            ->with('success', 'Solicitud de combustible creada exitosamente.');
+            ->with('success', 'notifications.solicitud_created');
     }
 
     /**
@@ -137,7 +137,7 @@ class SolicitudCombustibleController extends Controller
         }
 
         return redirect()->route('combustible.solicitudes.index')
-            ->with('success', 'Solicitud actualizada exitosamente.');
+            ->with('success', 'notifications.solicitud_updated');
     }
 
     /**
@@ -149,7 +149,7 @@ class SolicitudCombustibleController extends Controller
         $solicitud->delete(); // Soft delete
 
         return redirect()->route('combustible.solicitudes.index')
-            ->with('success', 'Solicitud eliminada exitosamente.');
+            ->with('success', 'notifications.solicitud_deleted');
     }
 
     /**

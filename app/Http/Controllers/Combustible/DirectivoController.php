@@ -52,7 +52,7 @@ class DirectivoController extends Controller
         \App\Models\Directivo::create($validated);
 
         return redirect()->route('combustible.directivos.index')
-            ->with('success', 'Directivo creado exitosamente.');
+            ->with('success', 'notifications.directivo_created');
     }
 
     /**
@@ -89,7 +89,7 @@ class DirectivoController extends Controller
         $directivo->update($validated);
 
         return redirect()->route('combustible.directivos.index')
-            ->with('success', 'Directivo actualizado exitosamente.');
+            ->with('success', 'notifications.directivo_updated');
     }
 
     /**
@@ -101,6 +101,6 @@ class DirectivoController extends Controller
         $directivo->delete();
 
         return redirect()->route('combustible.directivos.index')
-            ->with('success', 'Directivo eliminado exitosamente.');
+            ->with('success', 'notifications.directivo_deleted');
     }
 }

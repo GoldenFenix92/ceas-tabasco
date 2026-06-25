@@ -195,13 +195,13 @@ class DatabaseAnalyzerController extends Controller
 
         if ($source === 'storage') {
             if (!Storage::exists($filePath)) {
-                return back()->with('error', 'El archivo no existe en el almacenamiento.');
+                return back()->with('error', 'notifications.file_not_found');
             }
             $content = Storage::get($filePath);
             $fileSize = Storage::size($filePath);
         } else {
             if (!File::exists($filePath)) {
-                return back()->with('error', 'El archivo no existe en la ruta especificada.');
+                return back()->with('error', 'notifications.file_not_found');
             }
             $content = File::get($filePath);
             $fileSize = File::size($filePath);

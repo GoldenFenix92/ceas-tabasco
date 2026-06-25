@@ -42,7 +42,7 @@ class AdminController extends Controller
     public function toggleUser(User $user)
     {
         if ($user->email === config('app.admin_email')) {
-            return back()->with('error', 'No puedes deshabilitar la cuenta del administrador.');
+            return back()->with('error', 'notifications.admin_disable_error');
         }
 
         $user->enabled = !$user->enabled;
@@ -92,7 +92,7 @@ class AdminController extends Controller
             ]),
         ]);
 
-        return back()->with('success', 'Información del usuario actualizada correctamente.');
+        return back()->with('success', 'notifications.user_updated');
     }
 
     /**
@@ -101,12 +101,12 @@ class AdminController extends Controller
     public function destroy(User $user)
     {
         if ($user->email === config('app.admin_email') || $user->id === Auth::id()) {
-            return back()->with('error', 'No puedes eliminar esta cuenta.');
+            return back()->with('error', 'notifications.admin_delete_error');
         }
 
         // Only Super Admin (Level 5) can delete
         if (Auth::user()->role_level < 5) {
-            return back()->with('error', 'Solo el Super Administrador puede eliminar usuarios.');
+            return back()->with('error', 'notifications.admin_delete_perm_error');
         }
 
         // Audit Log (Log BEFORE delete so we have the ID, though user_id constraint might fail if cascade delete? 
@@ -157,7 +157,7 @@ class AdminController extends Controller
 
         $user->delete();
 
-        return back()->with('success', 'Usuario eliminado permanentemente.');
+        return back()->with('success', 'notifications.user_permanently_deleted');
     }
 
     /**
@@ -170,7 +170,7 @@ class AdminController extends Controller
         }
 
         if ($user->email === config('app.admin_email')) {
-            return back()->with('error', 'No puedes resetear la contraseña del administrador.');
+            return back()->with('error', 'notifications.admin_password_reset_error');
         }
 
         $user->update([

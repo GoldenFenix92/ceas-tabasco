@@ -56,7 +56,7 @@ class UnidadController extends Controller
         \App\Models\Unidad::create($validated);
 
         return redirect()->route('combustible.unidades.index')
-            ->with('success', 'Unidad creada exitosamente.');
+            ->with('success', 'notifications.unidad_created');
     }
 
     /**
@@ -95,7 +95,7 @@ class UnidadController extends Controller
         $unidad->update($validated);
 
         return redirect()->route('combustible.unidades.index')
-            ->with('success', 'Unidad actualizada exitosamente.');
+            ->with('success', 'notifications.unidad_updated');
     }
 
     /**
@@ -107,6 +107,6 @@ class UnidadController extends Controller
         $unidad->delete();
 
         return redirect()->route('combustible.unidades.index')
-            ->with('success', 'Unidad eliminada exitosamente.');
+            ->with('success', 'notifications.unidad_deleted');
     }
 }

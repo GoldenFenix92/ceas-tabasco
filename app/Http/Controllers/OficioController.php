@@ -121,7 +121,7 @@ class OficioController extends Controller
         Oficio::create($validated);
 
         return redirect()->route('oficios.index')
-            ->with('success', 'Oficio creado exitosamente.');
+            ->with('success', 'notifications.oficio_created');
     }
 
     /**
@@ -248,7 +248,7 @@ class OficioController extends Controller
         $oficio->update($validated);
 
         return redirect()->route('oficios.index')
-            ->with('success', 'Oficio actualizado exitosamente.');
+            ->with('success', 'notifications.oficio_updated');
     }
 
     /**
@@ -260,7 +260,7 @@ class OficioController extends Controller
         $oficio->delete(); // Soft delete
 
         return redirect()->route('oficios.index')
-            ->with('success', 'Oficio eliminado exitosamente.');
+            ->with('success', 'notifications.oficio_deleted');
     }
 
     /**

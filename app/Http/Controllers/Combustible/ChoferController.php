@@ -50,7 +50,7 @@ class ChoferController extends Controller
         \App\Models\Chofer::create($validated);
 
         return redirect()->route('combustible.directivos.index')
-            ->with('success', 'Chofer creado exitosamente.');
+            ->with('success', 'notifications.chofer_created');
     }
 
     /**
@@ -87,7 +87,7 @@ class ChoferController extends Controller
         $chofer->update($validated);
 
         return redirect()->route('combustible.directivos.index')
-            ->with('success', 'Chofer actualizado exitosamente.');
+            ->with('success', 'notifications.chofer_updated');
     }
 
     /**
@@ -99,6 +99,6 @@ class ChoferController extends Controller
         $chofer->delete();
 
         return redirect()->route('combustible.directivos.index')
-            ->with('success', 'Chofer eliminado exitosamente.');
+            ->with('success', 'notifications.chofer_deleted');
     }
 }

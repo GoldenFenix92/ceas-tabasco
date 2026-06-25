@@ -728,7 +728,53 @@
                 </div>
             </div>
         </nav>
-        <div class="container-fluid p-4">@yield('content')</div>
+        <div class="container-fluid p-4">
+            @if(session('success'))
+                @php $isKey = \Illuminate\Support\Str::startsWith(session('success'), 'notifications.'); @endphp
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @if($isKey)
+                        <span data-i18n="{{ session('success') }}">{{ session('success') }}</span>
+                    @else
+                        {{ session('success') }}
+                    @endif
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+            @if(session('error'))
+                @php $isKey = \Illuminate\Support\Str::startsWith(session('error'), 'notifications.'); @endphp
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @if($isKey)
+                        <span data-i18n="{{ session('error') }}">{{ session('error') }}</span>
+                    @else
+                        {{ session('error') }}
+                    @endif
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+            @if(session('warning'))
+                @php $isKey = \Illuminate\Support\Str::startsWith(session('warning'), 'notifications.'); @endphp
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    @if($isKey)
+                        <span data-i18n="{{ session('warning') }}">{{ session('warning') }}</span>
+                    @else
+                        {{ session('warning') }}
+                    @endif
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+            @if(session('info'))
+                @php $isKey = \Illuminate\Support\Str::startsWith(session('info'), 'notifications.'); @endphp
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    @if($isKey)
+                        <span data-i18n="{{ session('info') }}">{{ session('info') }}</span>
+                    @else
+                        {{ session('info') }}
+                    @endif
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+            @yield('content')
+        </div>
     </div>
 
     <script>

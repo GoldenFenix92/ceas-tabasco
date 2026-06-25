@@ -22,7 +22,7 @@ class FolderController extends Controller
         $folder->parent_id = $request->parent_id;
         $folder->save();
 
-        return back()->with('success', 'Carpeta creada exitosamente.');
+        return back()->with('success', 'notifications.folder_created');
     }
 
     public function show(Folder $folder)
@@ -59,7 +59,7 @@ class FolderController extends Controller
 
         $folder->update(['name' => $request->name]);
 
-        return back()->with('success', 'Carpeta renombrada exitosamente.');
+        return back()->with('success', 'notifications.folder_renamed');
     }
 
     public function destroy(Folder $folder)
@@ -84,7 +84,7 @@ class FolderController extends Controller
 
         $folder->delete();
 
-        return back()->with('success', 'Carpeta eliminada exitosamente.');
+        return back()->with('success', 'notifications.folder_deleted');
     }
 
     public function share(Request $request, Folder $folder)
@@ -99,10 +99,10 @@ class FolderController extends Controller
 
         if (!$folder->sharedWith()->where('user_id', $user->id)->exists()) {
             $folder->sharedWith()->attach($user->id);
-            return back()->with('success', "Carpeta compartida con {$user->name}.");
+            return back()->with('success', 'notifications.folder_shared')->with('success_params', json_encode(['name' => $user->name]));
         }
 
-        return back()->with('info', "La carpeta ya está compartida con este usuario.");
+        return back()->with('info', 'notifications.folder_already_shared');
     }
 
     private function authorizeAccess(Folder $folder)

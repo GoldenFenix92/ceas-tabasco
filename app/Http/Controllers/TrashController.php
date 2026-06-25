@@ -23,7 +23,7 @@ class TrashController extends Controller
         $document = Auth::user()->documents()->onlyTrashed()->findOrFail($id);
         $document->restore();
 
-        return back()->with('success', 'Documento restaurado.');
+        return back()->with('success', 'notifications.document_restored');
     }
 
     public function restoreFolder($id)
@@ -31,7 +31,7 @@ class TrashController extends Controller
         $folder = Auth::user()->folders()->onlyTrashed()->findOrFail($id);
         $folder->restore();
 
-        return back()->with('success', 'Carpeta restaurada.');
+        return back()->with('success', 'notifications.folder_restored');
     }
 
     public function forceDeleteDocument($id)
@@ -44,7 +44,7 @@ class TrashController extends Controller
 
         $document->forceDelete();
 
-        return back()->with('success', 'Documento eliminado permanentemente.');
+        return back()->with('success', 'notifications.document_permanently_deleted');
     }
 
     public function forceDeleteFolder($id)
@@ -59,7 +59,7 @@ class TrashController extends Controller
 
         $folder->forceDelete();
 
-        return back()->with('success', 'Carpeta eliminada permanentemente.');
+        return back()->with('success', 'notifications.folder_permanently_deleted');
     }
 
     public function emptyTrash()
@@ -77,6 +77,6 @@ class TrashController extends Controller
             $folder->forceDelete();
         }
 
-        return back()->with('success', 'Papelera vaciada.');
+        return back()->with('success', 'notifications.trash_emptied');
     }
 }
