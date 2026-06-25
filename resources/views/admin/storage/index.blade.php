@@ -4,16 +4,6 @@
 @section('page-title', 'Administración de Almacenamiento')
 
 @section('content')
-    <div class="row mb-4">
-        <div class="col-md-12">
-            @if(session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-            @endif
-        </div>
-    </div>
 
     <div class="card">
         <div class="card-header">
