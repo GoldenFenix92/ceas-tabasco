@@ -392,7 +392,7 @@ class ImportController extends Controller
         $newName = Str::snake($request->new_name);
 
         if ($newName === $oldName) {
-            return redirect()->back()->with('error', 'El nuevo nombre es igual al anterior.');
+            return redirect()->back()->with('error', 'notifications.same_name_error');
         }
 
         // Renombrar físicamente la tabla si existe
