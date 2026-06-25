@@ -52,6 +52,9 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'enabled' => 'boolean',
+            'role_level' => 'integer',
+            'trash_retention_days' => 'integer',
+            'storage_limit_mb' => 'integer',
         ];
     }
     /**

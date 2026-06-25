@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\Correspondencia;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Correspondencia\StoreCorrespondenciaRequest;
+use App\Http\Requests\Correspondencia\UpdateCorrespondenciaRequest;
 use App\Models\CorrespondenciaRecepcionada;
 use App\Models\CorrespondenciaTurnado;
 use App\Models\Remitente;
 use App\Models\Destinatario;
 use App\Models\Asunto;
-use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class CorrespondenciaRecepcionadaController extends Controller
@@ -42,23 +43,9 @@ class CorrespondenciaRecepcionadaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreCorrespondenciaRequest $request)
     {
-        $validated = $request->validate([
-            'fecha' => 'required|date',
-            'tipo' => 'nullable|string|max:255',
-            'remitente_id' => 'nullable|exists:remitentes,id',
-            'destinatario_id' => 'nullable|exists:destinatarios,id',
-            'asunto_id' => 'nullable|exists:asuntos,id',
-            'asunto_texto' => 'nullable|string',
-            'comentario' => 'nullable|string',
-            'turnados' => 'nullable|array',
-            'turnados.*.nombre' => 'required|string',
-            'turnados.*.atender' => 'nullable|boolean',
-            'turnados.*.comentar' => 'nullable|boolean',
-            'turnados.*.conocimiento' => 'nullable|boolean',
-            'turnados.*.archivar' => 'nullable|boolean',
-        ]);
+        $validated = $request->validated();
 
         // Crear correspondencia
         $correspondencia = CorrespondenciaRecepcionada::create([
@@ -115,25 +102,11 @@ class CorrespondenciaRecepcionadaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateCorrespondenciaRequest $request, string $id)
     {
         $correspondencia = CorrespondenciaRecepcionada::findOrFail($id);
 
-        $validated = $request->validate([
-            'fecha' => 'required|date',
-            'tipo' => 'nullable|string|max:255',
-            'remitente_id' => 'nullable|exists:remitentes,id',
-            'destinatario_id' => 'nullable|exists:destinatarios,id',
-            'asunto_id' => 'nullable|exists:asuntos,id',
-            'asunto_texto' => 'nullable|string',
-            'comentario' => 'nullable|string',
-            'turnados' => 'nullable|array',
-            'turnados.*.nombre' => 'required|string',
-            'turnados.*.atender' => 'nullable|boolean',
-            'turnados.*.comentar' => 'nullable|boolean',
-            'turnados.*.conocimiento' => 'nullable|boolean',
-            'turnados.*.archivar' => 'nullable|boolean',
-        ]);
+        $validated = $request->validated();
 
         // Actualizar correspondencia
         $correspondencia->update([

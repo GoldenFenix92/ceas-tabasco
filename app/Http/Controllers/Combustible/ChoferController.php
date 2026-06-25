@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Combustible;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\Combustible\StoreChoferRequest;
+use App\Http\Requests\Combustible\UpdateChoferRequest;
 
 class ChoferController extends Controller
 {
@@ -38,14 +39,9 @@ class ChoferController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreChoferRequest $request)
     {
-        $validated = $request->validate([
-            'nombres' => 'required|string|max:255',
-            'apellidos' => 'required|string|max:255',
-            'cargo' => 'required|string|max:255',
-            'unidad' => 'nullable|string|max:100',
-        ]);
+        $validated = $request->validated();
 
         \App\Models\Chofer::create($validated);
 
@@ -73,16 +69,11 @@ class ChoferController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateChoferRequest $request, string $id)
     {
         $chofer = \App\Models\Chofer::findOrFail($id);
 
-        $validated = $request->validate([
-            'nombres' => 'required|string|max:255',
-            'apellidos' => 'required|string|max:255',
-            'cargo' => 'required|string|max:255',
-            'unidad' => 'nullable|string|max:100',
-        ]);
+        $validated = $request->validated();
 
         $chofer->update($validated);
 

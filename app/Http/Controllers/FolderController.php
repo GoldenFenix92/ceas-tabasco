@@ -2,19 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreFolderRequest;
+use App\Http\Requests\UpdateFolderRequest;
+use App\Http\Requests\ShareFolderRequest;
 use App\Models\Folder;
 use App\Models\User;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class FolderController extends Controller
 {
-    public function store(Request $request)
+    public function store(StoreFolderRequest $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'parent_id' => 'nullable|exists:folders,id',
-        ]);
+        $request->validated();
 
         $folder = new Folder();
         $folder->user_id = Auth::id();
@@ -49,13 +48,11 @@ class FolderController extends Controller
         ]);
     }
 
-    public function update(Request $request, Folder $folder)
+    public function update(UpdateFolderRequest $request, Folder $folder)
     {
         $this->authorizeAccess($folder);
 
-        $request->validate([
-            'name' => 'required|string|max:255',
-        ]);
+        $request->validated();
 
         $folder->update(['name' => $request->name]);
 
@@ -87,13 +84,11 @@ class FolderController extends Controller
         return back()->with('success', 'notifications.folder_deleted');
     }
 
-    public function share(Request $request, Folder $folder)
+    public function share(ShareFolderRequest $request, Folder $folder)
     {
         $this->authorizeAccess($folder);
 
-        $request->validate([
-            'user_id' => 'required|exists:users,id',
-        ]);
+        $request->validated();
 
         $user = User::findOrFail($request->user_id);
 

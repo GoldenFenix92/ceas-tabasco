@@ -3,11 +3,12 @@
 namespace App\Http\Controllers\Correspondencia;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Correspondencia\StoreGestionDatoRequest;
+use App\Http\Requests\Correspondencia\UpdateGestionDatoRequest;
 use App\Models\Remitente;
 use App\Models\Destinatario;
 use App\Models\Asunto;
 use App\Models\Turnado;
-use Illuminate\Http\Request;
 
 class GestionDatosController extends Controller
 {
@@ -68,16 +69,9 @@ class GestionDatosController extends Controller
     /**
      * Almacenar nuevo registro
      */
-    public function store(Request $request)
+    public function store(StoreGestionDatoRequest $request)
     {
-        $validated = $request->validate([
-            'tipo' => 'required|in:remitente,destinatario,asunto,turnado',
-            'nombre' => 'required|string|max:255|unique:' . $this->getTipoTable($request->tipo) . ',nombre'
-        ], [
-            'nombre.unique' => 'Este ' . $request->tipo . ' ya existe.',
-            'tipo.required' => 'Debe seleccionar un tipo.',
-            'nombre.required' => 'El nombre es obligatorio.'
-        ]);
+        $validated = $request->validated();
 
         $model = $this->getModel($request->tipo);
         $model::create(['nombre' => $validated['nombre']]);
@@ -88,14 +82,9 @@ class GestionDatosController extends Controller
     /**
      * Actualizar registro existente
      */
-    public function update(Request $request, $tipo, $id)
+    public function update(UpdateGestionDatoRequest $request, $tipo, $id)
     {
-        $validated = $request->validate([
-            'nombre' => 'required|string|max:255|unique:' . $this->getTipoTable($tipo) . ',nombre,' . $id
-        ], [
-            'nombre.unique' => 'Este nombre ya existe.',
-            'nombre.required' => 'El nombre es obligatorio.'
-        ]);
+        $validated = $request->validated();
 
         $model = $this->getModel($tipo);
         $registro = $model::findOrFail($id);

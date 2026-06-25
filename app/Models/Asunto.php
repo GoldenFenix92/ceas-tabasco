@@ -23,6 +23,11 @@ class Asunto extends Model
         });
     }
 
+    public function correspondencias()
+    {
+        return $this->hasMany(CorrespondenciaRecepcionada::class);
+    }
+
     protected function casts(): array
     {
         return [

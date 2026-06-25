@@ -1,0 +1,19 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+
+    paths:
+        - app/
+
+    level: 5
+
+    excludePaths:
+        - ./*/*/FileToReplace.php
+
+    parallel:
+        maximumNumberOfProcesses: 4
+
+    ignoreErrors:
+
+    checkMissingIterableValueType: false

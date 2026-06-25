@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\AdminUpdateUserRequest;
 use App\Models\User;
 use App\Models\Document;
 use App\Models\SolicitudCombustible;
@@ -64,14 +64,9 @@ class AdminController extends Controller
     /**
      * Update user information.
      */
-    public function updateUser(Request $request, User $user)
+    public function updateUser(AdminUpdateUserRequest $request, User $user)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $user->id],
-            'categoria' => ['nullable', 'string', 'max:255'],
-            'funciones' => ['nullable', 'string'],
-        ]);
+        $validated = $request->validated();
 
         $user->update([
             'name' => $validated['name'],

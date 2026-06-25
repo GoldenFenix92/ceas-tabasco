@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\ImportExcelRequest;
+use App\Http\Requests\RenameSheetRequest;
+use App\Jobs\ProcessExcelImport;
 use App\Models\Dato;
-use App\Imports\DatosImport;
-use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Storage;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class ReporteController extends Controller
@@ -24,40 +25,31 @@ class ReporteController extends Controller
     /**
      * Import Excel file and store data in database
      */
-    public function importarExcel(Request $request)
+    public function importarExcel(ImportExcelRequest $request)
     {
-        $request->validate([
-            'archivo' => 'required|mimes:xlsx,xls,csv|max:10240', // Max 10MB
-            'filas_encabezado' => 'nullable|integer|min:1|max:5'
-        ]);
+        $request->validated();
 
-        try {
-            $filasEncabezado = $request->input('filas_encabezado', 1);
-            $file = $request->file('archivo');
-            $nombreArchivo = $file->getClientOriginalName();
-            $path = $file->getRealPath();
+        $file = $request->file('archivo');
+        $storedPath = $file->store('imports');
 
-            // Detectar nombres de hojas antes de importar
-            $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReaderForFile($path);
-            $reader->setReadDataOnly(true);
-            $sheetNames = $reader->listWorksheetNames($path);
+        $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReaderForFile($file->getRealPath());
+        $reader->setReadDataOnly(true);
+        $sheetNames = $reader->listWorksheetNames($file->getRealPath());
 
-            // Importar usando la clase DatosImport pasando los nombres de las hojas
-            Excel::import(
-                new DatosImport($filasEncabezado, $nombreArchivo, $sheetNames),
-                $file
-            );
+        ProcessExcelImport::dispatch(
+            filePath: Storage::path($storedPath),
+            originalName: $file->getClientOriginalName(),
+            headerRows: $request->input('filas_encabezado', 1),
+            sheetNames: $sheetNames,
+            userId: auth()->id(),
+        );
 
-            // Contar hojas importadas
-            $numHojas = count($sheetNames);
-            $mensaje = $numHojas > 1
-                ? "¡{$numHojas} hojas importadas correctamente!"
-                : "¡Datos importados correctamente!";
+        $numHojas = count($sheetNames);
+        $mensaje = $numHojas > 1
+            ? "¡{$numHojas} hojas en proceso de importación!"
+            : "Archivo en proceso de importación.";
 
-            return back()->with('success', $mensaje);
-        } catch (\Exception $e) {
-            return back()->with('error', 'Error al importar el archivo: ' . $e->getMessage());
-        }
+        return back()->with('success', $mensaje);
     }
 
     /**
@@ -116,12 +108,9 @@ class ReporteController extends Controller
     /**
      * Rename a specific sheet
      */
-    public function renombrarHoja(Request $request)
+    public function renombrarHoja(RenameSheetRequest $request)
     {
-        $request->validate([
-            'viejo_nombre' => 'required|string',
-            'nuevo_nombre' => 'required|string|max:255'
-        ]);
+        $request->validated();
 
         try {
             Dato::where('nombre_hoja', $request->viejo_nombre)

@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreAutoridadRequest;
+use App\Http\Requests\UpdateAutoridadRequest;
 use App\Models\Autoridad;
-use Illuminate\Http\Request;
 
 class AutoridadController extends Controller
 {
@@ -19,12 +20,9 @@ class AutoridadController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreAutoridadRequest $request)
     {
-        $validated = $request->validate([
-            'nombre_completo' => 'required|string|max:255',
-            'cargo' => 'required|string|max:255',
-        ]);
+        $validated = $request->validated();
 
         Autoridad::create($validated);
 
@@ -35,14 +33,11 @@ class AutoridadController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateAutoridadRequest $request, string $id)
     {
         $autoridad = Autoridad::findOrFail($id);
 
-        $validated = $request->validate([
-            'nombre_completo' => 'required|string|max:255',
-            'cargo' => 'required|string|max:255',
-        ]);
+        $validated = $request->validated();
 
         $autoridad->update($validated);
 

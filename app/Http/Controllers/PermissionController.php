@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\UpdateUserPermissionsRequest;
+use App\Http\Requests\UpdateUserLevelRequest;
 use App\Models\User;
 use App\Models\Permission;
 use App\Models\Role;
@@ -53,12 +54,9 @@ class PermissionController extends Controller
     /**
      * Update user permissions.
      */
-    public function updateUserPermissions(Request $request, User $user)
+    public function updateUserPermissions(UpdateUserPermissionsRequest $request, User $user)
     {
-        $request->validate([
-            'permissions' => 'required|array',
-            'permissions.*' => 'exists:permissions,id',
-        ]);
+        $request->validated();
 
         // Prevent modifying admin user from non-admin
         if ($user->email === config('app.admin_email') && auth()->user()->email !== config('app.admin_email')) {
@@ -103,12 +101,9 @@ class PermissionController extends Controller
     /**
      * Update user level.
      */
-    public function updateUserLevel(Request $request, User $user)
+    public function updateUserLevel(UpdateUserLevelRequest $request, User $user)
     {
-        $request->validate([
-            'level' => 'required|integer|min:1|max:5',
-            'role_id' => 'nullable|exists:roles,id',
-        ]);
+        $request->validated();
 
         // Prevent modifying admin user from non-admin
         if ($user->email === config('app.admin_email') && auth()->user()->email !== config('app.admin_email')) {

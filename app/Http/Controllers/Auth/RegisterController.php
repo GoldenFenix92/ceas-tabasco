@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -21,15 +21,9 @@ class RegisterController extends Controller
     /**
      * Handle registration request.
      */
-    public function register(Request $request)
+    public function register(RegisterRequest $request)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'categoria' => ['nullable', 'string', 'max:255'],
-            'funciones' => ['nullable', 'string'],
-        ]);
+        $validated = $request->validated();
 
         // Find basic role (Level 1)
         $basicRole = \App\Models\Role::where('level', 1)->first();

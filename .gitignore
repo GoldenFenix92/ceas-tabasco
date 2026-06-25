@@ -29,7 +29,6 @@
 /node_modules
 npm-debug.log
 yarn-error.log
-package-lock.json
 
 # IDE & Editors
 /.fleet
@@ -55,6 +54,15 @@ Desktop.ini
 # Laravel Homestead
 Homestead.json
 Homestead.yaml
+
+# Generated IDE helpers
+_ide_helper.php
+.phpstorm.meta.php
+
+# Filament published assets (regenerated via php artisan filament:install)
+/public/css
+/public/js
+/public/fonts
 
 # Backups & Temp
 *.backup

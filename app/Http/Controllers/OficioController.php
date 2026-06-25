@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreOficioRequest;
+use App\Http\Requests\UpdateOficioRequest;
 use App\Models\Oficio;
 use App\Models\Autoridad;
 use Illuminate\Http\Request;
@@ -33,38 +35,9 @@ class OficioController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreOficioRequest $request)
     {
-        // Validación base
-        $rules = [
-            'tipo_oficio' => 'required|in:pase_salida,dia_extraordinario,vacaciones',
-        ];
-
-        // Validación condicional para día extraordinario
-        if ($request->tipo_oficio === 'dia_extraordinario') {
-            $rules = array_merge($rules, [
-                'numero_oficio' => 'required|integer',
-                'dia_solicitado' => 'required|date',
-                'dia_fin' => 'nullable|date|after_or_equal:dia_solicitado',
-                'nombres' => 'required|string|max:255',
-                'apellidos' => 'required|string|max:255',
-                'area_adscripcion' => 'required|string|max:255',
-            ]);
-        }
-
-        // Validación condicional para pase de salida
-        if ($request->tipo_oficio === 'pase_salida') {
-            $rules = array_merge($rules, [
-                'numero_oficio' => 'required|integer',
-                'horas_solicitadas' => 'required|integer|min:2|max:8',
-                'fecha_pase' => 'required|date',
-                'nombres' => 'required|string|max:255',
-                'apellidos' => 'required|string|max:255',
-                'area_adscripcion' => 'required|string|max:255',
-            ]);
-        }
-
-        $validated = $request->validate($rules);
+        $validated = $request->validated();
         $validated['user_id'] = Auth::id();
 
         // Procesar día extraordinario
@@ -145,42 +118,11 @@ class OficioController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateOficioRequest $request, string $id)
     {
         $oficio = Oficio::findOrFail($id);
         
-        // Validación base
-        $rules = [
-            'tipo_oficio' => 'sometimes|in:pase_salida,dia_extraordinario,vacaciones',
-        ];
-
-        // Para día extraordinario
-        $tipoOficio = $request->tipo_oficio ?? $oficio->tipo_oficio;
-        
-        if ($tipoOficio === 'dia_extraordinario') {
-            $rules = array_merge($rules, [
-                'numero_oficio' => 'required|integer',
-                'dia_solicitado' => 'required|date',
-                'dia_fin' => 'nullable|date|after_or_equal:dia_solicitado',
-                'nombres' => 'required|string|max:255',
-                'apellidos' => 'required|string|max:255',
-                'area_adscripcion' => 'required|string|max:255',
-            ]);
-        }
-
-        // Para pase de salida
-        if ($tipoOficio === 'pase_salida') {
-            $rules = array_merge($rules, [
-                'numero_oficio' => 'required|integer',
-                'horas_solicitadas' => 'required|integer|min:2|max:8',
-                'fecha_pase' => 'required|date',
-                'nombres' => 'required|string|max:255',
-                'apellidos' => 'required|string|max:255',
-                'area_adscripcion' => 'required|string|max:255',
-            ]);
-        }
-
-        $validated = $request->validate($rules);
+        $validated = $request->validated();
 
         // Procesar día extraordinario
         if ($tipoOficio === 'dia_extraordinario') {

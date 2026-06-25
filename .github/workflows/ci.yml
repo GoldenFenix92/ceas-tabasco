@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: zip, dom, mbstring, pdo_sqlite
+          tools: composer:v2
+      - run: composer install --no-progress --prefer-dist
+      - run: vendor/bin/pint --test
+
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: zip, dom, mbstring, pdo_sqlite
+          tools: composer:v2
+      - run: composer install --no-progress --prefer-dist
+      - run: vendor/bin/phpstan analyse --configuration=phpstan.neon --no-progress
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: zip, dom, mbstring, pdo_sqlite
+          tools: composer:v2
+      - run: cp .env.example .env
+      - run: composer install --no-progress --prefer-dist
+      - run: php artisan key:generate
+      - run: vendor/bin/phpunit

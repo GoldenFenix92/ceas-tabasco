@@ -35,6 +35,11 @@ class Oficio extends Model
         'dia_fin' => 'date',
         'fecha_pase' => 'date',
         'es_rango' => 'boolean',
+        'numero_oficio' => 'integer',
+        'dias_totales' => 'integer',
+        'horas_solicitadas' => 'integer',
+        'mes_solicitud' => 'integer',
+        'deleted_at' => 'datetime',
     ];
 
     public function user()

@@ -21,6 +21,11 @@ class Directivo extends Model
         return "{$this->nombres} {$this->apellidos}";
     }
 
+    public function unidad()
+    {
+        return $this->belongsTo(Unidad::class, 'unidad', 'inventario');
+    }
+
     public function solicitudesAutoriza()
     {
         return $this->hasMany(SolicitudCombustible::class, 'autoriza_id');

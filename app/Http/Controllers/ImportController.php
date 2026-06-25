@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\ImportRequest;
+use App\Jobs\ProcessPasteImport;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Schema;
@@ -79,37 +80,24 @@ class ImportController extends Controller
         return view('import-demo', compact('tables', 'selectedTable', 'tableData', 'columns', 'suggestions', 'search'));
     }
 
-    public function processPaste(Request $request)
+    public function processPaste(ImportRequest $request)
     {
-        $request->validate([
-            'import_mode' => 'required|in:create,append',
-            'pasted_data' => 'required|string',
-        ]);
+        $request->validated();
 
         $mode = $request->import_mode;
         $dataRaw = $request->pasted_data;
-        $tableName = '';
-        $columns = [];
         $ignoreFirstCol = $request->has('ignore_first_col') && $mode === 'append';
 
         if ($mode === 'create') {
-            $request->validate([
-                'new_table_name' => 'required|string|max:64',
-                'pasted_headers' => 'required|string',
-            ]);
-
             $tableName = Str::snake($request->new_table_name);
             if (Schema::hasTable($tableName)) {
                 return redirect()->route('import.index')->with('error', "La tabla '$tableName' ya existe. Por favor elige otro nombre.");
             }
 
-            // Procesar encabezados
             $headers = explode("\t", trim(str_replace("\r", "", $request->pasted_headers)));
+            $columns = [];
             foreach ($headers as $index => $header) {
-                // Sanitizar el encabezado para crear un nombre de columna válido
                 $sanitized = $header ? $this->sanitizeColumnName(trim($header)) : "columna_" . ($index + 1);
-
-                // Asegurar que el nombre sea único
                 $originalSlug = $sanitized;
                 $counter = 1;
                 while (in_array($sanitized, $columns)) {
@@ -118,132 +106,31 @@ class ImportController extends Controller
                 $columns[$index] = $sanitized;
             }
 
-            // Crear tabla
-            Schema::create($tableName, function ($table) use ($columns) {
-                $table->id();
-                foreach ($columns as $col) {
-                    $table->text($col)->nullable();
-                }
-                $table->timestamps();
-            });
-
-        } else { // Append Mode
-            $request->validate([
-                'target_table' => 'required|string',
-            ]);
-
+            $isNewTable = true;
+        } else {
             $tableName = $request->target_table;
             if (!Schema::hasTable($tableName)) {
                 return redirect()->route('import.index')->with('error', "La tabla '$tableName' no existe.");
             }
 
-            // Obtener columnas existentes (excluyendo id y timestamps)
             $allColumns = Schema::getColumnListing($tableName);
-            $columns = array_values(array_filter($allColumns, function ($col) {
-                return !in_array($col, ['id', 'created_at', 'updated_at']);
-            }));
+            $columns = array_values(array_filter($allColumns, fn($col) => !in_array($col, ['id', 'created_at', 'updated_at'])));
+            $isNewTable = false;
         }
 
-        // Preparar lógica de consecutivos (solo en Append y si hay columnas)
-        $consecutiveCol = $columns[0] ?? null;
-        $currentMax = 0;
-        if ($mode === 'append' && $consecutiveCol) {
-            $columnList = Schema::getColumnListing($tableName);
-            if (in_array($consecutiveCol, $columnList, true)) {
-                $currentMax = DB::table($tableName)->whereNotNull($consecutiveCol)
-                    ->max(DB::raw('CAST(' . $consecutiveCol . ' AS UNSIGNED)')) ?? 0;
-            }
-        }
-
-        // Procesar datos
-        $rows = explode("\n", str_replace("\r", "", $dataRaw));
-
-        $count = 0;
-        $insertChunk = [];
-
-        foreach ($rows as $rowLine) {
-            if (trim($rowLine) === '')
-                continue;
-
-            $cells = explode("\t", $rowLine);
-
-            $insertData = [
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
-
-            // Manejo especial para la primera columna (Consecutivo)
-            if ($consecutiveCol) {
-                $shouldGenerate = false;
-
-                if ($ignoreFirstCol) {
-                    // Si ignoramos, quitamos el primer dato de cells y forzamos generación
-                    if (!empty($cells))
-                        array_shift($cells);
-                    $shouldGenerate = true;
-                } elseif (empty($cells[0]) || trim($cells[0]) === '') {
-                    // Si no ignoramos pero viene vacío, generamos
-                    $shouldGenerate = true;
-                }
-
-                if ($shouldGenerate) {
-                    $currentMax++;
-                    $insertData[$consecutiveCol] = str_pad($currentMax, 3, '0', STR_PAD_LEFT);
-                } else {
-                    // Usar el valor que viene (limpiándolo)
-                    $insertData[$consecutiveCol] = $this->cleanValue(trim($cells[0]));
-                }
-            }
-
-            // Mapear el resto de columnas
-            // Si ignoreFirstCol es true, cells ya fue desplazado (shift), así que cells[0] ahora corresponde a columns[1]
-            // Si NO ignoreFirstCol: cells[0] ya se usó para consecutiveCol, así que seguimos con columns[1] usando cells[1]
-
-            $startIndex = 1; // Empezamos desde la segunda columna
-
-            for ($i = $startIndex; $i < count($columns); $i++) {
-                $colName = $columns[$i];
-
-                // Índice en cells:
-                // Si ignoreFirstCol: cells[0] es la columna 1. Así que index = $i - 1.
-                // Si NO ignoreFirstCol: cells[1] es la columna 1. Así que index = $i.
-                $cellIndex = $ignoreFirstCol ? ($i - 1) : $i;
-
-                $value = isset($cells[$cellIndex]) ? trim($cells[$cellIndex]) : null;
-
-                if ($value !== null && $value !== '') {
-                    $insertData[$colName] = $this->cleanValue($value);
-                } else {
-                    $insertData[$colName] = null;
-                }
-            }
-
-            $insertChunk[] = $insertData;
-            $count++;
-
-            if (count($insertChunk) >= 100) {
-                DB::table($tableName)->insert($insertChunk);
-                $insertChunk = [];
-            }
-        }
-
-        if (!empty($insertChunk)) {
-            DB::table($tableName)->insert($insertChunk);
-        }
-
-        // Registrar en historial si es nuevo
-        if ($mode === 'create') {
-            $historyFile = 'imported_tables.json';
-            $history = Storage::exists($historyFile) ? json_decode(Storage::get($historyFile), true) : [];
-            if (!in_array($tableName, $history)) {
-                $history[] = $tableName;
-                Storage::put($historyFile, json_encode($history));
-            }
-        }
+        ProcessPasteImport::dispatch(
+            mode: $mode,
+            dataRaw: $dataRaw,
+            tableName: $tableName,
+            columns: $columns,
+            ignoreFirstCol: $ignoreFirstCol,
+            isNewTable: $isNewTable,
+            userId: auth()->id(),
+        );
 
         $msg = $mode === 'create'
-            ? "Tabla '$tableName' creada exitosamente con $count registros."
-            : "Se han anexado $count registros a la tabla '$tableName'.";
+            ? "Tabla '$tableName' en proceso de creación."
+            : "Importación de datos en proceso para la tabla '$tableName'.";
 
         return redirect()->route('import.index', ['table' => $tableName])->with('success', $msg);
     }

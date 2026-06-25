@@ -524,7 +524,7 @@
         }
     </style>
 
-    @vite(['resources/js/app.js', 'resources/js/theme.js', 'resources/js/language.js'])
+    @vite(['resources/js/app.ts', 'resources/js/theme.ts', 'resources/js/language.ts'])
 </head>
 
 <body>

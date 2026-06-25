@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Combustible;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\Combustible\StoreAreaSolicitanteRequest;
+use App\Http\Requests\Combustible\UpdateAreaSolicitanteRequest;
 
 class AreaSolicitanteController extends Controller
 {
@@ -32,12 +33,9 @@ class AreaSolicitanteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreAreaSolicitanteRequest $request)
     {
-        $validated = $request->validate([
-            'nombre' => 'required|string|max:255',
-            'activo' => 'nullable|boolean',
-        ]);
+        $validated = $request->validated();
 
         $validated['activo'] = $request->has('activo');
 
@@ -67,14 +65,11 @@ class AreaSolicitanteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateAreaSolicitanteRequest $request, string $id)
     {
         $area = \App\Models\AreaSolicitante::findOrFail($id);
 
-        $validated = $request->validate([
-            'nombre' => 'required|string|max:255',
-            'activo' => 'nullable|boolean',
-        ]);
+        $validated = $request->validated();
 
         $validated['activo'] = $request->has('activo');
 

@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Combustible;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\Combustible\StoreSolicitudRequest;
+use App\Http\Requests\Combustible\UpdateSolicitudRequest;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class SolicitudCombustibleController extends Controller
@@ -31,23 +32,9 @@ class SolicitudCombustibleController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreSolicitudRequest $request)
     {
-        $validated = $request->validate([
-            'area_solicitante_id' => 'required|exists:areas_solicitantes,id',
-            'fecha' => 'required|date',
-            'monto' => 'required|numeric|min:0',
-            'unidad_id' => 'nullable|string',
-            'distancia_km' => 'nullable|numeric|min:0',
-            'kilometraje_inicial' => 'nullable|numeric|min:0',
-            'kilometraje_final' => 'nullable|numeric|min:0',
-            'solicita_tipo' => 'required|in:directivo,chofer',
-            'solicita_id' => 'required|integer',
-            'autoriza_id' => 'required|exists:directivos,id',
-            'recibe_tipo' => 'required|in:directivo,chofer',
-            'recibe_id' => 'required|integer',
-            'actividades' => 'nullable|string',
-        ]);
+        $validated = $request->validated();
 
         // Remove unidad_id if empty
         if (empty($validated['unidad_id'])) {
@@ -89,25 +76,11 @@ class SolicitudCombustibleController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateSolicitudRequest $request, string $id)
     {
         $solicitud = \App\Models\SolicitudCombustible::findOrFail($id);
 
-        $validated = $request->validate([
-            'area_solicitante_id' => 'required|exists:areas_solicitantes,id',
-            'fecha' => 'required|date',
-            'monto' => 'required|numeric|min:0',
-            'unidad_id' => 'nullable|string',
-            'distancia_km' => 'nullable|numeric|min:0',
-            'kilometraje_inicial' => 'nullable|numeric|min:0',
-            'kilometraje_final' => 'nullable|numeric|min:0',
-            'solicita_tipo' => 'required|in:directivo,chofer',
-            'solicita_id' => 'required|integer',
-            'autoriza_id' => 'required|exists:directivos,id',
-            'recibe_tipo' => 'required|in:directivo,chofer',
-            'recibe_id' => 'required|integer',
-            'actividades' => 'nullable|string',
-        ]);
+        $validated = $request->validated();
 
         if (empty($validated['unidad_id'])) {
             $validated['unidad_id'] = null;

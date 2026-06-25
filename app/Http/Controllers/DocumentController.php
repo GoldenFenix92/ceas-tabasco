@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreDocumentRequest;
+use App\Http\Requests\ShareDocumentRequest;
+use App\Http\Requests\MoveDocumentRequest;
 use App\Models\Document;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -56,14 +59,9 @@ class DocumentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreDocumentRequest $request)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'file' => 'required|file|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,txt,jpg,jpeg,png,gif,zip,rar|max:10240',
-            'folder_id' => 'nullable|exists:folders,id',
-        ]);
+        $request->validated();
 
         $user = Auth::user();
         $fileSize = $request->file('file')->getSize() / 1024; // KB
@@ -138,15 +136,13 @@ class DocumentController extends Controller
     /**
      * Share the specified resource with another user.
      */
-    public function share(Request $request, Document $document)
+    public function share(ShareDocumentRequest $request, Document $document)
     {
         if (Auth::id() !== $document->user_id) {
             abort(403, 'Solo el propietario puede compartir este documento.');
         }
 
-        $request->validate([
-            'user_id' => 'required|exists:users,id'
-        ]);
+        $request->validated();
 
         $user = User::findOrFail($request->user_id);
 
@@ -162,16 +158,14 @@ class DocumentController extends Controller
     /**
      * Move the specified resource to a folder.
      */
-    public function move(Request $request, Document $document)
+    public function move(MoveDocumentRequest $request, Document $document)
     {
         // Ensure user owns the document
         if ($document->user_id !== auth()->id()) {
             abort(403);
         }
 
-        $request->validate([
-            'folder_id' => 'nullable|exists:folders,id',
-        ]);
+        $request->validated();
 
         // Verify folder ownership if not null
         if ($request->folder_id) {

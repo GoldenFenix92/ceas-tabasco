@@ -32,6 +32,7 @@ class SolicitudCombustible extends Model
         'distancia_km' => 'decimal:2',
         'kilometraje_inicial' => 'decimal:2',
         'kilometraje_final' => 'decimal:2',
+        'deleted_at' => 'datetime',
     ];
 
     public function areaSolicitante()

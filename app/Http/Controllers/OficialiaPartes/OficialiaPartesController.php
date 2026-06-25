@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\OficialiaPartes;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\GeneratePdfRequest;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class OficialiaPartesController extends Controller
@@ -13,12 +13,9 @@ class OficialiaPartesController extends Controller
         return view('oficialia-partes.index');
     }
 
-    public function generatePdf(Request $request)
+    public function generatePdf(GeneratePdfRequest $request)
     {
-        $request->validate([
-            'numero_inicial' => 'required|integer|min:1',
-            'cantidad_hojas' => 'required|integer|min:1|max:100'
-        ]);
+        $request->validated();
 
         $numeroInicial = $request->input('numero_inicial');
         $cantidadHojas = $request->input('cantidad_hojas');

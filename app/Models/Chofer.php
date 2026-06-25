@@ -23,6 +23,11 @@ class Chofer extends Model
         return "{$this->nombres} {$this->apellidos}";
     }
 
+    public function unidad()
+    {
+        return $this->belongsTo(Unidad::class, 'unidad', 'inventario');
+    }
+
     public function unidades()
     {
         return $this->hasMany(Unidad::class);

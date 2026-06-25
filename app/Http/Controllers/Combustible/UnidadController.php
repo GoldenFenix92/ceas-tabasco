@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Combustible;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\Combustible\StoreUnidadRequest;
+use App\Http\Requests\Combustible\UpdateUnidadRequest;
 
 class UnidadController extends Controller
 {
@@ -42,16 +43,9 @@ class UnidadController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreUnidadRequest $request)
     {
-        $validated = $request->validate([
-            'inventario' => 'required|string|max:100|unique:unidades,inventario',
-            'placa' => 'nullable|string|max:50',
-            'marca' => 'required|string|max:100',
-            'modelo' => 'required|string|max:100',
-            'serie' => 'nullable|string|max:100',
-            'chofer_id' => 'nullable|exists:choferes,id',
-        ]);
+        $validated = $request->validated();
 
         \App\Models\Unidad::create($validated);
 
@@ -79,18 +73,11 @@ class UnidadController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateUnidadRequest $request, string $id)
     {
         $unidad = \App\Models\Unidad::findOrFail($id);
 
-        $validated = $request->validate([
-            'inventario' => 'required|string|max:100|unique:unidades,inventario,' . $id,
-            'placa' => 'nullable|string|max:50',
-            'marca' => 'required|string|max:100',
-            'modelo' => 'required|string|max:100',
-            'serie' => 'nullable|string|max:100',
-            'chofer_id' => 'nullable|exists:choferes,id',
-        ]);
+        $validated = $request->validated();
 
         $unidad->update($validated);
 

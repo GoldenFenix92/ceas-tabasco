@@ -22,6 +22,8 @@ class CorrespondenciaRecepcionada extends Model
         'comentario'
     ];
 
+    protected $with = ['remitente', 'destinatario', 'asunto'];
+
     protected $casts = [
         'fecha' => 'date',
     ];

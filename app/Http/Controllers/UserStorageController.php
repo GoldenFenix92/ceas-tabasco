@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UserStorageRequest;
 use App\Models\User;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class UserStorageController extends Controller
@@ -32,15 +32,13 @@ class UserStorageController extends Controller
     /**
      * Update user storage limit.
      */
-    public function update(Request $request, User $user)
+    public function update(UserStorageRequest $request, User $user)
     {
         if (Auth::user()->email !== config('app.admin_email')) {
             abort(403, 'Acceso denegado.');
         }
 
-        $validated = $request->validate([
-            'storage_limit_mb' => 'required|integer|min:100|max:1048576', // Min 100MB, Max 1TB
-        ]);
+        $validated = $request->validated();
 
         $user->update([
             'storage_limit_mb' => $validated['storage_limit_mb'],

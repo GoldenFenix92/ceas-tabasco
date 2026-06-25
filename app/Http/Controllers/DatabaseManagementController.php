@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\DatabaseBackupRequest;
+use App\Http\Requests\DatabaseRestoreRequest;
+use App\Jobs\ProcessDatabaseBackup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Schema;
@@ -72,31 +74,27 @@ class DatabaseManagementController extends Controller
         return view('admin.database.index', compact('tables', 'backups'));
     }
 
-    public function backup(Request $request)
+    public function backup(DatabaseBackupRequest $request)
     {
-        $request->validate([
-            'format' => 'required|in:sql,csv',
-            'tables' => 'required|array',
-            'tables.*' => 'string',
-            'filename' => 'nullable|string|max:100|regex:/^[a-zA-Z0-9_-]+$/',
-        ]);
+        $request->validated();
 
         $tables = $this->filterValidTables($request->input('tables'));
         $format = $request->input('format');
 
-        // Use custom filename or generate default
         $customFilename = $request->input('filename');
-        if ($customFilename) {
-            $filename = $customFilename . '_' . date('Y-m-d_H-i-s');
-        } else {
-            $filename = 'backup_' . date('Y-m-d_H-i-s');
-        }
+        $filename = $customFilename
+            ? $customFilename . '_' . date('Y-m-d_H-i-s')
+            : 'backup_' . date('Y-m-d_H-i-s');
 
-        if ($format === 'sql') {
-            return $this->backupSql($tables, $filename);
-        } else {
-            return $this->backupCsv($tables, $filename);
-        }
+        ProcessDatabaseBackup::dispatch(
+            format: $format,
+            tables: $tables,
+            filename: $filename,
+            userId: auth()->id(),
+        );
+
+        $label = $format === 'sql' ? 'SQL' : 'CSV';
+        return back()->with('success', "Backup {$label} en proceso. El archivo estará disponible en breve.");
     }
 
     private function backupSql($tables, $filename)
@@ -186,11 +184,9 @@ class DatabaseManagementController extends Controller
         return back()->with('success', 'Backup CSV creado exitosamente. Se crearon ' . $filesCreated . ' archivos en la carpeta: ' . $filename);
     }
 
-    public function restore(Request $request)
+    public function restore(DatabaseRestoreRequest $request)
     {
-        $request->validate([
-            'backup_file' => 'required',
-        ]);
+        $request->validated();
 
         $path = 'backups/' . $request->input('backup_file');
         if (!Storage::exists($path)) {
