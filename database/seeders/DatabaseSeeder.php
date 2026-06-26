@@ -3,12 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
 
     /**
      * Seed the application's database.
@@ -21,6 +19,14 @@ class DatabaseSeeder extends Seeder
             PermissionSeeder::class,
             TestUserSeeder::class,
             AreaSolicitanteSeeder::class,
+            TurnadoSeeder::class,
+            RemitenteSeeder::class,
+            DestinatarioSeeder::class,
+            AsuntoSeeder::class,
+            UnidadSeeder::class,
+            ChoferSeeder::class,
+            DirectivoSeeder::class,
+            DemoDataSeeder::class,
         ]);
     }
 }

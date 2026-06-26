@@ -71,6 +71,9 @@ _ide_helper.php
 *.old
 public/translations_backup.json
 
+# Database (SQLite demo - archivo generado)
+/database/*.sqlite
+
 # Database backups (generados por la app)
 /storage/backups
 /storage/app/backups

@@ -43,7 +43,7 @@ class ProcessPasteImport implements ShouldQueue
             if (in_array($consecutiveCol, $columnList, true)) {
                 $currentMax = DB::table($this->tableName)
                     ->whereNotNull($consecutiveCol)
-                    ->max(DB::raw('CAST(' . $consecutiveCol . ' AS UNSIGNED)')) ?? 0;
+                    ->max(DB::raw('CAST(' . $consecutiveCol . ' AS ' . (DB::getDriverName() === 'sqlite' ? 'INTEGER' : 'UNSIGNED') . ')')) ?? 0;
             }
         }
 

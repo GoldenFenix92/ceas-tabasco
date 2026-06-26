@@ -205,7 +205,7 @@ class DatabaseManagementController extends Controller
                 // Restore from CSV folder
                 $csvFiles = Storage::files($path);
 
-                DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+                $this->disableForeignKeys();
 
                 $tablesRestored = 0;
                 foreach ($csvFiles as $file) {
@@ -244,7 +244,7 @@ class DatabaseManagementController extends Controller
                     }
                 }
 
-                DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+                $this->enableForeignKeys();
                 return back()->with('success', 'Base de datos restaurada exitosamente desde CSV. Se restauraron ' . $tablesRestored . ' tablas.');
             }
         }
@@ -278,7 +278,7 @@ class DatabaseManagementController extends Controller
         $currentDb = config('database.connections.' . config('database.default') . '.database');
         $excludeTables = ['migrations', 'sessions', 'cache', 'cache_locks', 'jobs', 'failed_jobs'];
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        $this->disableForeignKeys();
 
         foreach ($allTables as $table) {
             // Only process tables from current database
@@ -305,8 +305,26 @@ class DatabaseManagementController extends Controller
             }
         }
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        $this->enableForeignKeys();
 
         return back()->with('success', 'notifications.db_reset');
+    }
+
+    private function disableForeignKeys(): void
+    {
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement('PRAGMA foreign_keys = OFF;');
+        } else {
+            DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        }
+    }
+
+    private function enableForeignKeys(): void
+    {
+        if (DB::getDriverName() === 'sqlite') {
+            DB::statement('PRAGMA foreign_keys = ON;');
+        } else {
+            DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        }
     }
 }

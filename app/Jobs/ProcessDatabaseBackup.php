@@ -22,6 +22,10 @@ class ProcessDatabaseBackup implements ShouldQueue
     public function handle(): void
     {
         if ($this->format === 'sql') {
+            if (DB::getDriverName() !== 'mysql') {
+                $this->fail(new \RuntimeException('SQL backup solo disponible con driver MySQL. Usa CSV para otros motores.'));
+                return;
+            }
             $this->backupSql();
         } else {
             $this->backupCsv();

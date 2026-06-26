@@ -18,6 +18,62 @@
 
 ---
 
+## Demo / Portafolio
+
+> **Enlace directo:** [github.com/GoldenFenix92/ceas-tabasco](https://github.com/GoldenFenix92/ceas-tabasco)
+
+Esta versión incluye datos demo precargados (correspondencias, oficios, documentos, solicitudes de combustible, catálogos) para que puedas explorar todas las funcionalidades del sistema sin necesidad de configurar una base de datos MySQL.
+
+### Requisitos
+- **PHP** >= 8.2 (compatible con 8.5+)
+- **Composer** >= 2.0
+- **Node.js** >= 18.x + NPM
+
+### Setup (3 minutos)
+
+```bash
+# 1. Clonar
+git clone https://github.com/GoldenFenix92/ceas-tabasco.git
+cd ceas-tabasco
+
+# 2. Copiar configuración demo
+copy .env.example .env
+
+# 3. Generar key
+php artisan key:generate
+
+# 4. Crear base de datos SQLite
+type nul > database\database.sqlite
+
+# 5. Instalar dependencias
+composer install
+npm install && npm run build
+
+# 6. Migrar + seed (crea tablas + datos demo)
+php artisan migrate:fresh --seed
+
+# 7. Iniciar servidor
+php artisan serve
+```
+
+Luego abre **http://localhost:8000** e inicia sesión con:
+
+| Rol | Email | Contraseña |
+|---|---|---|
+| **Administrador** | `admin@ceas-demo.com` | `password123` |
+| **Usuario de prueba** | `usuario@ceas-demo.com` | `password123` |
+
+> El usuario de prueba está deshabilitado por defecto. Para habilitarlo, cambia `enabled = true` en la tabla `users` o usa el administrador.
+
+### Lo que incluye la demo
+- **Correspondencia oficial**: 10 registros con turnados múltiples y tipos de acción
+- **Oficios**: 5 oficios (día extraordinario, pase de salida, vacaciones)
+- **Documentos**: 5 archivos organizados en 3 carpetas
+- **Solicitudes de combustible**: 3 solicitudes con actividades
+- **Catálogos**: turnados, remitentes, destinatarios, asuntos, unidades, choferes, directivos
+- **Panel Filament**: CRUD completo en `/admin`
+- **Internacionalización ES/EN**: cambio de idioma en tiempo real
+
 ## Descripción
 
 Aplicación web para la Contraloría del Estado de Tabasco que integra gestión de documentos, solicitudes de combustible, oficios, correspondencia oficial, importación de datos, y un panel administrativo moderno con Filament.
