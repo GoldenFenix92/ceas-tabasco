@@ -162,15 +162,15 @@
                                             </tr>
                                         </thead>
                                         <tbody id="turnadosBody">
-                                            @foreach(\App\Models\CorrespondenciaTurnado::getTurnadosDisponibles() as $index => $turnado)
+                                            @foreach($turnados as $index => $turnado)
                                                 <tr>
-                                                    <td style="font-size: 0.85rem;">{{ $turnado }}</td>
+                                                    <td style="font-size: 0.85rem;">{{ $turnado->nombre }}</td>
                                                     <td class="text-center">
                                                         <input type="checkbox" class="form-check-input"
                                                             name="turnados[{{ $index }}][atender]" value="1"
-                                                            data-turnado="{{ $turnado }}">
-                                                        <input type="hidden" name="turnados[{{ $index }}][nombre]"
-                                                            value="{{ $turnado }}">
+                                                            data-turnado="{{ $turnado->nombre }}">
+                                                        <input type="hidden" name="turnados[{{ $index }}][turnado_id]"
+                                                            value="{{ $turnado->id }}">
                                                     </td>
                                                     <td class="text-center">
                                                         <input type="checkbox" class="form-check-input"
@@ -276,13 +276,49 @@
         function editarCorrespondencia(id) {
             document.getElementById('correspondenciaModalLabel').textContent = 'Editar Correspondencia';
             document.getElementById('method').value = 'PUT';
+            document.getElementById('formCorrespondencia').action = `/correspondencia/recepcionada/${id}`;
 
             // Cargar datos via fetch
-            fetch(`/correspondencia/recepcionada/${id}/edit`)
-                .then(response => response.json())
+            fetch(`/correspondencia/recepcionada/${id}/edit`, {
+                headers: { 'Accept': 'application/json' }
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar');
+                    return response.json();
+                })
                 .then(data => {
-                    // Aquí implementarías la lógica para cargar los datos
-                    // Por ahora, simplemente redirigiremos
+                    document.getElementById('fecha').value = data.fecha;
+                    document.getElementById('tipo').value = data.tipo || '';
+                    document.getElementById('remitente_id').value = data.remitente_id || '';
+                    document.getElementById('destinatario_id').value = data.destinatario_id || '';
+                    document.getElementById('asunto_id').value = data.asunto_id || '';
+                    document.getElementById('asunto_texto').value = data.asunto_texto || '';
+                    document.getElementById('comentario').value = data.comentario || '';
+
+                    // Reset turnado checkboxes
+                    document.querySelectorAll('#turnadosBody input[type="checkbox"]').forEach(cb => cb.checked = false);
+
+                    // Set turnado checkboxes based on existing data
+                    if (data.turnados && data.turnados.length) {
+                        data.turnados.forEach(t => {
+                            const hiddenInput = document.querySelector(
+                                `#turnadosBody input[name$="[turnado_id]"][value="${t.turnado_id}"]`
+                            );
+                            if (hiddenInput) {
+                                const tr = hiddenInput.closest('tr');
+                                if (t.atender) tr.querySelector('input[name$="[atender]"]').checked = true;
+                                if (t.comentar) tr.querySelector('input[name$="[comentar]"]').checked = true;
+                                if (t.conocimiento) tr.querySelector('input[name$="[conocimiento]"]').checked = true;
+                                if (t.archivar) tr.querySelector('input[name$="[archivar]"]').checked = true;
+                            }
+                        });
+                    }
+
+                    const modal = new bootstrap.Modal(document.getElementById('correspondenciaModal'));
+                    modal.show();
+                })
+                .catch(error => {
+                    console.error(error);
                     window.location.href = `/correspondencia/recepcionada/${id}/edit`;
                 });
         }

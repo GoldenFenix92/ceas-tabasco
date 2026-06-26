@@ -86,7 +86,7 @@
                                 <tbody>
                                     @foreach($correspondencia->turnados as $turnado)
                                     <tr>
-                                        <td>{{ $turnado->turnado_nombre }}</td>
+                                        <td>{{ $turnado->turnado->nombre ?? $turnado->turnado_nombre }}</td>
                                         <td>{!! $turnado->atender ? '<i class="bi bi-check-lg text-success"></i>' : '<i class="bi bi-x-lg text-muted"></i>' !!}</td>
                                         <td>{!! $turnado->comentar ? '<i class="bi bi-check-lg text-success"></i>' : '<i class="bi bi-x-lg text-muted"></i>' !!}</td>
                                         <td>{!! $turnado->conocimiento ? '<i class="bi bi-check-lg text-success"></i>' : '<i class="bi bi-x-lg text-muted"></i>' !!}</td>

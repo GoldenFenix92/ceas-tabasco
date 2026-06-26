@@ -39,6 +39,11 @@ class Turnado extends Model
         });
     }
 
+    public function correspondenciaTurnados()
+    {
+        return $this->hasMany(CorrespondenciaTurnado::class);
+    }
+
     protected function casts(): array
     {
         return [

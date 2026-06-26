@@ -22,7 +22,7 @@ class StoreCorrespondenciaRequest extends FormRequest
             'asunto_texto' => 'nullable|string',
             'comentario' => 'nullable|string',
             'turnados' => 'nullable|array',
-            'turnados.*.nombre' => 'required|string',
+            'turnados.*.turnado_id' => 'required|exists:turnados,id',
             'turnados.*.atender' => 'nullable|boolean',
             'turnados.*.comentar' => 'nullable|boolean',
             'turnados.*.conocimiento' => 'nullable|boolean',
