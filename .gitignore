@@ -77,3 +77,7 @@ public/translations_backup.json
 # Database backups (generados por la app)
 /storage/backups
 /storage/app/backups
+
+# Scripts locales de inicio (configurables por maquina)
+/deploy.ps1
+/deploy.bat
