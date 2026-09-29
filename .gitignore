@@ -79,5 +79,3 @@ public/translations_backup.json
 /storage/app/backups
 
 # Scripts locales de inicio (configurables por maquina)
-/deploy.ps1
-/deploy.bat
